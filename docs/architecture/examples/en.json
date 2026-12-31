@@ -12,7 +12,12 @@
   },
   "ui": {
     "title": "My Turn",
+    "language": "Language",
+    "large": "Larger text",
+    "contrast": "High contrast",
     "choose": "What would you like to do?",
+    "replies": "Quick replies",
+    "paused": "Paused",
     "review": "Is this what you want to say?",
     "confirm": "Confirm message",
     "correct": "That’s not it",

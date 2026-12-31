@@ -17,14 +17,13 @@ header {
   border-bottom: 1px solid var(--ov-line);
 }
 
-.bar, .brand, .settings, .settings button, .sample, .actions {
+.bar, .brand, .settings, .settings button, #turn, .actions, .audio {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 16px;
 }
 
-.sample { justify-content: space-between; }
 .bar { padding-block: 16px; justify-content: center; }
 .brand { margin-right: auto; color: var(--ov-product-tone); font: 700 1.5rem var(--ov-font-display); }
 .brand img { padding-right: 16px; border-right: 2px solid var(--ov-line); }
@@ -72,27 +71,54 @@ h2 { margin: 32px 0 16px; font-size: 1.5rem; }
   gap: 20px;
 }
 
-.sample {
+#turn {
   background: var(--ov-surface);
   border-radius: var(--ov-radius-card);
   padding: 24px;
   margin-top: 32px;
-  gap: 24px;
+  gap: 20px;
+  scroll-margin: 20px;
 }
-output { flex: 1 1 16rem; }
+.message { flex: 1 1 18rem; }
 #status.talk-paused { color: var(--ov-ink); }
-#sentence { display: block; font-size: 1.625rem; margin-top: 4px; }
-.actions { gap: 20px; }
-.actions > * { flex: 1 1 auto; }
+#sentence { display: block; font-size: 1.75rem; margin-top: 4px; }
+#sentence.confirmed { font-size: 2.125rem; }
+.actions { gap: 16px; max-width: 100%; }
+.actions > * { flex: 1 1 auto; max-width: 100%; }
+.audio {
+  width: 100%;
+  color: var(--ov-body);
+  border-top: 1px solid var(--ov-line);
+  padding-top: 16px;
+}
+.audio span { flex: 1 1 16rem; }
+.audio button { max-width: 100%; }
+
+#fallback ul { list-style: none; padding: 0; font-size: 1.25rem; font-weight: 700; }
+#fallback li {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 16px;
+  gap: 16px;
+  background: var(--ov-surface);
+  border-bottom: 2px solid var(--ov-line);
+}
 
 html[data-large] { font-size: 200%; }
 
 @media (max-width: 48rem) {
-  h1 { font-size: 2.125rem; }
-  .talk-card { font-size: 1.375rem; }
+  .wrap { width: calc(100% - 32px); }
+  main { padding-block: 16px 32px; }
+  h1 { font-size: 2.125rem; margin-bottom: 16px; }
+  h2 { margin-block: 20px 12px; }
+  .choices { gap: 16px; }
+  .talk-card { padding: 12px 8px; gap: 8px; font-size: 1.25rem; }
+  .talk-card svg { width: min(76px, 100%); }
+  .talk-reply { padding: 8px; font-size: 1.125rem; }
+  #turn { margin-top: 20px; }
 }
 
-/* Use the actual text size when the preview doubles the root font. */
+/* Container queries also respond to the larger text setting. */
 @container (width < 52rem) {
   .bar { gap: 8px; padding-block: 12px; }
   .brand { gap: 8px; margin: 0; }
@@ -103,10 +129,10 @@ html[data-large] { font-size: 200%; }
 @container (width < 48rem) {
   .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .talk-reply { flex-direction: column; gap: 4px; }
-  .sample { padding: 20px; }
+  #turn { padding: 20px; }
 }
 @container (width < 21rem) {
   .choices { grid-template-columns: 1fr; }
   .actions { width: 100%; }
-  .actions button { flex-direction: column; padding-inline: 8px; }
+  .actions button, .audio button { flex-direction: column; padding-inline: 8px; }
 }

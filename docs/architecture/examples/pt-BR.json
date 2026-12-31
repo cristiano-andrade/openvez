@@ -12,7 +12,12 @@
   },
   "ui": {
     "title": "Minha Vez",
+    "language": "Idioma",
+    "large": "Texto maior",
+    "contrast": "Alto contraste",
     "choose": "O que você quer fazer?",
+    "replies": "Respostas rápidas",
+    "paused": "Em pausa",
     "review": "É isso que você quer dizer?",
     "confirm": "Confirmar mensagem",
     "correct": "Não foi isso",

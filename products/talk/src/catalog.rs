@@ -7,7 +7,12 @@ use std::{fmt, marker::PhantomData};
 // Parity alone would miss a control removed from both catalogs.
 const UI_KEYS: &[&str] = &[
     "title",
+    "language",
+    "large",
+    "contrast",
     "choose",
+    "replies",
+    "paused",
     "review",
     "confirm",
     "correct",
