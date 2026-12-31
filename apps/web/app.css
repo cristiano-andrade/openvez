@@ -101,6 +101,7 @@ header {
 }
 
 main { container-type: inline-size; padding-block: 36px 48px; }
+#offline { color: var(--ov-body); padding-bottom: 24px; }
 .eyebrow, #status {
   margin: 0;
   font-weight: 700;

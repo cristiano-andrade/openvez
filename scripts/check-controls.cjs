@@ -73,6 +73,10 @@ const address = root + 'index.html';
 async function loadApp(page, { systemFonts, blockWasm } = {}) {
   page.setDefaultTimeout(8000);
   await page.context().setOffline(false);
+  // Playwright routes do not serve worker requests. check-offline.cjs uses real HTTP.
+  if (page.url() !== address) {
+    await page.addInitScript(() => Object.defineProperty(navigator, 'serviceWorker', { value: undefined }));
+  }
   await page.route('**/*', route => {
     const request = route.request();
     assert.ok(request.url().startsWith(root));
@@ -158,7 +162,7 @@ async function checkKeyboard(page, catalog) {
   }
 
   const initial = await tree();
-  const live = initial.filter(node => property(node, 'live'));
+  const live = initial.filter(node => property(node, 'live') && node.role.value === 'status');
   assert.equal(live.length, 1);
   assert.equal(live[0].role.value, 'status');
   assert.equal(property(live[0], 'live'), 'polite');

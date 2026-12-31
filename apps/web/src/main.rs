@@ -5,6 +5,13 @@ use board::Board;
 use leptos::{ev, mount::mount_to_body, prelude::*};
 use openvez_core::MessageId;
 use openvez_talk::{Event, MyTurn, Phase};
+use wasm_bindgen::prelude::*;
+
+#[wasm_bindgen(module = "/src/offline.js")]
+extern "C" {
+    #[wasm_bindgen(js_name = watchOffline)]
+    fn watch_offline(report: JsValue);
+}
 
 fn main() {
     // Leave the bilingual HTML in place until both content and UI are ready.
@@ -17,6 +24,9 @@ fn main() {
 
 fn app(talk: MyTurn) -> impl IntoView {
     let board = Board::new(talk);
+    let offline = RwSignal::new(None);
+    let report = Closure::<dyn Fn(bool)>::new(move |ready| offline.set(Some(ready)));
+    watch_offline(report.into_js_value());
     let (cards, replies) = board.talk.with_value(|talk| {
         let cards = talk.board().cards();
         let replies = talk.board().quick_replies();
@@ -50,6 +60,13 @@ fn app(talk: MyTurn) -> impl IntoView {
             {turn(board)}
             <div class="feedback" role="status" aria-atomic="true">{board.feedback}</div>
         </main>
+        <footer class="wrap" id="offline" aria-live="polite" aria-atomic="true">
+            {move || offline.get().map(|ready| board.ui(if ready {
+                "offline_ready"
+            } else {
+                "offline_unavailable"
+            }))}
+        </footer>
     }
 }
 
