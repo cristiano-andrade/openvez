@@ -20,6 +20,8 @@ jobs:
         run: |
           python3 docs/architecture/examples/validate.py
           python3 docs/github/validate.py
+      - name: Check the bilingual portal and brand colors
+        run: node scripts/check-portal.cjs
       - name: Check formatting
         run: cargo fmt --all -- --check
       - name: Lint all targets

@@ -43,30 +43,40 @@
   --ov-product-tint: #E9F5FF;
   --ov-product-rim: #D2EAFF;
 }
-[data-ov-product="sight"] {
-  --ov-product-tone: #7044D1;
-  --ov-product-tint: #F1EDFF;
-  --ov-product-rim: #E6DDFF;
+[data-ov-product="learn"] {
+  --ov-product-tone: #9E4800;
+  --ov-product-tint: #FFF3DD;
+  --ov-product-rim: #FFDFAC;
 }
 [data-ov-product="voice"] {
   --ov-product-tone: #007C6D;
   --ov-product-tint: #E4F9F3;
   --ov-product-rim: #C6F0E7;
 }
+[data-ov-product="listen"] {
+  --ov-product-tone: #006579;
+  --ov-product-tint: #E1F8FE;
+  --ov-product-rim: #BDEBF5;
+}
+[data-ov-product="focus"] {
+  --ov-product-tone: #416A08;
+  --ov-product-tint: #F0F9DF;
+  --ov-product-rim: #DCECBF;
+}
+[data-ov-product="sight"] {
+  --ov-product-tone: #7044D1;
+  --ov-product-tint: #F1EDFF;
+  --ov-product-rim: #E6DDFF;
+}
 [data-ov-product="memory"] {
-  --ov-product-tone: #A64E00;
-  --ov-product-tint: #FFF3DE;
-  --ov-product-rim: #FFEBC5;
+  --ov-product-tone: #AF3C10;
+  --ov-product-tint: #FFEFE8;
+  --ov-product-rim: #FFDBCC;
 }
 [data-ov-product="care"] {
   --ov-product-tone: #BA2859;
   --ov-product-tint: #FFEEF2;
   --ov-product-rim: #FFDCE6;
-}
-[data-ov-product="listen"] {
-  --ov-product-tone: #006579;
-  --ov-product-tint: #E1F8FE;
-  --ov-product-rim: #BDEBF5;
 }
 [data-ov-product="core"] {
   --ov-product-tone: #354EC9;
