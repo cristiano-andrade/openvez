@@ -43,3 +43,9 @@ jobs:
           cargo build --workspace --locked
           cargo test --workspace --all-features --locked
           cargo test --workspace --doc --locked
+      - name: Build Talk for browsers and run the Rust tests in WebAssembly
+        run: |
+          rustup target add wasm32-unknown-unknown wasm32-wasip1
+          cargo build -p openvez-talk --target wasm32-unknown-unknown --locked
+          export CARGO_TARGET_WASM32_WASIP1_RUNNER="node $PWD/scripts/run-wasi.cjs"
+          cargo test -p openvez-core -p openvez-talk --tests --target wasm32-wasip1 --locked

@@ -1,4 +1,4 @@
-//! The offline My Turn board and its Brazilian Portuguese and English text.
+//! The offline My Turn board, bilingual messages and [conversation rules](MyTurn::transition).
 //!
 //! ```
 //! use openvez_talk::MyTurn;
@@ -16,9 +16,11 @@
 
 mod catalog;
 mod error;
+mod transition;
 
 pub use catalog::{Catalog, Message};
 pub use error::ContentError;
+pub use transition::{Event, Outcome, Phase, State, Transition, TransitionError};
 
 use openvez_core::{Board, BoardField, Card};
 

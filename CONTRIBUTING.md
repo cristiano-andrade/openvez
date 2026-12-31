@@ -53,6 +53,17 @@ cargo llvm-cov --package openvez-core --locked --fail-under-lines 80
 
 </details>
 
+### Test Talk in WebAssembly
+
+Use Node.js 22 or newer. The first target builds Talk for browsers. The second runs the same Rust tests with [Node's built-in WASI support](scripts/run-wasi.cjs), which Node marks as experimental.
+
+```sh
+rustup target add wasm32-unknown-unknown wasm32-wasip1
+cargo build -p openvez-talk --target wasm32-unknown-unknown --locked
+export CARGO_TARGET_WASM32_WASIP1_RUNNER="node $PWD/scripts/run-wasi.cjs"
+cargo test -p openvez-core -p openvez-talk --tests --target wasm32-wasip1 --locked
+```
+
 ## Open a pull request
 
 Run `git diff --check`. Keep commits focused, for example `fix(core): reject blank message IDs`. Explain dependency changes and commit the updated `Cargo.lock`.
