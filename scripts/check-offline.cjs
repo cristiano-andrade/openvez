@@ -8,6 +8,7 @@ const { extname, join } = require('node:path');
 const { readFileSync, readdirSync } = require('node:fs');
 const { createHash } = require('node:crypto');
 const { chromium } = require('playwright-core');
+const checkSession = require('./check-session.cjs');
 const pt = require('../docs/architecture/examples/pt-BR.json');
 const en = require('../docs/architecture/examples/en.json');
 
@@ -57,17 +58,21 @@ async function main() {
     const path = request.url.slice('/talk/'.length) || 'index.html';
     requests.push(request.url);
     if (disconnected) return response.destroy();
+    if (request.url === '/outside') return response.writeHead(200, { 'Content-Type': 'text/html' }).end('<p>Outside the board</p>');
     if (path === 'api') return response.end('{}');
     if (path === blocked || !files.has(path)) return response.writeHead(404).end();
-    response.writeHead(200, { 'Content-Type': types[extname(path)], 'Cache-Control': 'no-store' });
+    response.writeHead(200, { 'Content-Type': types[extname(path)], 'Cache-Control': 'no-cache' });
     response.end(files.get(path));
   });
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   const scope = 'http://127.0.0.1:' + server.address().port + '/talk/';
-  const browser = await chromium.launch(process.env.CHROME_BIN
-    ? { executablePath: process.env.CHROME_BIN } : { channel: 'chrome' });
+  const browser = await chromium.launch({
+    ...process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : { channel: 'chrome' },
+    ignoreDefaultArgs: ['--disable-back-forward-cache']
+  });
   try {
+    await checkSession(browser, scope, files, checkCache);
     const profile = await browser.newContext({ locale: 'pt-BR' });
     profile.setDefaultTimeout(10000);
     const visit = async (file = '') => {
