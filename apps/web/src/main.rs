@@ -1,4 +1,5 @@
 mod board;
+mod settings;
 
 use board::Board;
 use leptos::{ev, mount::mount_to_body, prelude::*};
@@ -39,7 +40,7 @@ fn app(talk: MyTurn) -> impl IntoView {
     });
 
     view! {
-        {toolbar(board)}
+        {settings::toolbar(board)}
         <main class="wrap" on:keydown=prevent_repeat on:focusin=move |event| board.remember_focus(event)>
             <p class="eyebrow">{move || board.ui("title")}</p>
             <h1 id="question">{move || board.ui("choose")}</h1>
@@ -57,46 +58,6 @@ fn app(talk: MyTurn) -> impl IntoView {
 fn prevent_repeat(event: ev::KeyboardEvent) {
     if event.repeat() && event.key() == "Enter" {
         event.prevent_default();
-    }
-}
-
-fn toolbar(board: Board) -> impl IntoView {
-    let large = RwSignal::new(false);
-    let contrast = RwSignal::new(false);
-    Effect::new(move |_| {
-        let root = document().document_element().unwrap();
-        let _ = root.toggle_attribute_with_force("data-large", large.get());
-        let _ = root.set_attribute(
-            "data-ov-contrast",
-            if contrast.get() { "high" } else { "normal" },
-        );
-    });
-    view! {
-        <header>
-            <div class="wrap bar">
-                <div class="brand">
-                    <img src="openvez.svg" alt="OpenVez" width="148" height="36"/>
-                    "Talk"
-                </div>
-                <select id="language" class="ov-focus" aria-label=move || board.ui("language")
-                    prop:value=move || board.locale.get()
-                    on:change=move |event| board.set_language(&event_target_value(&event))>
-                    <option lang="pt-BR" value="pt-BR">"Português"</option>
-                    <option lang="en" value="en">"English"</option>
-                </select>
-                <div class="settings" on:keydown=prevent_repeat>
-                    <button class="ov-focus" id="large" aria-pressed=move || large.get().to_string()
-                        on:click=move |_| large.update(|v| *v = !*v)>
-                        <b aria-hidden="true">"Aa"</b>{move || board.ui("large")}
-                    </button>
-                    <button class="ov-focus" id="contrast" aria-pressed=move || contrast.get().to_string()
-                        on:click=move |_| contrast.update(|v| *v = !*v)>
-                        <svg aria-hidden="true"><use href="#contrast-icon"/></svg>
-                        {move || board.ui("contrast")}
-                    </button>
-                </div>
-            </div>
-        </header>
     }
 }
 

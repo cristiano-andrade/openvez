@@ -4,6 +4,7 @@
 const assert = require('node:assert/strict');
 const { join } = require('node:path');
 const { chromium } = require('playwright-core');
+const checkPreferences = require('./check-preferences.cjs');
 const board = require('../docs/architecture/examples/board.json');
 const traces = require('../docs/architecture/examples/transitions.json');
 const pt = require('../docs/architecture/examples/pt-BR.json');
@@ -28,7 +29,7 @@ function measureContrast() {
   }
 
   const text = [], edges = [], focus = [];
-  for (const el of document.querySelectorAll('button, select, h1, h2, .eyebrow, #status, #sentence, #unavailable')) {
+  for (const el of document.querySelectorAll('button, select, h1, h2, .eyebrow, #status, #sentence, #unavailable, .preferences p')) {
     const style = getComputedStyle(el);
     const inside = background(el), outside = background(el.parentElement);
     text.push(ratio(style.color, inside));
@@ -71,6 +72,7 @@ const address = root + 'index.html';
 // Serve only the built app, including Trunk's generated JS and WebAssembly.
 async function loadApp(page, { systemFonts, blockWasm } = {}) {
   page.setDefaultTimeout(8000);
+  await page.context().setOffline(false);
   await page.route('**/*', route => {
     const request = route.request();
     assert.ok(request.url().startsWith(root));
@@ -79,7 +81,8 @@ async function loadApp(page, { systemFonts, blockWasm } = {}) {
     if (blockWasm && path.endsWith('.wasm')) return route.abort();
     return route.fulfill({ path: join(__dirname, '../apps/web/dist', path) });
   });
-  await page.goto(address);
+  if (page.url() === address) await page.reload();
+  else await page.goto(address);
   if (!blockWasm) await page.locator('#language').waitFor();
   await page.evaluate(() => document.fonts.ready);
   await page.unrouteAll({ behavior: 'wait' });
@@ -162,7 +165,7 @@ async function checkKeyboard(page, catalog) {
   assert.equal(property(live[0], 'atomic'), true);
   assert.deepEqual(initial.filter(node => node.role.value === 'image').map(node => node.name.value), ['OpenVez']);
 
-  const order = ['language', 'large', 'contrast', 'music', 'photos', 'water', 'rest',
+  const order = ['language', 'large', 'contrast', 'settings', 'music', 'photos', 'water', 'rest',
     'yes', 'no', 'something_else', 'more_time'];
   const status = page.getByRole('status');
   async function at(id, heading) {
@@ -291,6 +294,14 @@ async function checkBoard(browser, catalog, forced) {
   await page.focus('#language');
   await tabTo('#large');
   await tabTo('#contrast');
+  await tabTo('#settings');
+  await page.keyboard.press('Enter');
+  await tabTo('#motion');
+  await tabTo('#save-settings');
+  await tabTo('#reset-settings');
+  await checkLayout(page, 320);
+  await page.focus('#settings');
+  await page.keyboard.press('Space');
   await tabTo('#choice-music');
   await page.keyboard.press('Space');
   await page.locator('#turn:focus').waitFor();
@@ -377,6 +388,7 @@ async function main() {
       await checkBoard(browser, catalog, false);
       await checkBoard(browser, catalog, true);
     }
+    await checkPreferences(browser, { loadApp, checkLayout, checkTurn });
     const fallback = await browser.newPage();
     await loadApp(fallback, { blockWasm: true });
     const text = await fallback.innerText('#fallback');

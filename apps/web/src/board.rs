@@ -36,10 +36,10 @@ impl Board {
         board
     }
 
-    pub fn set_language(self, language: &str) {
+    pub fn set_language(self, language: Option<&str>) {
         self.talk.with_value(|talk| {
             let browser = window().navigator().language();
-            let locale = resolve_locale(talk, Some(language), browser.as_deref());
+            let locale = resolve_locale(talk, language, browser.as_deref());
             if locale != self.locale.get_untracked() {
                 self.locale.set(locale.to_owned());
                 self.feedback.set(self.summary());

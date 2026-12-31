@@ -16,6 +16,12 @@ Open [localhost:3001](http://127.0.0.1:3001/). Select English, then **Listen to 
 
 The loaded board works without a connection. [Offline reopening](https://github.com/cristiano-andrade/openvez/issues/13) and [local speech](https://github.com/cristiano-andrade/openvez/issues/14) are planned. If WebAssembly fails to start, you can still point to phrases in either language.
 
+## Remember display settings
+
+Changes last for this visit unless you choose **Settings → Save on this device**. Talk saves only language, text size, contrast and reduced motion in this browser. If storage is unavailable, you can still use the board.
+
+**Clear saved settings** restores the browser language or, if unsupported, Brazilian Portuguese. It keeps the current message on screen. Reload to start an empty turn.
+
 ## Check keyboard and screen reader access
 
 Use Tab and Shift+Tab to move, and Enter or Space to activate a button. Try this in both languages with message audio off.
@@ -37,6 +43,8 @@ NODE_PATH="$tools_dir/node_modules" node scripts/check-controls.cjs
 ```
 
 The [test](../../scripts/check-controls.cjs) compares the board with the [Rust examples](../../docs/architecture/examples/transitions.json) after disconnecting the network. It checks focus and names in Chrome’s accessibility tree, including one- and two-column layouts. It also covers contrast, target sizes, forced colors, reduced motion, 200% text, system fonts and a blocked WebAssembly download.
+
+The same command [checks IndexedDB](../../scripts/check-preferences.cjs) before and after a turn, reload and reset. It also tries malformed records, blocked storage and aborted transactions.
 
 ## Assets
 
