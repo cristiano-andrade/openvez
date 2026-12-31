@@ -16,6 +16,7 @@
 
 mod catalog;
 mod error;
+pub mod exchange;
 mod transition;
 
 pub use catalog::{Catalog, Message};
