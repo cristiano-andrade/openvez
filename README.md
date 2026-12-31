@@ -1,33 +1,35 @@
-# OpenVez
+# <img src="docs/brand/assets/mark.svg" alt="" width="40" height="40"> OpenVez
 
-**Your turn. At your own pace.** · [Português do Brasil](README.pt-BR.md) · [Open the portal and try My Turn](https://cristiano-andrade.github.io/openvez/)
+OpenVez builds communication tools for people who use pictures or text to express a choice. **My Turn**, the first OpenVez Talk prototype, lets you pick a picture, check the sentence, and show it to someone. You decide whether to play it aloud.
 
-OpenVez builds tools to help people with disabilities or neurological conditions communicate, make choices and live more independently. A person can ask for more time, say no or correct a misunderstanding in the middle of a conversation.
+[Try My Turn](https://cristiano-andrade.github.io/openvez/) · [Contribute](CONTRIBUTING.md) · [Roadmap](https://github.com/cristiano-andrade/openvez/milestones)
 
-## OpenVez Talk · My Turn
+## Run the demo
 
-Someone chooses **Listen to music**. On seeing the sentence, they realize they want water instead. **That’s not it** returns to the board. They select **Drink water**, confirm and show **I want to drink water.** Playing it aloud is optional. **More time** preserves the current step until they choose to continue.
+The [portal](apps/portal/) runs in English and Brazilian Portuguese. To run it locally, clone the repository and serve the static files with Python 3.
 
-The [portal](docs/portal.md) includes the My Turn demo. The planned Rust app will support Brazilian Portuguese and English and work offline after a successful first visit, without an account or server. There is no installable Rust app yet.
+```sh
+git clone https://github.com/cristiano-andrade/openvez.git
+cd openvez
+python3 -m http.server 3000 --bind 127.0.0.1 --directory apps/portal
+```
 
-### Try the idea on paper
+Open [localhost:3000](http://127.0.0.1:3000/). In English, select **Try My Turn**, choose **Listen to music**, then **That’s not it**. Choose **Drink water** and confirm to show “I want to drink water.”
 
-Choose four messages together and add two cards for **That’s not it** and **More time**. Agree on how to point to a card. Leave the board within reach and let the person decide when to use it. Check that the listener understood and leave room for corrections.
+## Test the Rust library
 
-## Try the Rust workspace
+[`openvez-core`](crates/openvez-core/src/lib.rs) validates message IDs such as `water` and `more_time`. The portal runs independently. The [offline Rust board](docs/architecture/README.md) is still in development.
 
-The [`openvez-core` library](crates/openvez-core/src/lib.rs) validates message identifiers such as `music` and `more_time`. It rejects blank identifiers and whitespace at either end. The board and conversation examples are still design fixtures.
+With [rustup](https://rustup.rs/) installed, run this from the repository root.
 
-With [rustup](https://rustup.rs/) installed, run `cargo test --workspace --locked` from the repository root to test the library and its usage example. See the [contributor checks](CONTRIBUTING.md#rust-quality-checks) for the full suite.
+```sh
+cargo test --workspace --locked
+```
 
-## Start here
+## Get involved
 
-| Goal | Read |
-| --- | --- |
-| Understand the seven initiatives | [Mission, vision and values](docs/brand/institutional.md) |
-| Build the board | [Rust architecture](docs/architecture/README.md) · [Board](docs/architecture/examples/board.json) · [Session examples](docs/architecture/examples/transitions.json) |
-| Integrate another app | [Local SDKs and HTTP clients](docs/architecture/sdks.md) |
-| Use the visual identity | [Brand guide](docs/brand/README.md) · [Design tokens](docs/brand/tokens.json) |
-| Contribute | [Contribution guide](CONTRIBUTING.md) · [GitHub setup](docs/github/README.md) |
+[Report a bug](https://github.com/cristiano-andrade/openvez/issues/new?template=bug_report.yml) or [suggest a feature](https://github.com/cristiano-andrade/openvez/issues/new?template=feature_request.yml). Use fictional examples to protect people's privacy.
 
-Use fictional data in code, examples, screenshots and issues. Keep personal names, photos, voice samples and health information off the repository.
+## License
+
+The [Apache License 2.0](LICENSE) covers the code and documentation. The OpenVez name, logos, mascot and illustrations are excluded. [Nunito](docs/brand/fonts/LICENSE-Nunito.txt) and [DM Sans](docs/brand/fonts/LICENSE-DMSans.txt) use the SIL Open Font License.

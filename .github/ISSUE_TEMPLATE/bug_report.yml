@@ -1,28 +1,25 @@
 name: Bug report
-description: Report a reproducible issue using fictional examples.
+description: Report a bug, an accessibility barrier or a mistake in the docs.
+labels: [bug]
 body:
   - type: markdown
     attributes:
-      value: Keep names, private conversations, medical details and personal images out of this issue.
+      value: This report is public. Use fictional examples and leave out personal information and credentials.
   - type: textarea
     id: reproduce
     attributes:
-      label: Steps to reproduce
-      description: Include a minimal synthetic case and the version tested.
+      label: How can we reproduce the problem?
+      placeholder: Open My Turn, select Drink water, then use the keyboard to go back.
     validations:
       required: true
   - type: textarea
     id: result
     attributes:
-      label: Actual and expected behavior
+      label: What happened, and what did you expect?
     validations:
       required: true
   - type: textarea
     id: conditions
     attributes:
-      label: Environment and access method
-      description: Include relevant browser, device, language, assistive technology and connectivity details.
-  - type: textarea
-    id: test
-    attributes:
-      label: How to verify the fix
+      label: What were you using?
+      description: Include the version, browser, language or assistive technology if relevant.
