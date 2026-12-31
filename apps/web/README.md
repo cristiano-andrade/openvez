@@ -4,17 +4,23 @@ My Turn runs in the browser. [Leptos](src/main.rs) displays the board and [sends
 
 ## Run locally
 
-Install [rustup](https://rustup.rs/) and [Trunk 0.22.3](https://github.com/trunk-rs/trunk/releases/tag/v0.22.3). Run these commands from the repository root. The first build downloads dependencies and the matching wasm-bindgen CLI.
+Install [rustup](https://rustup.rs/), [Trunk 0.22.3](https://github.com/trunk-rs/trunk/releases/tag/v0.22.3) and Node.js 22 or newer. Run these commands from the repository root. The first build downloads dependencies, wasm-bindgen and wasm-opt.
 
 ```sh
 rustup target add wasm32-unknown-unknown
-(cd apps/web && trunk build)
+(cd apps/web && trunk build --release)
 python3 -m http.server 3001 --bind 127.0.0.1 --directory apps/web/dist
 ```
 
 Open [localhost:3001](http://127.0.0.1:3001/). Select English, then **Listen to music** and **That’s not it**. Choose **Drink water**, ask for **More time** and switch to Portuguese. Resume and confirm. The board should display “Quero beber água.”
 
-The loaded board works without a connection. [Offline reopening](https://github.com/cristiano-andrade/openvez/issues/13) and [local speech](https://github.com/cristiano-andrade/openvez/issues/14) are planned. If WebAssembly fails to start, you can still point to phrases in either language.
+## Reopen offline
+
+1. Visit the production build over HTTPS or localhost with a connection. Wait for **The board is ready to use offline** below the choices.
+2. Close the tab, disconnect and open the same address in the same browser profile. Switch languages and try another turn.
+3. If the board says you may need a connection, revisit while connected. The browser may have cleared site data or blocked storage.
+
+An update waits for tabs using the previous version to close. An incomplete download leaves the previous version available. Development builds omit the service worker. If WebAssembly fails to start, you can still point to phrases in either language.
 
 ## Remember display settings
 
@@ -40,11 +46,14 @@ Build the app first. Use Node.js 22 or newer and Chrome. For Chromium, set `CHRO
 tools_dir=$(mktemp -d)
 npm install --prefix "$tools_dir" --ignore-scripts --no-save --no-package-lock playwright-core@1.62.1
 NODE_PATH="$tools_dir/node_modules" node scripts/check-controls.cjs
+NODE_PATH="$tools_dir/node_modules" node scripts/check-offline.cjs
 ```
 
 The [test](../../scripts/check-controls.cjs) compares the board with the [Rust examples](../../docs/architecture/examples/transitions.json) after disconnecting the network. It checks focus and names in Chrome’s accessibility tree, including one- and two-column layouts. It also covers contrast, target sizes, forced colors, reduced motion, 200% text, system fonts and a blocked WebAssembly download.
 
 The same command [checks IndexedDB](../../scripts/check-preferences.cjs) before and after a turn, reload and reset. It also tries malformed records, blocked storage and aborted transactions.
+
+The [offline test](../../scripts/check-offline.cjs) starts a loopback server. It checks a fresh install, a cold start without a connection, a missing update file and recovery after cache eviction.
 
 ## Assets
 
