@@ -42,6 +42,8 @@ Use Tab and Shift+Tab to move, and Enter or Space to activate a button. Try this
 
 The message heading announces itself on focus. A polite status update covers changes while focus is on a control.
 
+The [test record](https://github.com/cristiano-andrade/openvez/issues/15) covers Chromium on Linux with Orca. Mobile screen reader testing is still open. On a phone, explore the same controls by touch with TalkBack or VoiceOver. Repeat offline with larger text and record the device, OS, browser, reader, languages, build and any missed or repeated announcements.
+
 ## Run the browser checks
 
 Build the app first. Use Node.js 22 or newer and Chrome. For Chromium, set `CHROME_BIN` to its executable path. The test reads `apps/web/dist` directly.
@@ -57,7 +59,7 @@ The [test](../../scripts/check-controls.cjs) compares the board with the [Rust e
 
 The same command [checks IndexedDB](../../scripts/check-preferences.cjs) before and after a turn, reload and reset. It also [simulates speech](../../scripts/check-speech.cjs) to check cancellation, missing voices and playback errors.
 
-The [offline test](../../scripts/check-offline.cjs) starts a loopback server. It checks a fresh install, a cold start without a connection, a missing update file and recovery after cache eviction.
+The [offline test](../../scripts/check-offline.cjs) starts a loopback server. It checks a fresh install, a cold start without a connection, a missing update file and recovery after cache eviction. The [session checks](../../scripts/check-session.cjs) inspect requests, console output, storage and browser history during keyboard and simulated touch input.
 
 ## Assets
 
