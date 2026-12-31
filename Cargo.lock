@@ -24,6 +24,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "openvez-talk"
+version = "0.1.0"
+dependencies = [
+ "openvez-core",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "oxilangtag"
 version = "0.1.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
