@@ -16,6 +16,7 @@ Use fictional examples. Keep private conversations, photos, voice recordings, me
 | --- | --- | --- |
 | Documentation | [README](README.md) | Follow the steps and open the links. |
 | Portal | [Run the demo](README.md#run-the-demo) | Follow the [portal checks](docs/portal.md) in both languages. |
+| Talk web app | [Build My Turn](apps/web/README.md#run-locally) | Run the [browser checks](apps/web/README.md#run-the-browser-checks) after rebuilding. |
 | Board messages | [Example catalogs](docs/architecture/examples/) | Keep IDs stable. Run the Python checks below and `cargo test -p openvez-talk --locked`. |
 | Rust | [Architecture](docs/architecture/README.md) | Run the Rust checks below. |
 
