@@ -143,6 +143,103 @@ async function replay(page, catalog) {
   await checkTurn(page, catalog, 'choosing');
 }
 
+// Check Chrome's accessibility tree as well as DOM focus. Switch users can
+// follow the same path with next, previous and activate.
+async function checkKeyboard(page, catalog) {
+  const { ui, messages } = catalog;
+  const session = await page.context().newCDPSession(page);
+  const property = (node, key) => node.properties?.find(p => p.name === key)?.value.value;
+  async function tree() {
+    const { nodes } = await session.send('Accessibility.getFullAXTree');
+    return nodes.filter(node => !node.ignored);
+  }
+
+  const initial = await tree();
+  const live = initial.filter(node => property(node, 'live'));
+  assert.equal(live.length, 1);
+  assert.equal(live[0].role.value, 'status');
+  assert.equal(property(live[0], 'live'), 'polite');
+  assert.equal(property(live[0], 'atomic'), true);
+  assert.deepEqual(initial.filter(node => node.role.value === 'image').map(node => node.name.value), ['OpenVez']);
+
+  const order = ['language', 'large', 'contrast', 'music', 'photos', 'water', 'rest',
+    'yes', 'no', 'something_else', 'more_time'];
+  const status = page.getByRole('status');
+  async function at(id, heading) {
+    const expected = messages[id] ? 'choice-' + id : id;
+    const role = heading ? 'heading' : id === 'language' ? 'combobox' : 'button';
+    const name = heading ?? messages[id]?.label ?? ui[id];
+    assert.equal(await page.locator(':focus-visible').getAttribute('id'), expected);
+    const focused = (await tree()).filter(node => node.role.value !== 'RootWebArea' && property(node, 'focused'));
+    assert.deepEqual(focused.map(node => [node.role.value, node.name.value]), [[role, name]]);
+  }
+  async function key(input, id, heading) {
+    await page.keyboard.press(input);
+    await at(id, heading);
+    // The focused heading already carries the message.
+    if (heading) assert.equal(await status.textContent(), '');
+  }
+
+  // Walk the wrapped layout in both directions, without moving the pointer.
+  for (const [width, columns] of [[390, 2], [320, 1]]) {
+    await checkLayout(page, width);
+    const rows = await page.locator('#cards button').evaluateAll(cards => cards.map(card => card.offsetTop));
+    assert.equal(new Set(rows).size, rows.length / columns);
+    if (width === 390) await key('Tab', 'language');
+    for (const id of order.slice(1)) await key('Tab', id);
+    for (const id of order.slice(0, -1).reverse()) await key('Shift+Tab', id);
+  }
+
+  for (const id of order.slice(1, order.indexOf('water') + 1)) await key('Tab', id);
+  const review = ui.review + ' ' + messages.water.text;
+  const pause = ui.paused + ' ' + messages.more_time.text;
+  await key('Space', 'turn', review);
+  await key('Tab', 'confirm');
+  await key('Shift+Tab', 'more_time');
+  await key('Enter', 'turn', pause);
+  await key('Tab', 'resume');
+  await key('Shift+Tab', 'more_time');
+  await key('Space', 'more_time');
+  await checkTurn(page, catalog, 'paused:reviewing:water');
+  assert.equal(await status.textContent(), '');
+  await key('Tab', 'resume');
+
+  // Holding Enter while focus returns to Confirm must not confirm the draft.
+  await page.keyboard.down('Enter');
+  await at('confirm');
+  await page.keyboard.down('Enter');
+  await page.keyboard.up('Enter');
+  await at('confirm');
+  assert.equal(await status.textContent(), review);
+  await checkTurn(page, catalog, 'reviewing:water');
+  await key('Enter', 'turn', ui.showing + ' ' + messages.water.text);
+  await key('Tab', 'correct');
+  await key('Shift+Tab', 'more_time');
+  await key('Space', 'turn', pause);
+  await key('Tab', 'resume');
+  await key('Space', 'correct');
+  await checkTurn(page, catalog, 'showing:water');
+  assert.equal(await status.textContent(), ui.showing + ' — ' + messages.water.text);
+  await key('Enter', 'water');
+  assert.equal(await status.textContent(), ui.cleared);
+  await checkTurn(page, catalog, 'choosing');
+
+  // An accessibility action can activate a button without moving focus to it.
+  await key('Space', 'turn', review);
+  await key('Tab', 'confirm');
+  await key('Tab', 'correct');
+  await key('Tab', 'reset');
+  await page.locator('#choice-more_time').evaluate(button => button.click());
+  await at('turn', pause);
+  await key('Tab', 'resume');
+  await key('Enter', 'reset');
+  await checkTurn(page, catalog, 'reviewing:water');
+  await key('Space', 'water');
+  await checkTurn(page, catalog, 'choosing');
+  await session.detach();
+  await checkLayout(page, 1280);
+}
+
 async function checkBoard(browser, catalog, forced) {
   const { locale } = catalog;
   const other = catalog === pt ? en : pt;
@@ -171,6 +268,8 @@ async function checkBoard(browser, catalog, forced) {
   assert.ok(await page.locator('button svg').evaluateAll(icons =>
     icons.every(icon => icon.ariaHidden === 'true' && icon.getBBox().width > 0)));
   for (const width of [320, 390, 768, 1280]) await checkLayout(page, width);
+
+  if (!forced) await checkKeyboard(page, catalog);
 
   const minimum = [Infinity, Infinity, Infinity];
   async function tabTo(selector) {
@@ -209,6 +308,7 @@ async function checkBoard(browser, catalog, forced) {
   await page.selectOption('#language', other.locale);
   await checkLanguage(page, other);
   await checkTurn(page, other, 'reviewing:no');
+  assert.equal(await page.getByRole('status').textContent(), other.ui.review + ' ' + other.messages.no.text);
   await page.focus('#choice-no');
   await tabTo('#choice-something_else');
   await tabTo('#choice-more_time');
@@ -219,6 +319,7 @@ async function checkBoard(browser, catalog, forced) {
   await page.selectOption('#language', locale);
   await checkLanguage(page, catalog);
   await checkTurn(page, catalog, 'paused:reviewing:no');
+  assert.equal(await page.getByRole('status').textContent(), catalog.messages.more_time.text);
   const resumeSize = () => page.locator('#resume').evaluate(el => parseFloat(getComputedStyle(el).fontSize));
   const size = await resumeSize();
   await page.click('#contrast');
@@ -229,10 +330,10 @@ async function checkBoard(browser, catalog, forced) {
   await tabTo('#resume');
   for (const width of [1280, 768, 390, 320]) await checkLayout(page, width);
   await page.keyboard.press('Enter');
-  await page.locator('#choice-no:focus').waitFor();
+  await page.locator('#choice-something_else:focus').waitFor();
   await checkTurn(page, catalog, 'reviewing:no');
   await page.keyboard.press('Shift+Tab');
-  assert.equal(await page.locator(':focus-visible').getAttribute('data-id'), 'yes');
+  assert.equal(await page.locator(':focus-visible').getAttribute('data-id'), 'no');
   await page.focus('#choice-more_time');
   await tabTo('#confirm');
   await page.keyboard.press('Space');
@@ -257,6 +358,7 @@ async function checkBoard(browser, catalog, forced) {
   await page.click('#choice-yes');
   await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
   await checkTurn(page, catalog, 'choosing');
+  assert.equal(await page.getByRole('status').textContent(), '');
   assert.equal(page.url(), address);
   assert.deepEqual(await page.evaluate(async () => [
     localStorage.length, sessionStorage.length, await indexedDB.databases(), await caches.keys()
@@ -283,7 +385,7 @@ async function main() {
       assert.ok(text.includes(catalog.messages.more_time.text));
     }
     await checkLayout(fallback, 320);
-    console.log('Bilingual turns, keyboard, forced colors, reduced motion, 200% text and HTML fallback passed.');
+    console.log('Bilingual turns, keyboard, accessibility tree, forced colors, reduced motion, 200% text and HTML fallback passed.');
   } finally {
     await browser.close();
   }

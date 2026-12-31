@@ -17,7 +17,7 @@ header {
   border-bottom: 1px solid var(--ov-line);
 }
 
-.bar, .brand, .settings, .settings button, #turn, .actions, .audio {
+.bar, .brand, .settings, .settings button, .turn, .actions, .audio {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -71,15 +71,27 @@ h2 { margin: 32px 0 16px; font-size: 1.5rem; }
   gap: 20px;
 }
 
-#turn {
+.turn {
   background: var(--ov-surface);
   border-radius: var(--ov-radius-card);
   padding: 24px;
   margin-top: 32px;
   gap: 20px;
+}
+.message {
+  flex: 1 1 18rem;
+  margin: 0;
+  font: inherit;
+  border-radius: 8px;
   scroll-margin: 20px;
 }
-.message { flex: 1 1 18rem; }
+.feedback {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
 #status.talk-paused { color: var(--ov-ink); }
 #sentence { display: block; font-size: 1.75rem; margin-top: 4px; }
 #sentence.confirmed { font-size: 2.125rem; }
@@ -115,7 +127,7 @@ html[data-large] { font-size: 200%; }
   .talk-card { padding: 12px 8px; gap: 8px; font-size: 1.25rem; }
   .talk-card svg { width: min(76px, 100%); }
   .talk-reply { padding: 8px; font-size: 1.125rem; }
-  #turn { margin-top: 20px; }
+  .turn { margin-top: 20px; }
 }
 
 /* Container queries also respond to the larger text setting. */
@@ -129,7 +141,7 @@ html[data-large] { font-size: 200%; }
 @container (width < 48rem) {
   .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .talk-reply { flex-direction: column; gap: 4px; }
-  #turn { padding: 20px; }
+  .turn { padding: 20px; }
 }
 @container (width < 21rem) {
   .choices { grid-template-columns: 1fr; }

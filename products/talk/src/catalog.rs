@@ -16,6 +16,7 @@ const UI_KEYS: &[&str] = &[
     "review",
     "confirm",
     "correct",
+    "cleared",
     "showing",
     "play",
     "stop",

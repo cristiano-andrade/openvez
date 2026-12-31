@@ -1,4 +1,4 @@
-use leptos::{prelude::*, wasm_bindgen::JsCast};
+use leptos::{ev, prelude::*, wasm_bindgen::JsCast};
 use openvez_core::MessageId;
 use openvez_talk::{Catalog, Event, MyTurn, Phase, State};
 
@@ -7,6 +7,8 @@ pub struct Board {
     pub talk: StoredValue<MyTurn>,
     pub state: RwSignal<State>,
     pub locale: RwSignal<String>,
+    pub feedback: RwSignal<String>,
+    resume_focus: StoredValue<Option<String>>,
 }
 
 impl Board {
@@ -16,6 +18,8 @@ impl Board {
             locale: RwSignal::new(locale.to_owned()),
             talk: StoredValue::new(talk),
             state: RwSignal::new(State::default()),
+            feedback: RwSignal::new(String::new()),
+            resume_focus: StoredValue::new(None),
         };
         Effect::new(move |_| {
             let root = document().document_element().unwrap();
@@ -24,6 +28,8 @@ impl Board {
         });
         // A page restored from browser history must not expose the last turn.
         let exit = window_event_listener_untyped("pagehide", move |_| {
+            board.resume_focus.set_value(None);
+            board.feedback.set(String::new());
             board.state.set(State::default());
         });
         on_cleanup(move || exit.remove());
@@ -34,7 +40,10 @@ impl Board {
         self.talk.with_value(|talk| {
             let browser = window().navigator().language();
             let locale = resolve_locale(talk, Some(language), browser.as_deref());
-            self.locale.set(locale.to_owned());
+            if locale != self.locale.get_untracked() {
+                self.locale.set(locale.to_owned());
+                self.feedback.set(self.summary());
+            }
         });
     }
 
@@ -69,22 +78,66 @@ impl Board {
         })
     }
 
+    // Track the last board position even when assistive technology activates
+    // More time without focusing it. Resume may remount the original button.
+    pub fn remember_focus(self, event: ev::FocusEvent) {
+        let id = event_target::<web_sys::HtmlElement>(&event).id();
+        if !id.is_empty()
+            && id != "choice-more_time"
+            && !self.state.with_untracked(State::is_paused)
+        {
+            self.resume_focus.set_value(Some(id));
+        }
+    }
+
+    fn summary(self) -> String {
+        untrack(|| {
+            let state = self.state.get();
+            if state.is_paused() {
+                return self.sentence();
+            }
+            match state.phase() {
+                Phase::Choosing => self.ui("choose"),
+                Phase::Reviewing(_) => format!("{} {}", self.ui("review"), self.sentence()),
+                Phase::Showing(_) => format!("{} — {}", self.ui("showing"), self.sentence()),
+            }
+        })
+    }
+
     pub fn dispatch(self, event: Event) {
         let state = self.state.get_untracked();
-        let target = match event {
-            Event::Correct | Event::Reset | Event::Resume => selected(&state)
+        let choice = || {
+            selected(&state)
                 .map(|id| format!("choice-{}", id.as_str()))
-                .unwrap_or_else(|| "choice-more_time".to_owned()),
+                .unwrap_or_else(|| "choice-more_time".to_owned())
+        };
+        let target = match event {
+            Event::Correct | Event::Reset => choice(),
+            Event::Resume => self.resume_focus.get_value().unwrap_or_else(choice),
             _ => "turn".to_owned(),
         };
+        let cleared = matches!(event, Event::Correct | Event::Reset);
         let next = self.talk.with_value(|talk| talk.transition(state, event));
+        if self.state.with_untracked(|current| *current == next.state) {
+            return;
+        }
+        self.feedback.set(String::new());
         self.state.set(next.state);
-        // Wait for Leptos to mount the message before moving keyboard focus.
-        request_animation_frame(move || {
+        // Let Leptos mount the controls before the next key event. A focused
+        // heading reads its own name, so only announce returns to a control.
+        queue_microtask(move || {
             if let Some(element) = document().get_element_by_id(&target)
                 && let Some(control) = element.dyn_ref::<web_sys::HtmlElement>()
             {
                 let _ = control.focus();
+            }
+            if target != "turn" {
+                let message = if cleared {
+                    untrack(|| self.ui("cleared"))
+                } else {
+                    self.summary()
+                };
+                self.feedback.set(message);
             }
         });
     }

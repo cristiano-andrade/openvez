@@ -1,7 +1,7 @@
 mod board;
 
 use board::Board;
-use leptos::{mount::mount_to_body, prelude::*};
+use leptos::{ev, mount::mount_to_body, prelude::*};
 use openvez_core::MessageId;
 use openvez_talk::{Event, MyTurn, Phase};
 
@@ -40,14 +40,23 @@ fn app(talk: MyTurn) -> impl IntoView {
 
     view! {
         {toolbar(board)}
-        <main class="wrap">
+        <main class="wrap" on:keydown=prevent_repeat on:focusin=move |event| board.remember_focus(event)>
             <p class="eyebrow">{move || board.ui("title")}</p>
             <h1 id="question">{move || board.ui("choose")}</h1>
             <div class="choices" id="cards" role="group" aria-labelledby="question">{cards}</div>
             <h2 id="quick">{move || board.ui("replies")}</h2>
             <div class="choices" id="replies" role="group" aria-labelledby="quick">{replies}</div>
             {turn(board)}
+            <div class="feedback" role="status" aria-atomic="true">{board.feedback}</div>
         </main>
+    }
+}
+
+// Keep native button behavior, including Space on keyup. A held Enter must
+// not activate the next button when focus moves after correction or resume.
+fn prevent_repeat(event: ev::KeyboardEvent) {
+    if event.repeat() && event.key() == "Enter" {
+        event.prevent_default();
     }
 }
 
@@ -75,7 +84,7 @@ fn toolbar(board: Board) -> impl IntoView {
                     <option lang="pt-BR" value="pt-BR">"Português"</option>
                     <option lang="en" value="en">"English"</option>
                 </select>
-                <div class="settings">
+                <div class="settings" on:keydown=prevent_repeat>
                     <button class="ov-focus" id="large" aria-pressed=move || large.get().to_string()
                         on:click=move |_| large.update(|v| *v = !*v)>
                         <b aria-hidden="true">"Aa"</b>{move || board.ui("large")}
@@ -126,13 +135,13 @@ fn turn(board: Board) -> impl IntoView {
 
     view! {
         <Show when=move || paused() || reviewing() || showing()>
-            <section id="turn" class="ov-focus" tabindex="-1" aria-labelledby="status sentence">
-                <div class="message">
+            <div class="turn">
+                <h2 id="turn" class="message ov-focus" tabindex="-1">
                     <strong id="status" class:talk-paused=paused>{move || board.ui(status())}</strong>
                     <span id="sentence" class:confirmed=move || showing() && !paused()>
                         {move || board.sentence()}
                     </span>
-                </div>
+                </h2>
                 <div class="actions">
                     <Show when=paused>
                         <button class="talk-control talk-action ov-focus" id="resume"
@@ -168,7 +177,7 @@ fn turn(board: Board) -> impl IntoView {
                         <span id="unavailable">{move || board.ui("audio_unavailable")}</span>
                     </div>
                 </Show>
-            </section>
+            </div>
         </Show>
     }
 }
