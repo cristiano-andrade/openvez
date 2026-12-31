@@ -1,6 +1,9 @@
 function svg(name) {
   const shapes = {
     shield: '<path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8.5 11.5l2.5 2.4 4.5-5"/>',
+    download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/>',
+    learn: '<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5.4 9l3.2.5M15.4 9.5l3.2-.5"/>',
+    focus: '<circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
     listen: '<rect x="2" y="4" width="20" height="16" rx="4"/><path d="M6 14h2m3 0h6m-6-4h6M6 10h2"/>',
     down: '<path d="m6 9 6 6 6-6"/>',
     globe: '<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M3 12h18"/>',

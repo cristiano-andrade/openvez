@@ -4,7 +4,7 @@ const load=(k,f)=>{try{return localStorage.getItem('ov-'+k)??f}catch{return f}};
 const save=(k,v)=>{try{localStorage.setItem('ov-'+k,v)}catch{}};
 let lang=load('lang','pt')==='en'?'en':'pt',t=data[lang],level=Number(load('level',0))||0,contrast=load('contrast','0')==='1',quiet=load('quiet','0')==='1';
 const icon=n=>'<i aria-hidden="true">'+svg(n)+'</i>';
-const art=n=>id(n)==="listen"?'<span class="art"><img src="assets/listen.png" alt=""></span>':'<span class="art"><img width="1024" height="1536" src="assets/overview-pt.png" alt=""></span>';
+const art=n=>'<span class="art"><img src="assets/products/'+id(n)+'.webp" alt=""></span>';
 const badge=n=>'<span class="state">'+icon(n?'clock':'play')+(n?t.plan:t.proto)+'</span>';
 const title=n=>'OpenVez <span>'+products[n][0]+'</span>';
 const textFor=n=>products[n][lang==='pt'?1:2];
@@ -12,11 +12,12 @@ const id=n=>products[n][0].toLowerCase();
 function translate(){
  t=data[lang];document.documentElement.lang=lang==='pt'?'pt-BR':'en';document.title='OpenVez — '+t.motto;
  $('meta[name=description]').content=t.mission;
+ $('#infographic-thumb').src='assets/'+posterFile(lang)+'-thumb.webp';
  $$('[data-i]').forEach(el=>el.textContent=t[el.dataset.i]);
  $('#lang-code').textContent=lang==='pt'?'PT-BR':'EN';
  $$('[data-locale]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.locale===lang)));
  for(const [sel,key] of [['#lang-toggle','language'],['#access','access'],['#mobile-toggle','menu'],['#close-modal','close'],['#links','menu']])$(sel).setAttribute('aria-label',t[key]);
- $('#product-menu').innerHTML=products.map(([name],n)=>'<button class="'+id(n)+'" data-product="'+n+'"><span class="mini">'+icon(id(n))+'</span>OpenVez '+name+'</button>').join('')+'<a href="#products" class="all">'+t.all+'</a>';
+ $('#product-menu').innerHTML=products.map(([name],n)=>'<button class="'+id(n)+'" aria-haspopup="dialog" data-product="'+n+'"><span class="mini">'+icon(id(n))+'</span>OpenVez '+name+'</button>').join('')+'<a href="#products" class="all">'+t.all+'</a>';
  $('#catalog').innerHTML=products.map((p,n)=>'<button class="product '+id(n)+'" data-product="'+n+'" aria-haspopup="dialog"><span class="prod-head"><span class="prod-name">'+title(n)+'</span><i class="plus" aria-hidden="true">'+svg('plus')+'</i></span>'+art(n)+'<span class="prod-copy">'+textFor(n)[0]+'</span>'+badge(n)+'</button>').join('');
  $('#principles').innerHTML=t.principles.map(([ic,h,p])=>'<div>'+icon(ic)+'<div><h4>'+h+'</h4><p>'+p+'</p></div></div>').join('');
  $('#questions').innerHTML=t.qa.map(([h,p])=>'<details><summary>'+h+icon('plus')+'</summary><p>'+p+'</p></details>').join('');
@@ -110,7 +111,7 @@ document.addEventListener('click',e=>{
  if(b.hasAttribute('data-choice'))demo(+b.dataset.choice);
  if(b.hasAttribute('data-confirm'))demo(+b.dataset.confirm,true);
  if(b.id==='access'||b.matches('.footer-access'))access();
- if(b.id==='poster')showPoster(lang);
+ if(b.id==='poster'||b.id==='preview-poster')showPoster(lang);
  if(b.id==='privacy')show('privacy','<h2 id="modal-title">'+t.privacy+'</h2><p>'+t.private+'</p>');
  if(b.id==='back'){modal.close();$('#products').scrollIntoView()}
  if(b.id==='close-modal')modal.close()
