@@ -60,6 +60,7 @@ module.exports = async function checkPreferences(browser, { loadApp, checkLayout
   async function openPage(locale, simulate) {
     const page = await browser.newPage({ locale, reducedMotion: 'no-preference' });
     page.on('pageerror', error => errors.push(error.name));
+    await page.addInitScript(() => Object.defineProperty(window, 'speechSynthesis', { value: undefined }));
     if (simulate) await page.addInitScript(simulate);
     await loadApp(page);
     await page.click('#settings');

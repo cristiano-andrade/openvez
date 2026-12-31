@@ -22,6 +22,10 @@ Open [localhost:3001](http://127.0.0.1:3001/). Select English, then **Listen to 
 
 An update waits for tabs using the previous version to close. An incomplete download leaves the previous version available. Development builds omit the service worker. If WebAssembly fails to start, you can still point to phrases in either language.
 
+## Play a message
+
+Confirm a message, then choose **Play message**. Talk uses a matching voice only if the browser identifies it as local. **Stop audio**, changing the message or language, pausing and leaving the page all stop playback. If audio is unavailable, the message stays on screen.
+
 ## Remember display settings
 
 Changes last for this visit unless you choose **Settings → Save on this device**. Talk saves only language, text size, contrast and reduced motion in this browser. If storage is unavailable, you can still use the board.
@@ -51,7 +55,7 @@ NODE_PATH="$tools_dir/node_modules" node scripts/check-offline.cjs
 
 The [test](../../scripts/check-controls.cjs) compares the board with the [Rust examples](../../docs/architecture/examples/transitions.json) after disconnecting the network. It checks focus and names in Chrome’s accessibility tree, including one- and two-column layouts. It also covers contrast, target sizes, forced colors, reduced motion, 200% text, system fonts and a blocked WebAssembly download.
 
-The same command [checks IndexedDB](../../scripts/check-preferences.cjs) before and after a turn, reload and reset. It also tries malformed records, blocked storage and aborted transactions.
+The same command [checks IndexedDB](../../scripts/check-preferences.cjs) before and after a turn, reload and reset. It also [simulates speech](../../scripts/check-speech.cjs) to check cancellation, missing voices and playback errors.
 
 The [offline test](../../scripts/check-offline.cjs) starts a loopback server. It checks a fresh install, a cold start without a connection, a missing update file and recovery after cache eviction.
 

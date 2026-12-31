@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const { join } = require('node:path');
 const { chromium } = require('playwright-core');
 const checkPreferences = require('./check-preferences.cjs');
+const checkSpeech = require('./check-speech.cjs');
 const board = require('../docs/architecture/examples/board.json');
 const traces = require('../docs/architecture/examples/transitions.json');
 const pt = require('../docs/architecture/examples/pt-BR.json');
@@ -393,6 +394,7 @@ async function main() {
       await checkBoard(browser, catalog, true);
     }
     await checkPreferences(browser, { loadApp, checkLayout, checkTurn });
+    await checkSpeech(browser, loadApp);
     const fallback = await browser.newPage();
     await loadApp(fallback, { blockWasm: true });
     const text = await fallback.innerText('#fallback');
