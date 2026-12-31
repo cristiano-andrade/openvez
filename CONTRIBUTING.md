@@ -46,4 +46,4 @@ Open a focused PR with evidence and a link to the issue. Use `Closes #N` only fo
 
 ## Licensing
 
-The bundled fonts include their own licenses. A project-wide software and artwork license has not been selected. Resolve those terms before a public package release or reuse outside the project.
+Code and documentation contributions follow the [Apache License 2.0](LICENSE). Keep third-party license notices with their files.

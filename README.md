@@ -31,3 +31,7 @@ With [rustup](https://rustup.rs/) installed, run `cargo test --workspace --locke
 | Contribute | [Contribution guide](CONTRIBUTING.md) · [GitHub setup](docs/github/README.md) |
 
 Use fictional data in code, examples, screenshots and issues. Keep personal names, photos, voice samples and health information off the repository.
+
+## License
+
+The [Apache License 2.0](LICENSE) covers the code and documentation. It excludes the OpenVez name, logos, mascot and illustrations. [Nunito](docs/brand/fonts/LICENSE-Nunito.txt) and [DM Sans](docs/brand/fonts/LICENSE-DMSans.txt) use the SIL Open Font License.
