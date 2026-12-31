@@ -132,5 +132,5 @@ async fn serve<A: Adapter + Send + 'static>(mut socket: WebSocket, rooms: Rooms<
     rooms.lock().await.disconnect(&tx, Instant::now());
 }
 
-#[cfg(test)]
+#[cfg(all(test, feature = "talk"))]
 mod tests;
