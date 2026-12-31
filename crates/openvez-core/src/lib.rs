@@ -1,5 +1,9 @@
-//! Locale-independent identifiers shared by OpenVez products.
+//! Board definitions and locale-independent message identifiers.
 
+mod board;
+
+pub use board::{Board, BoardError, BoardErrorKind, BoardField, Card};
+use serde::Serialize;
 use std::fmt;
 
 /// A message key whose spelling stays the same across languages.
@@ -15,7 +19,8 @@ use std::fmt;
 /// assert_eq!(MessageId::new(" music"), Err(MessageIdError::SurroundingWhitespace));
 /// # Ok::<(), MessageIdError>(())
 /// ```
-#[derive(Clone, PartialEq, Eq)]
+#[derive(Clone, PartialEq, Eq, Serialize)]
+#[serde(transparent)]
 pub struct MessageId(String);
 
 impl MessageId {
@@ -26,13 +31,7 @@ impl MessageId {
     /// Rejects empty or whitespace-only input and any leading or trailing
     /// Unicode whitespace. The caller must correct the input explicitly.
     pub fn new(value: &str) -> Result<Self, MessageIdError> {
-        let trimmed = value.trim();
-        if trimmed.is_empty() {
-            return Err(MessageIdError::Empty);
-        }
-        if trimmed != value {
-            return Err(MessageIdError::SurroundingWhitespace);
-        }
+        validate_id(value)?;
         Ok(Self(value.to_owned()))
     }
 
@@ -40,6 +39,17 @@ impl MessageId {
     pub fn as_str(&self) -> &str {
         &self.0
     }
+}
+
+fn validate_id(value: &str) -> Result<(), MessageIdError> {
+    let trimmed = value.trim();
+    if trimmed.is_empty() {
+        return Err(MessageIdError::Empty);
+    }
+    if trimmed != value {
+        return Err(MessageIdError::SurroundingWhitespace);
+    }
+    Ok(())
 }
 
 // A message key can reveal a person's choice in diagnostic output.

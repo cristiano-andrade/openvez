@@ -18,7 +18,7 @@ Open [localhost:3000](http://127.0.0.1:3000/). In English, select **Try My Turn*
 
 ## Test the Rust library
 
-[`openvez-core`](crates/openvez-core/src/lib.rs) validates message IDs such as `water` and `more_time`. The portal runs independently. The [offline Rust board](docs/architecture/README.md) is still in development.
+[`openvez-core`](crates/openvez-core/src/lib.rs) validates message IDs and [version 1 board definitions](docs/architecture/README.md#board-format). The portal runs independently. The offline Rust app is still in development.
 
 With [rustup](https://rustup.rs/) installed, run this from the repository root.
 

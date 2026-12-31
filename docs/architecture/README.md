@@ -1,20 +1,31 @@
 # OpenVez Talk architecture
 
-The [Rust workspace](../../Cargo.toml) currently contains [`openvez-core`](../../crates/openvez-core/src/lib.rs). It checks the spelling of a `MessageId`, including whitespace at either end. A valid ID may still be unknown to a board. The [portal demo](../portal.md) runs separately in JavaScript.
+The [Rust workspace](../../Cargo.toml) currently contains [`openvez-core`](../../crates/openvez-core/src/lib.rs). The [portal demo](../portal.md) runs separately in JavaScript.
 
-## Planned components
+## Components
 
 | Component | Responsibility |
 | --- | --- |
 | `crates/openvez-core` | Validate IDs and board definitions. Return typed errors without the input. |
-| `products/talk` | Take a state and an event. Return the next state and any requested effect. |
-| `apps/web` | Render with Leptos and WebAssembly. Handle focus, language, storage and local speech. Build with Trunk. |
+| `products/talk` (planned) | Take a state and an event. Return the next state and any requested effect. |
+| `apps/web` (planned) | Render with Leptos and WebAssembly. Handle focus, language, storage and local speech. Build with Trunk. |
 
 Keep core and Talk independent of the browser, clocks, network and storage. See [why we share Rust code](decisions/0001-rust-workspace.md) and [what stays on the device](decisions/0002-local-first.md).
 
+## Board format
+
+[`Board::from_json`](../../crates/openvez-core/src/board.rs) reads [schema version 1](examples/board.json). Serialize a validated board with `serde_json::to_string(&board)`. List order is preserved.
+
+- Use the fields in the example exactly once. Board and message IDs cannot be blank or have surrounding whitespace.
+- Use distinct BCP 47 language tags. Case alone does not distinguish tags. The default must match one entry exactly for catalog lookup.
+- Use ASCII letters, digits, underscores or hyphens for icon keys. Talk will check for matching artwork and message translations.
+- Keep message IDs unique within each list. A card and a quick reply may share an ID.
+
+A `BoardError` gives the reason and a zero-based location such as `cards[1].icon`. It never includes the input. See the [round-trip and error tests](../../crates/openvez-core/tests/board.rs).
+
 ## Board and session contract
 
-The [board](examples/board.json) has six ordered cards and four quick replies. Two IDs, `something_else` and `more_time`, appear in both lists. Give each choice one focus stop. Reject duplicates within a list, unsupported versions, missing translations and unknown icons. Keep the bundled board available if a replacement fails validation.
+The example has six cards and four quick replies. Two IDs, `something_else` and `more_time`, appear in both lists. Give each choice one focus stop. Keep the bundled board available if a replacement fails validation.
 
 Use the same keys in the [English](examples/en.json) and [Brazilian Portuguese](examples/pt-BR.json) catalogs. Prefer the person's explicit choice, then a supported browser language, then the board default. A language change keeps the selected ID, updates the document language and stops audio.
 

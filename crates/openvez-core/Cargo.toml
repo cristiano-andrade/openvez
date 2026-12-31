@@ -4,3 +4,8 @@ version = "0.1.0"
 edition.workspace = true
 license.workspace = true
 publish = false
+
+[dependencies]
+oxilangtag = "0.1.6"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
