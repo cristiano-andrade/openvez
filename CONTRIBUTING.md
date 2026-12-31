@@ -1,32 +1,49 @@
 # Contributing to OpenVez
 
-Start with the [architecture](docs/architecture/README.md) and [brand guide](docs/brand/README.md). Use synthetic examples. Never attach a real conversation, personal photo, voice sample, clinical information or credentials. A short written description of the problem is enough.
+## Start with an issue
 
-## Check the documentation
+[Search open and closed issues](https://github.com/cristiano-andrade/openvez/issues?q=is%3Aissue). If the problem is new, [report a bug](https://github.com/cristiano-andrade/openvez/issues/new?template=bug_report.yml) or [suggest a feature](https://github.com/cristiano-andrade/openvez/issues/new?template=feature_request.yml).
 
-Run from the repository root using Python 3.9 or newer. The scripts use only the standard library.
+Use fictional examples. Keep private conversations, photos, voice recordings, medical information and credentials out of public reports.
+
+## Make a change
+
+1. [Fork OpenVez](https://github.com/cristiano-andrade/openvez/fork), clone your fork, and create a branch from the latest `main`.
+2. Write code, docs, issues and pull requests in English. Keep portal text and messages in sync in English and Brazilian Portuguese.
+3. Check the part you changed. Include a regression test for a bug when possible.
+
+| Change | Where to start | What to check |
+| --- | --- | --- |
+| Documentation | [README](README.md) | Follow the steps and open the links. |
+| Portal | [Run the demo](README.md#run-the-demo) | Follow the [portal checks](docs/portal.md) in both languages. |
+| Board messages | [Example catalogs](docs/architecture/examples/) | Keep IDs stable and run the Python checks below. |
+| Rust | [Architecture](docs/architecture/README.md) | Run the Rust checks below. |
+
+### Example data and roadmap
+
+Run from the repository root with Python 3.9 or newer. Both checks run offline.
 
 ```sh
 python3 docs/architecture/examples/validate.py
 python3 docs/github/validate.py
 ```
 
-The first check validates the sample board and the references in its bilingual catalogs and test traces. The second checks the import specification. Neither executes an application or calls GitHub.
+### Rust quality checks
 
-## Rust quality checks
-
-Install [rustup](https://rustup.rs/) and a native linker. From the root of a clean checkout, Cargo uses [the pinned stable toolchain](rust-toolchain.toml) with rustfmt and Clippy. The workspace uses Rust edition 2024 and a single committed `Cargo.lock`. Build and test the library and its documentation example with the following commands.
+Install [rustup](https://rustup.rs/) and a native linker. Cargo uses the [pinned toolchain](rust-toolchain.toml). From a clean checkout, run the same checks as [CI](.github/workflows/ci.yml).
 
 ```sh
-cargo build --workspace --locked
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+cargo build --workspace --locked
 cargo test --workspace --all-features --locked
 cargo test --workspace --doc --locked
-git diff --check
 ```
 
-For local coverage, install the tools once per toolchain and run the coverage check. Report missing tools explicitly. Keep at least 80% line coverage in the core and test meaningful error paths. Keep domain tests independent of network services.
+<details>
+<summary>Check core coverage (80% minimum)</summary>
+
+The first two commands install the coverage tools.
 
 ```sh
 rustup component add llvm-tools-preview
@@ -34,16 +51,12 @@ cargo install cargo-llvm-cov --version 0.9.4 --locked
 cargo llvm-cov --package openvez-core --locked --fail-under-lines 80
 ```
 
-## Issues and pull requests
+</details>
 
-Search existing open and closed issues first. Write a descriptive English title without prefixes. Include expected behavior, acceptance criteria, tests, and limits. Use the [Project workflow](docs/github/README.md) for status and priority. Keep one issue per independently reviewable change. Reuse the original issue when an attempt is incomplete.
+## Open a pull request
 
-Branch from the current default branch. Use small Conventional Commits, for example `feat(core): validate message identifiers`. Submit related implementation, tests and documentation together. Explain new dependencies and update Cargo.lock. Never commit secrets, temporary output or local settings.
+Run `git diff --check`. Keep commits focused, for example `fix(core): reject blank message IDs`. Explain dependency changes and commit the updated `Cargo.lock`.
 
-For UI changes, include keyboard and non-audio evidence, both locales, narrow screens, enlarged text, high contrast and offline reload. Identify tested browsers, assistive technologies and remaining gaps. For bindings, demonstrate an installed consumer. For the API, include authorization and conflict tests. Mark unrelated checks as inapplicable with a reason.
-
-Open a focused PR with evidence and a link to the issue. Use `Closes #N` only for complete scope. Verify the remote head and CI. Keep the item In Review until merge. Before marking Done, verify the target branch, acceptance criteria and checks, then record the delivery links. A failing or unverified delivery stays open.
-
-## Licensing
+Push your branch to your fork and open a PR against `main`. Link the issue and describe what you tested and what you couldn't check. Use `Closes #N` only when the PR covers the whole issue. See [how we track issues](docs/github/README.md).
 
 Code and documentation contributions follow the [Apache License 2.0](LICENSE). Keep third-party license notices with their files.
