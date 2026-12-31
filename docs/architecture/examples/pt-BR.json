@@ -1,0 +1,28 @@
+{
+  "locale": "pt-BR",
+  "messages": {
+    "music": {"label": "Ouvir música", "text": "Quero ouvir música."},
+    "photos": {"label": "Ver fotos", "text": "Quero ver fotos."},
+    "water": {"label": "Beber água", "text": "Quero beber água."},
+    "rest": {"label": "Descansar", "text": "Quero descansar."},
+    "something_else": {"label": "Outra coisa", "text": "Quero outra coisa."},
+    "more_time": {"label": "Mais tempo", "text": "Preciso de mais tempo."},
+    "yes": {"label": "Sim", "text": "Sim."},
+    "no": {"label": "Não", "text": "Não."}
+  },
+  "ui": {
+    "title": "Minha Vez",
+    "choose": "O que você quer fazer?",
+    "review": "É isso que você quer dizer?",
+    "confirm": "Confirmar mensagem",
+    "correct": "Não foi isso",
+    "showing": "Sua mensagem",
+    "play": "Ouvir mensagem",
+    "stop": "Parar áudio",
+    "resume": "Continuar de onde parei",
+    "reset": "Escolher de novo",
+    "audio_unavailable": "O áudio está indisponível. A mensagem está na tela.",
+    "offline_ready": "A prancha está pronta para usar sem internet.",
+    "offline_unavailable": "A prancha pode precisar de internet na próxima vez."
+  }
+}
