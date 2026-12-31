@@ -1,10 +1,19 @@
 mod board;
 mod settings;
+mod speech;
 
 use board::Board;
 use leptos::{ev, mount::mount_to_body, prelude::*};
 use openvez_core::MessageId;
 use openvez_talk::{Event, MyTurn, Phase};
+use speech::Audio;
+use wasm_bindgen::prelude::*;
+
+#[wasm_bindgen(module = "/src/offline.js")]
+extern "C" {
+    #[wasm_bindgen(js_name = watchOffline)]
+    fn watch_offline(report: JsValue);
+}
 
 fn main() {
     // Leave the bilingual HTML in place until both content and UI are ready.
@@ -17,6 +26,11 @@ fn main() {
 
 fn app(talk: MyTurn) -> impl IntoView {
     let board = Board::new(talk);
+    let offline = RwSignal::new(None);
+    let report = Closure::<dyn Fn(bool, bool)>::new(move |ready, existing| {
+        offline.set(Some((ready, existing)));
+    });
+    watch_offline(report.into_js_value());
     let (cards, replies) = board.talk.with_value(|talk| {
         let cards = talk.board().cards();
         let replies = talk.board().quick_replies();
@@ -50,6 +64,17 @@ fn app(talk: MyTurn) -> impl IntoView {
             {turn(board)}
             <div class="feedback" role="status" aria-atomic="true">{board.feedback}</div>
         </main>
+        <footer class="wrap" id="offline">
+            // On a cold start the reader already reads the cached page from the top.
+            {move || (offline.get() == Some((true, true))).then(|| board.ui("offline_ready"))}
+            <span aria-live="polite" aria-atomic="true">
+                {move || match offline.get() {
+                    Some((false, _)) => Some(board.ui("offline_unavailable")),
+                    Some((true, false)) => Some(board.ui("offline_ready")),
+                    _ => None,
+                }}
+            </span>
+        </footer>
     }
 }
 
@@ -77,6 +102,8 @@ fn choice(board: Board, id: &MessageId, icon: &str, reply: bool) -> impl IntoVie
 }
 
 fn turn(board: Board) -> impl IntoView {
+    let unavailable = move || board.audio.get() == Audio::Unavailable;
+    let playing = move || board.audio.get() == Audio::Playing;
     let paused = move || board.state.with(|s| s.is_paused());
     let reviewing = move || {
         board
@@ -131,11 +158,24 @@ fn turn(board: Board) -> impl IntoView {
                 </div>
                 <Show when=move || showing() && !paused()>
                     <div class="audio">
-                        <button class="talk-control" disabled aria-describedby="unavailable">
-                            <svg aria-hidden="true"><use href="#muted"/></svg>
-                            {move || board.ui("play")}
+                        <button id="audio" class="talk-control ov-focus"
+                            disabled=unavailable
+                            aria-describedby=move || unavailable().then_some("unavailable")
+                            on:click=move |_| match board.audio.get_untracked() {
+                                Audio::Ready => board.dispatch(Event::Play),
+                                Audio::Playing => speech::stop(),
+                                Audio::Unavailable => {}
+                            }>
+                            <svg aria-hidden="true"><use href=move || match board.audio.get() {
+                                Audio::Unavailable => "#muted",
+                                Audio::Ready => "#speaker",
+                                Audio::Playing => "#stop",
+                            }/></svg>
+                            {move || board.ui(if playing() { "stop" } else { "play" })}
                         </button>
-                        <span id="unavailable">{move || board.ui("audio_unavailable")}</span>
+                        <span id="unavailable" aria-live="polite">
+                            {move || unavailable().then(|| board.ui("audio_unavailable"))}
+                        </span>
                     </div>
                 </Show>
             </div>

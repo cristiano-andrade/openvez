@@ -1,6 +1,7 @@
+use super::speech::{self, Audio};
 use leptos::{ev, prelude::*, wasm_bindgen::JsCast};
 use openvez_core::MessageId;
-use openvez_talk::{Catalog, Event, MyTurn, Phase, State};
+use openvez_talk::{Catalog, Event, MyTurn, Outcome, Phase, State};
 
 #[derive(Clone, Copy)]
 pub struct Board {
@@ -8,6 +9,7 @@ pub struct Board {
     pub state: RwSignal<State>,
     pub locale: RwSignal<String>,
     pub feedback: RwSignal<String>,
+    pub audio: ReadSignal<Audio>,
     resume_focus: StoredValue<Option<String>>,
 }
 
@@ -15,6 +17,7 @@ impl Board {
     pub fn new(talk: MyTurn) -> Self {
         let locale = resolve_locale(&talk, None, window().navigator().language().as_deref());
         let board = Self {
+            audio: speech::watch(locale),
             locale: RwSignal::new(locale.to_owned()),
             talk: StoredValue::new(talk),
             state: RwSignal::new(State::default()),
@@ -28,6 +31,7 @@ impl Board {
         });
         // A page restored from browser history must not expose the last turn.
         let exit = window_event_listener_untyped("pagehide", move |_| {
+            speech::stop();
             board.resume_focus.set_value(None);
             board.feedback.set(String::new());
             board.state.set(State::default());
@@ -41,6 +45,7 @@ impl Board {
             let browser = window().navigator().language();
             let locale = resolve_locale(talk, language, browser.as_deref());
             if locale != self.locale.get_untracked() {
+                speech::set_language(locale);
                 self.locale.set(locale.to_owned());
                 self.feedback.set(self.summary());
             }
@@ -118,9 +123,16 @@ impl Board {
         };
         let cleared = matches!(event, Event::Correct | Event::Reset);
         let next = self.talk.with_value(|talk| talk.transition(state, event));
+        if let Outcome::RequestLocalSpeech(id) = next.outcome {
+            let text = self
+                .translate(|catalog| catalog.message(&id).expect("validated choice").text.clone());
+            speech::speak(&text);
+            return;
+        }
         if self.state.with_untracked(|current| *current == next.state) {
             return;
         }
+        speech::stop();
         self.feedback.set(String::new());
         self.state.set(next.state);
         // Let Leptos mount the controls before the next key event. A focused

@@ -50,7 +50,7 @@ Stop playback on **Stop**, any state change or a hidden page. Keep choices in me
 
 ## Offline use
 
-- Cache one complete release at a time. Announce offline readiness once the service worker controls the page and has cached every required asset.
+- The [production build](../../apps/web/build-offline.mjs) lists each static asset and its digest. Announce offline readiness once the [worker](../../apps/web/worker.js) controls the page and verifies the complete release.
 - Keep the previous release available to active sessions and on failed updates. An interrupted first visit or storage eviction may require another connected visit.
 - On explicit save, the [web adapter](../../apps/web/src/preferences.js) writes one IndexedDB record for language, text size, contrast and reduced motion. Ignore malformed records. Reset removes the record. Storage failures leave the board usable in memory.
 - Show readable HTML if WebAssembly fails to load. The board needs no account or [optional server](sdks.md).

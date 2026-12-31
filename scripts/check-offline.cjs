@@ -1,0 +1,169 @@
+'use strict';
+
+// Use a real HTTP origin. Browser routing mocks cannot intercept a worker's downloads.
+const assert = require('node:assert/strict');
+const { createServer } = require('node:http');
+const { once } = require('node:events');
+const { extname, join } = require('node:path');
+const { readFileSync, readdirSync } = require('node:fs');
+const { createHash } = require('node:crypto');
+const { chromium } = require('playwright-core');
+const checkSession = require('./check-session.cjs');
+const pt = require('../docs/architecture/examples/pt-BR.json');
+const en = require('../docs/architecture/examples/en.json');
+
+const dir = join(__dirname, '../apps/web/dist');
+const types = {
+  '.html': 'text/html', '.js': 'text/javascript', '.wasm': 'application/wasm',
+  '.css': 'text/css', '.svg': 'image/svg+xml', '.ttf': 'font/ttf',
+  '.webmanifest': 'application/manifest+json'
+};
+const files = new Map(readdirSync(dir, { recursive: true }).filter(path => types[extname(path)])
+  .map(path => [path, readFileSync(join(dir, path))]));
+assert.ok(files.has('sw.js'), 'Run trunk build --release first');
+
+// A second deployment names a new Wasm file. Change the matching HTML integrity
+// in the worker so that only withholding the new binary can break this install.
+function nextBuild() {
+  const previous = [...files.keys()].find(file => file.endsWith('.wasm'));
+  const next = 'next.wasm';
+  const hash = html => createHash('sha256').update(html).digest('base64');
+  const before = files.get('index.html').toString();
+  const after = before.replaceAll(previous, next);
+  files.set('index.html', after);
+  files.set('sw.js', files.get('sw.js').toString()
+    .replace(/const release = .*?;/, 'const release = "next";')
+    .replaceAll(previous, next).replace(hash(before), hash(after)));
+  files.set(next, files.get(previous));
+  files.delete(previous);
+  return next;
+}
+
+async function checkCache(page, scope) {
+  const [names, urls] = await page.evaluate(async () => {
+    const names = await caches.keys();
+    const entries = await (await caches.open(names[0])).keys();
+    return [names, entries.map(entry => entry.url).sort()];
+  });
+  assert.equal(names.length, 1);
+  assert.deepEqual(urls, [...files.keys()].filter(file => file !== 'sw.js')
+    .map(file => scope + file).sort());
+  return names[0];
+}
+
+async function main() {
+  let blocked, disconnected = false;
+  const requests = [];
+  const server = createServer((request, response) => {
+    const path = request.url.slice('/talk/'.length) || 'index.html';
+    requests.push(request.url);
+    if (disconnected) return response.destroy();
+    if (request.url === '/outside') return response.writeHead(200, { 'Content-Type': 'text/html' }).end('<p>Outside the board</p>');
+    if (path === 'api') return response.end('{}');
+    if (path === blocked || !files.has(path)) return response.writeHead(404).end();
+    response.writeHead(200, { 'Content-Type': types[extname(path)], 'Cache-Control': 'no-cache' });
+    response.end(files.get(path));
+  });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const scope = 'http://127.0.0.1:' + server.address().port + '/talk/';
+  const browser = await chromium.launch({
+    ...process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : { channel: 'chrome' },
+    ignoreDefaultArgs: ['--disable-back-forward-cache']
+  });
+  try {
+    await checkSession(browser, scope, files, checkCache);
+    const profile = await browser.newContext({ locale: 'pt-BR' });
+    profile.setDefaultTimeout(10000);
+    const visit = async (file = '') => {
+      const page = await profile.newPage();
+      await page.goto(scope + file, { waitUntil: 'domcontentloaded' });
+      await page.locator('#language').waitFor();
+      return page;
+    };
+
+    // A first install fails while the loaded board still works with system fonts.
+    blocked = 'fonts/nunito-bold.ttf';
+    let page = await visit();
+    await page.getByText(pt.ui.offline_unavailable).waitFor();
+    assert.equal(await page.evaluate(() => !!navigator.serviceWorker.controller), false);
+    assert.deepEqual(await page.evaluate(() => caches.keys()), []);
+    await page.selectOption('#language', 'en');
+    await page.getByText(en.ui.offline_unavailable).waitFor();
+    await page.close();
+
+    blocked = undefined;
+    page = await visit('index.html');
+    await page.getByText(pt.ui.offline_ready).waitFor();
+    assert.ok(await page.evaluate(() => !!navigator.serviceWorker.controller));
+    await page.evaluate(() => fetch('./api').then(response => response.json()));
+    assert.ok(requests.includes('/talk/api'));
+    const original = await checkCache(page, scope);
+    await page.close();
+
+    disconnected = true;
+    await profile.setOffline(true);
+    page = await visit();
+    await page.getByText(pt.ui.offline_ready).waitFor();
+    await page.selectOption('#language', 'en');
+    await page.getByText(en.ui.offline_ready).waitFor();
+    await page.click('#choice-water');
+    await page.click('#confirm');
+    assert.equal(await page.innerText('#sentence'), en.messages.water.text);
+
+    // The current page and the next cold start must survive a partial update.
+    disconnected = false;
+    await profile.setOffline(false);
+    blocked = nextBuild();
+    const update = () => page.evaluate(async () => {
+      const registration = await navigator.serviceWorker.getRegistration();
+      await registration.update();
+    });
+    await update();
+    await page.getByText(en.ui.offline_unavailable).waitFor();
+    assert.ok(requests.includes('/talk/' + blocked));
+    assert.deepEqual(await page.evaluate(() => caches.keys()), [original]);
+    assert.equal(await page.innerText('#sentence'), en.messages.water.text);
+    await page.close();
+    disconnected = true;
+    await profile.setOffline(true);
+    page = await visit('index.html');
+    await page.getByText(pt.ui.offline_ready).waitFor();
+    assert.equal(await page.locator('#turn').count(), 0);
+
+    // A successful update waits for the old client. Activation can then retire its cache.
+    disconnected = false;
+    blocked = undefined;
+    await profile.setOffline(false);
+    await page.click('#choice-no');
+    await update();
+    await page.waitForFunction(async () => !!(await navigator.serviceWorker.getRegistration()).waiting);
+    assert.equal((await page.evaluate(() => caches.keys())).length, 2);
+    assert.equal(await page.innerText('#sentence'), pt.messages.no.text);
+    await page.close();
+    disconnected = true;
+    await profile.setOffline(true);
+    page = await visit();
+    await page.getByText(pt.ui.offline_ready).waitFor();
+    assert.notEqual(await checkCache(page, scope), original);
+    assert.equal(await page.locator('link[as="fetch"]').getAttribute('href'), './next.wasm');
+    // An evicted asset must invalidate readiness until a connected visit repairs it.
+    await page.evaluate(async () => {
+      const cache = await caches.open((await caches.keys())[0]);
+      await cache.delete('./mark.svg');
+    });
+    await page.reload();
+    await page.getByText(pt.ui.offline_unavailable).waitFor();
+    disconnected = false;
+    await profile.setOffline(false);
+    await page.reload();
+    await page.getByText(pt.ui.offline_ready).waitFor();
+    await checkCache(page, scope);
+    console.log('Cold offline start, bilingual board, failed install, partial update and activation passed.');
+  } finally {
+    await browser.close();
+    server.close();
+  }
+}
+
+main().catch(error => { console.error(error); process.exitCode = 1; });

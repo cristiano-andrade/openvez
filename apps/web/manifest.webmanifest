@@ -1,0 +1,13 @@
+{
+  "name": "OpenVez Talk",
+  "short_name": "OpenVez Talk",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eaf4ff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "./mark.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
