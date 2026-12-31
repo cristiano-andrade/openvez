@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/openvez-core"]
+members = ["crates/openvez-core", "products/talk"]
 resolver = "3"
 
 [workspace.package]
