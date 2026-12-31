@@ -1,0 +1,112 @@
+body {
+  margin: 0;
+  background: var(--ov-soft);
+  color: var(--ov-ink);
+  font: var(--ov-body-size) / var(--ov-body-leading) var(--ov-font-body);
+  overflow-wrap: anywhere;
+}
+
+.wrap {
+  width: min(1056px, 100% - 48px);
+  margin-inline: auto;
+}
+
+header {
+  container-type: inline-size;
+  background: var(--ov-surface);
+  border-bottom: 1px solid var(--ov-line);
+}
+
+.bar, .brand, .settings, .settings button, .sample, .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.sample { justify-content: space-between; }
+.bar { padding-block: 16px; justify-content: center; }
+.brand { margin-right: auto; color: var(--ov-product-tone); font: 700 1.5rem var(--ov-font-display); }
+.brand img { padding-right: 16px; border-right: 2px solid var(--ov-line); }
+.settings { gap: 12px; justify-content: center; }
+
+.bar button, .bar select {
+  min-width: var(--ov-touch-target);
+  min-height: var(--ov-touch-target);
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 2px solid transparent;
+  border-radius: var(--ov-radius-control);
+  color: var(--ov-ink);
+  background: var(--ov-surface);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.settings button { gap: 8px; justify-content: center; }
+.settings svg { width: 24px; height: 24px; }
+.settings b { font: 700 1.375rem var(--ov-font-display); }
+.bar select { border-color: var(--ov-body); }
+.settings button:hover { text-decoration: underline; }
+.settings button[aria-pressed="true"] {
+  border-color: currentColor;
+  background: var(--ov-soft);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+main { container-type: inline-size; padding-block: 36px 48px; }
+.eyebrow, #status {
+  margin: 0;
+  font-weight: 700;
+  color: var(--ov-product-tone);
+}
+
+h1, h2, #sentence { font: 700 2.375rem / 1.375 var(--ov-font-display); }
+h1 { margin: 4px 0 24px; }
+h2 { margin: 32px 0 16px; font-size: 1.5rem; }
+.choices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.sample {
+  background: var(--ov-surface);
+  border-radius: var(--ov-radius-card);
+  padding: 24px;
+  margin-top: 32px;
+  gap: 24px;
+}
+output { flex: 1 1 16rem; }
+#status.talk-paused { color: var(--ov-ink); }
+#sentence { display: block; font-size: 1.625rem; margin-top: 4px; }
+.actions { gap: 20px; }
+.actions > * { flex: 1 1 auto; }
+
+html[data-large] { font-size: 200%; }
+
+@media (max-width: 48rem) {
+  h1 { font-size: 2.125rem; }
+  .talk-card { font-size: 1.375rem; }
+}
+
+/* Use the actual text size when the preview doubles the root font. */
+@container (width < 52rem) {
+  .bar { gap: 8px; padding-block: 12px; }
+  .brand { gap: 8px; margin: 0; }
+  .brand img { width: 120px; height: auto; padding-right: 8px; }
+  .settings { width: 100%; }
+  .bar button, .bar select { padding-inline: 8px; }
+}
+@container (width < 48rem) {
+  .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .talk-reply { flex-direction: column; gap: 4px; }
+  .sample { padding: 20px; }
+}
+@container (width < 21rem) {
+  .choices { grid-template-columns: 1fr; }
+  .actions { width: 100%; }
+  .actions button { flex-direction: column; padding-inline: 8px; }
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR" data-ov-product="talk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OpenVez Talk</title>
+    <link rel="icon" href="../../../docs/brand/assets/mark.svg">
+    <link rel="stylesheet" href="../../../docs/brand/tokens.css">
+    <link rel="stylesheet" href="../controls.css">
+    <link rel="stylesheet" href="preview.css">
+    <script type="module" src="preview.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <img src="../../../docs/brand/assets/openvez.svg" alt="OpenVez" width="148" height="36">
+          Talk
+        </div>
+        <select id="language" class="ov-focus">
+          <option lang="pt-BR" value="pt-BR">Português</option>
+          <option lang="en" value="en">English</option>
+        </select>
+        <div class="settings">
+          <button class="ov-focus" id="large" aria-pressed="false">
+            <b aria-hidden="true">Aa</b><span data-copy="large"></span>
+          </button>
+          <button class="ov-focus" id="contrast" aria-pressed="false">
+            <svg aria-hidden="true"><use href="symbols.svg#contrast"/></svg>
+            <span data-copy="contrast"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <p class="eyebrow"><span data-ui="title"></span> · <span data-copy="preview"></span></p>
+      <h1 id="question" data-ui="choose"></h1>
+      <div class="choices" id="cards" role="group" aria-labelledby="question"></div>
+      <h2 id="quick" data-copy="replies"></h2>
+      <div class="choices" id="replies" role="group" aria-labelledby="quick"></div>
+      <template id="choice">
+        <button class="talk-control ov-focus">
+          <svg aria-hidden="true"><use/></svg><span></span>
+        </button>
+      </template>
+      <section class="sample" aria-labelledby="status">
+        <output>
+          <strong id="status"></strong>
+          <span id="sentence"></span>
+        </output>
+        <div class="actions">
+          <button class="talk-control talk-action ov-focus" id="reset">
+            <svg aria-hidden="true"><use href="symbols.svg#return"/></svg><span></span>
+          </button>
+          <button class="talk-control ov-focus" disabled aria-describedby="unavailable">
+            <svg aria-hidden="true"><use href="symbols.svg#muted"/></svg><span data-ui="play"></span>
+          </button>
+          <span hidden id="unavailable" data-ui="audio_unavailable"></span>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
