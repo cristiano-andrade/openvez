@@ -16,9 +16,9 @@ python3 -m http.server 3000 --bind 127.0.0.1 --directory apps/portal
 
 Open [localhost:3000](http://127.0.0.1:3000/). In English, select **Try My Turn**, choose **Listen to music**, then **That’s not it**. Choose **Drink water** and confirm to show “I want to drink water.”
 
-## Test the Rust library
+## Test the Rust workspace
 
-[`openvez-core`](crates/openvez-core/src/lib.rs) validates message IDs and [version 1 board definitions](docs/architecture/README.md#board-format). The portal runs independently. The offline Rust app is still in development.
+[`openvez-core`](crates/openvez-core/src/lib.rs) validates message IDs and [board definitions](docs/architecture/README.md#board-format). [`openvez-talk`](products/talk/src/lib.rs) loads My Turn offline and checks its icon keys and translations. The portal runs separately.
 
 With [rustup](https://rustup.rs/) installed, run this from the repository root.
 
