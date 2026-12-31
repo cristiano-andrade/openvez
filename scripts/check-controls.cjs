@@ -4,6 +4,7 @@
 const assert = require('node:assert/strict');
 const { join } = require('node:path');
 const { chromium } = require('playwright-core');
+const checkPreferences = require('./check-preferences.cjs');
 const board = require('../docs/architecture/examples/board.json');
 const traces = require('../docs/architecture/examples/transitions.json');
 const pt = require('../docs/architecture/examples/pt-BR.json');
@@ -71,6 +72,7 @@ const address = root + 'index.html';
 // Serve only the built app, including Trunk's generated JS and WebAssembly.
 async function loadApp(page, { systemFonts, blockWasm } = {}) {
   page.setDefaultTimeout(8000);
+  await page.context().setOffline(false);
   await page.route('**/*', route => {
     const request = route.request();
     assert.ok(request.url().startsWith(root));
@@ -79,7 +81,8 @@ async function loadApp(page, { systemFonts, blockWasm } = {}) {
     if (blockWasm && path.endsWith('.wasm')) return route.abort();
     return route.fulfill({ path: join(__dirname, '../apps/web/dist', path) });
   });
-  await page.goto(address);
+  if (page.url() === address) await page.reload();
+  else await page.goto(address);
   if (!blockWasm) await page.locator('#language').waitFor();
   await page.evaluate(() => document.fonts.ready);
   await page.unrouteAll({ behavior: 'wait' });
@@ -385,6 +388,7 @@ async function main() {
       await checkBoard(browser, catalog, false);
       await checkBoard(browser, catalog, true);
     }
+    await checkPreferences(browser, { loadApp, checkLayout, checkTurn });
     const fallback = await browser.newPage();
     await loadApp(fallback, { blockWasm: true });
     const text = await fallback.innerText('#fallback');
