@@ -5,11 +5,12 @@ export async function watchOffline(report) {
   let pending;
   function unavailable() {
     pending?.close();
-    report(false);
+    report(false, false);
   }
 
   try {
     const workers = navigator.serviceWorker;
+    const initial = workers.controller;
     function verify() {
       pending?.close();
       const worker = workers.controller;
@@ -18,7 +19,7 @@ export async function watchOffline(report) {
       pending = port1;
       port1.onmessage = event => {
         port1.close();
-        if (workers.controller === worker) report(event.data === true);
+        if (workers.controller === worker) report(event.data === true, worker === initial);
       };
       worker.postMessage('check-offline', [port2]);
     }

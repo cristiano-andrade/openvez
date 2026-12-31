@@ -27,7 +27,9 @@ fn main() {
 fn app(talk: MyTurn) -> impl IntoView {
     let board = Board::new(talk);
     let offline = RwSignal::new(None);
-    let report = Closure::<dyn Fn(bool)>::new(move |ready| offline.set(Some(ready)));
+    let report = Closure::<dyn Fn(bool, bool)>::new(move |ready, existing| {
+        offline.set(Some((ready, existing)));
+    });
     watch_offline(report.into_js_value());
     let (cards, replies) = board.talk.with_value(|talk| {
         let cards = talk.board().cards();
@@ -62,12 +64,16 @@ fn app(talk: MyTurn) -> impl IntoView {
             {turn(board)}
             <div class="feedback" role="status" aria-atomic="true">{board.feedback}</div>
         </main>
-        <footer class="wrap" id="offline" aria-live="polite" aria-atomic="true">
-            {move || offline.get().map(|ready| board.ui(if ready {
-                "offline_ready"
-            } else {
-                "offline_unavailable"
-            }))}
+        <footer class="wrap" id="offline">
+            // On a cold start the reader already reads the cached page from the top.
+            {move || (offline.get() == Some((true, true))).then(|| board.ui("offline_ready"))}
+            <span aria-live="polite" aria-atomic="true">
+                {move || match offline.get() {
+                    Some((false, _)) => Some(board.ui("offline_unavailable")),
+                    Some((true, false)) => Some(board.ui("offline_ready")),
+                    _ => None,
+                }}
+            </span>
         </footer>
     }
 }
