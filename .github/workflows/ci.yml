@@ -9,6 +9,18 @@ permissions:
   contents: read
 
 jobs:
+  web-controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check board controls in Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/controls" --ignore-scripts --no-save --no-package-lock playwright-core@1.62.1
+          NODE_PATH="$RUNNER_TEMP/controls/node_modules" node scripts/check-controls.cjs
+
   rust:
     runs-on: ubuntu-latest
     timeout-minutes: 10

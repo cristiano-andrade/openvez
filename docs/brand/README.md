@@ -28,6 +28,6 @@ Use the [design tokens](tokens.json) and [CSS](tokens.css) with the local fonts.
 | Focus | Use `.ov-focus` on light surfaces and a light outline on dark ones. Keep a 3 px outline with a 5 px offset. |
 | Contrast | Use at least 4.5:1 for text and 3:1 for essential controls. Navy on yellow gives 10.68:1. White on yellow gives only 1.50:1. |
 
-Check keyboard focus, screen readers, forced colors, reduced motion and text enlarged to 200%. Pair colors with text or shape.
+Try the [board controls locally](../../apps/web/README.md). Check keyboard focus, screen readers, forced colors, reduced motion and text enlarged to 200%. Pair colors with text or shape.
 
 See the [license scope](../../README.md#license) before reusing artwork or fonts.
