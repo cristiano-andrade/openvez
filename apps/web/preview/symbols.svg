@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="music_note" viewBox="0 0 112 96">
+    <g stroke="var(--ov-ink)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="var(--ov-sky)" d="M16 59V49a40 40 0 0 1 80 0v10h-9V49a31 31 0 0 0-62 0v10Z"/>
+      <path fill="var(--ov-action)" d="M24 49a16 16 0 0 0 0 32h6V49Zm64 0a16 16 0 0 1 0 32h-6V49Z"/>
+      <g fill="var(--ov-sky)">
+        <rect x="23" y="45" width="14" height="40" rx="7"/>
+        <rect x="75" y="45" width="14" height="40" rx="7"/>
+      </g>
+      <path fill="var(--ov-sun)" d="M56 62V36l12 5v9l-8-3v20a8 7 0 1 1-4-5Z"/>
+      <path stroke="var(--ov-surface)" fill="none" d="M34 21q9-7 21-7"/>
+      <path stroke="var(--ov-product-tone)" d="m8 30 4 3M14 20l3 4m87 6-4 3m-2-13-3 4"/>
+    </g>
+  </symbol>
+  <symbol id="photo" viewBox="0 0 112 96">
+    <g stroke="var(--ov-ink)" stroke-width="3.5" stroke-linejoin="round">
+      <rect x="13" y="17" width="78" height="66" rx="8" transform="rotate(-12 52 50)" fill="var(--ov-sky)"/>
+      <g transform="rotate(7 61 48)">
+        <rect x="21" y="12" width="80" height="71" rx="8" fill="var(--ov-surface)"/>
+        <rect x="29" y="20" width="64" height="49" rx="3" fill="var(--ov-product-tint)" stroke-width="2.5"/>
+        <circle cx="73" cy="34" r="8" fill="var(--ov-sun)" stroke-width="2.5"/>
+        <path fill="var(--ov-action)" d="m51 69 25-22q3-3 6 0l11 10v9q0 3-3 3Z"/>
+        <path fill="var(--ov-sky)" d="m29 55 16-17q3-3 6 0l28 31H32q-3 0-3-3Z"/>
+      </g>
+    </g>
+  </symbol>
+  <symbol id="water_drop" viewBox="0 0 112 96">
+    <g stroke="var(--ov-ink)" stroke-width="3.5" stroke-linejoin="round">
+      <path fill="var(--ov-sky)" d="M56 5C48 19 25 43 25 59a31 31 0 0 0 62 0C87 43 64 19 56 5Z"/>
+      <path fill="var(--ov-action)" stroke="none" d="M85 59a29 29 0 0 1-52 18c29 7 48-10 46-35q6 10 6 17"/>
+      <path fill="none" stroke="var(--ov-surface)" stroke-width="6" stroke-linecap="round" d="M37 60q-1-7 7-18"/>
+      <circle fill="var(--ov-surface)" stroke="none" cx="40" cy="69" r="3"/>
+      <path fill="var(--ov-sun)" stroke-width="2.5" d="m23 13 3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/>
+      <circle fill="var(--ov-product-rim)" cx="90" cy="27" r="6" stroke-width="2.5"/>
+      <circle fill="var(--ov-sky)" cx="99" cy="45" r="3.5" stroke-width="2.5"/>
+    </g>
+  </symbol>
+  <symbol id="moon" viewBox="0 0 112 96">
+    <g stroke="var(--ov-ink)" stroke-width="3.5" stroke-linejoin="round">
+      <path fill="var(--ov-sun)" d="M60 9a40 40 0 1 0 34 53A36 36 0 0 1 60 9Z"/>
+      <path fill="none" stroke="var(--ov-surface)" stroke-width="4" stroke-linecap="round" d="M24 46q2-14 15-23"/>
+      <path fill="var(--ov-sky)" stroke-width="3" d="m82 12 5 13 14 5-14 5-5 14-5-14-13-5 13-5Z"/>
+      <path fill="var(--ov-product-rim)" stroke-width="2.5" d="m40 50 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/>
+    </g>
+  </symbol>
+  <symbol id="yes" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="m4 12 5 5L20 6"/>
+  </symbol>
+  <symbol id="no" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="m5 5 14 14M5 19 19 5"/>
+  </symbol>
+  <symbol id="speech_bubble" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M8 4h8q6 0 6 6v2q0 6-6 6h-5l-6 4v-5q-3-1-3-5v-2q0-6 6-6Z"/>
+    <path stroke="currentColor" stroke-linecap="round" stroke-width="2.5" d="M8 11h0m4 0h0m4 0h0"/>
+  </symbol>
+  <symbol id="clock" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/>
+    </g>
+  </symbol>
+  <symbol id="return" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/>
+  </symbol>
+  <symbol id="muted" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 8h4l6-5v18l-6-5H3Zm14 2 5 5m-5 0 5-5"/>
+  </symbol>
+  <symbol id="contrast" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/>
+  </symbol>
+</svg>

@@ -1,0 +1,125 @@
+/* Load docs/brand/tokens.css first. Use ov-focus on each interactive element. */
+.talk-control {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  min-width: var(--ov-touch-target);
+  min-height: var(--ov-touch-target);
+  padding: 12px 20px;
+  border: 2px solid var(--ov-product-tone);
+  border-radius: var(--ov-radius-control);
+  background: var(--ov-surface);
+  color: var(--ov-ink);
+  font: 700 var(--ov-body-size) / var(--ov-body-leading) var(--ov-font-body);
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.talk-control svg {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+
+.talk-card {
+  flex-direction: column;
+  padding: 24px 12px 20px;
+  border-radius: var(--ov-radius-card);
+  font-family: var(--ov-font-display);
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.talk-card svg {
+  width: min(112px, 100%);
+  height: auto;
+}
+
+.talk-reply {
+  padding: 16px 12px;
+  font-size: 1.25rem;
+}
+
+.talk-control:where(:enabled:hover) {
+  background: var(--ov-product-tint);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.talk-action,
+.talk-reply[aria-pressed="true"] {
+  color: var(--ov-surface);
+  background: var(--ov-action);
+  border-color: var(--ov-action);
+}
+
+.talk-reply[aria-pressed="true"] {
+  text-decoration: double underline;
+  text-underline-offset: 6px;
+}
+
+.talk-card[aria-pressed="true"] {
+  position: relative;
+  background: var(--ov-product-tint);
+  box-shadow: inset 0 0 0 2px var(--ov-product-tone);
+}
+
+/* The check remains visible when forced colors remove the inset shadow. */
+.talk-card[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--ov-ink);
+  border-radius: 50%;
+  background: var(--ov-sun);
+}
+
+.talk-card[aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 16px;
+  right: 15px;
+  width: 11px;
+  height: 5px;
+  border: solid var(--ov-ink);
+  border-width: 0 0 3px 3px;
+  transform: rotate(-45deg);
+}
+
+.talk-paused {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border: 2px solid var(--ov-ink);
+  border-radius: var(--ov-radius-control);
+  background: var(--ov-sun);
+  color: var(--ov-ink);
+}
+
+.talk-paused::before {
+  content: "";
+  height: 1em;
+  border-inline-start: 0.7em double currentColor;
+}
+
+.talk-control:disabled {
+  color: var(--ov-body);
+  background: var(--ov-soft);
+  border: 2px dashed currentColor;
+  cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+  .talk-control[aria-pressed="true"] { border-style: double; border-width: 4px; }
+  .talk-card[aria-pressed="true"]::after { background: Canvas; }
+  .talk-card[aria-pressed="true"]::before { border-color: CanvasText; }
+  .talk-control:disabled { color: GrayText; }
+}
