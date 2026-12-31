@@ -1,6 +1,6 @@
 # OpenVez
 
-**Your turn. At your own pace.** · [Português do Brasil](README.pt-BR.md)
+**Your turn. At your own pace.** · [Português do Brasil](README.pt-BR.md) · [Open the portal and try My Turn](https://cristiano-andrade.github.io/openvez/)
 
 OpenVez builds tools to help people with disabilities or neurological conditions communicate, make choices and live more independently. A person can ask for more time, say no or correct a misunderstanding in the middle of a conversation.
 
@@ -8,7 +8,7 @@ OpenVez builds tools to help people with disabilities or neurological conditions
 
 Someone chooses **Listen to music**. On seeing the sentence, they realize they want water instead. **That’s not it** returns to the board. They select **Drink water**, confirm and show **I want to drink water.** Playing it aloud is optional. **More time** preserves the current step until they choose to continue.
 
-The portal has a prototype. This repository holds the design and examples for the Rust implementation. There is no installable Rust app yet. The first release targets Brazilian Portuguese and English, with an offline board after a successful first visit. No account or server is required for this flow.
+The [portal](docs/portal.md) includes the My Turn demo. This repository holds the design and examples for the Rust implementation. There is no installable Rust app yet. The first release targets Brazilian Portuguese and English, with an offline board after a successful first visit. No account or server is required for this flow.
 
 ### Try the idea on paper
 

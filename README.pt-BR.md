@@ -1,6 +1,6 @@
 # OpenVez
 
-**Sua vez. No seu tempo.** · [English](README.md)
+**Sua vez. No seu tempo.** · [English](README.md) · [Abrir o portal e testar o Minha Vez](https://cristiano-andrade.github.io/openvez/)
 
 O OpenVez cria ferramentas para que pessoas com deficiência ou condições neurológicas possam se comunicar, fazer escolhas e viver com mais autonomia. Durante uma conversa, a pessoa pode pedir mais tempo, dizer não ou corrigir um mal-entendido.
 
@@ -8,7 +8,7 @@ O OpenVez cria ferramentas para que pessoas com deficiência ou condições neur
 
 A pessoa escolhe **Ouvir música**. Ao ler a frase, percebe que quer água. **Não foi isso** permite voltar à prancha. Ela escolhe **Beber água**, confirma e mostra **Quero beber água.** Ouvir a frase é opcional. **Mais tempo** preserva a etapa até que a pessoa decida continuar.
 
-O portal tem um protótipo. Este repositório contém o projeto e os exemplos para a implementação em Rust. Ainda não há aplicativo Rust para instalar. A primeira versão prevê português do Brasil e inglês, com uso sem internet após o primeiro carregamento completo. A conversa dispensa conta e servidor.
+O [portal](docs/portal.md) inclui a demonstração do Minha Vez. Este repositório contém o projeto e os exemplos para a implementação em Rust. Ainda não há aplicativo Rust para instalar. A primeira versão prevê português do Brasil e inglês, com uso sem internet após o primeiro carregamento completo. A conversa dispensa conta e servidor.
 
 ### Como testar a ideia no papel
 
