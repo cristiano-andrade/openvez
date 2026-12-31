@@ -48,6 +48,8 @@ Give each choice one focus stop. Keep the bundled board available if a replaceme
 
 Stop playback on **Stop**, any state change or a hidden page. Keep choices in memory only. Clear the session on exit and when restoring a page from browser history. Exclude choices from URLs, logs, analytics, crash reports and sync.
 
+The [optional two-device exchange](decisions/0002-local-first.md#optional-exchange-with-one-partner) has its own state. Only the speaker can share a confirmed choice or withdraw a sent turn. A partner can reply to that turn. Neither side can change the other’s board.
+
 ## Offline use
 
 - The [production build](../../apps/web/build-offline.mjs) lists each static asset and its digest. Announce offline readiness once the [worker](../../apps/web/worker.js) controls the page and verifies the complete release.

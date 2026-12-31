@@ -6,6 +6,8 @@
 
 Use fictional examples. Keep private conversations, photos, voice recordings, medical information and credentials out of public reports.
 
+For [two-device sessions](docs/architecture/decisions/0002-local-first.md), check both roles. A preview, confirmation, pause or playback must produce no product event. Never include pairing codes or session tokens in a report.
+
 ## Make a change
 
 1. [Fork OpenVez](https://github.com/cristiano-andrade/openvez/fork), clone your fork, and create a branch from the latest `main`.
