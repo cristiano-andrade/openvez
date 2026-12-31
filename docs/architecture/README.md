@@ -6,9 +6,10 @@ The [Rust workspace](../../Cargo.toml) shares board data across clients. The [po
 
 | Component | Responsibility |
 | --- | --- |
-| [`openvez-core`](../../crates/openvez-core/src/lib.rs) | Validate IDs and board definitions. Return typed errors without the input. |
+| [`openvez-core`](../../crates/openvez-core/src/lib.rs) | Validate IDs and board definitions. Enforce roles and track consent and receipts in a paired session. |
 | [`openvez-talk`](../../products/talk/src/lib.rs) | Load My Turn, resolve icons and translations, and apply conversation events. |
 | [`openvez-web`](../../apps/web/README.md) | Render the Talk state with Leptos and WebAssembly. Handle language and focus in the browser. Build with Trunk. |
+| [`openvez-session-host`](../../apps/session-host/README.md) | Serve two clients and relay authorized events in memory. [Add a product](../../apps/session-host/README.md#add-a-product) with its own permissions. |
 
 Keep core and Talk independent of the browser, clocks, network and storage. See [why we share Rust code](decisions/0001-rust-workspace.md) and [what stays on the device](decisions/0002-local-first.md).
 

@@ -8,6 +8,8 @@ OpenVez builds open-source tools for communication, inclusive education and ever
 
 [Build the web app](apps/web/README.md#run-locally) and open it once with a connection. Wait for **The board is ready to use offline**, then close the tab, disconnect and reopen the same address. Messages stay in memory. Audio needs a compatible local voice.
 
+To [try two devices](apps/session-host/README.md), pair with someone you trust. You choose when to send a confirmed phrase. The other person sees it in their language and can reply.
+
 ## Explore the nine products
 
 The [product guide](docs/brand/institutional.md) explains our mission, vision and values. OpenVez Talk has a working prototype. The other eight products are in planning.

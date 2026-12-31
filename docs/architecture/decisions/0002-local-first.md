@@ -8,7 +8,7 @@ Sharing a board requires explicit consent and excludes conversations. Before int
 
 ## Optional exchange with one partner
 
-Only a person who chooses to pair contacts the session host. Each person sees the other’s chosen name and the scope before accepting. A name is a label, not proof of identity. Check it with the person beside you. The invitation expires independently of the local turn.
+Only a person who chooses to pair contacts the session host. Each person sees the other’s chosen name and the scope before accepting. A display name cannot prove identity. Check it with the person beside you. The invitation expires independently of the local turn.
 
 After both accept, an explicit send shares a confirmed phrase ID. The partner can send a fixed reply. An explicit correction withdraws that turn. Each device renders and speaks from its own catalog. Drafts, selections, settings, pauses, audio and screen contents stay on the device.
 
