@@ -28,7 +28,7 @@ function measureContrast() {
   }
 
   const text = [], edges = [], focus = [];
-  for (const el of document.querySelectorAll('button, select, h1, h2, .eyebrow, #status, #sentence, #unavailable')) {
+  for (const el of document.querySelectorAll('button, select, h1, h2, .eyebrow, #status, #sentence, #unavailable, .preferences p')) {
     const style = getComputedStyle(el);
     const inside = background(el), outside = background(el.parentElement);
     text.push(ratio(style.color, inside));
@@ -162,7 +162,7 @@ async function checkKeyboard(page, catalog) {
   assert.equal(property(live[0], 'atomic'), true);
   assert.deepEqual(initial.filter(node => node.role.value === 'image').map(node => node.name.value), ['OpenVez']);
 
-  const order = ['language', 'large', 'contrast', 'music', 'photos', 'water', 'rest',
+  const order = ['language', 'large', 'contrast', 'settings', 'music', 'photos', 'water', 'rest',
     'yes', 'no', 'something_else', 'more_time'];
   const status = page.getByRole('status');
   async function at(id, heading) {
@@ -291,6 +291,14 @@ async function checkBoard(browser, catalog, forced) {
   await page.focus('#language');
   await tabTo('#large');
   await tabTo('#contrast');
+  await tabTo('#settings');
+  await page.keyboard.press('Enter');
+  await tabTo('#motion');
+  await tabTo('#save-settings');
+  await tabTo('#reset-settings');
+  await checkLayout(page, 320);
+  await page.focus('#settings');
+  await page.keyboard.press('Space');
   await tabTo('#choice-music');
   await page.keyboard.press('Space');
   await page.locator('#turn:focus').waitFor();

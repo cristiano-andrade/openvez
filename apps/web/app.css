@@ -54,6 +54,51 @@ header {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+#settings { border-color: var(--ov-product-tone); }
+#settings[aria-expanded="true"] { background: var(--ov-soft); }
+#settings::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+#settings[aria-expanded="true"]::before { transform: translateY(2px) rotate(225deg); }
+.preferences {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-block: 20px;
+  border-top: 1px solid var(--ov-line);
+}
+.preferences button { max-width: 100%; }
+.preferences [aria-disabled="true"] { cursor: progress; }
+.preferences p { width: 100%; margin: 0; color: var(--ov-body); }
+#motion { margin-right: auto; border-color: transparent; }
+.switch {
+  flex: none;
+  width: 36px;
+  padding: 3px;
+  border: 2px solid currentColor;
+  border-radius: 24px;
+}
+.switch::before {
+  content: "";
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: currentColor;
+}
+#motion[aria-pressed="true"] .switch { background: var(--ov-action); }
+#motion[aria-pressed="true"] .switch::before { margin-left: auto; background: var(--ov-surface); }
+@media (forced-colors: active) {
+  .switch::before, #motion[aria-pressed="true"] .switch::before { background: ButtonText; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduce-motion]) .settings button { transition: background-color 120ms; }
+}
 
 main { container-type: inline-size; padding-block: 36px 48px; }
 .eyebrow, #status {
@@ -137,6 +182,14 @@ html[data-large] { font-size: 200%; }
   .brand img { width: 120px; height: auto; padding-right: 8px; }
   .settings { width: 100%; }
   .bar button, .bar select { padding-inline: 8px; }
+  .preferences button { flex: 1 1 14rem; }
+}
+@container (width < 34rem) {
+  .settings button { flex-direction: column; gap: 4px; padding: 4px; }
+  #settings::before { margin-block: 8px; }
+}
+@container (width < 23rem) {
+  .preferences button { flex-direction: column; padding-inline: 8px; }
 }
 @container (width < 48rem) {
   .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
