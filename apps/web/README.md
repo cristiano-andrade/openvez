@@ -1,18 +1,24 @@
-# OpenVez Talk controls
+# OpenVez Talk for the web
 
-The [preview](preview/) shows the [board controls](controls.css) with sample messages. It runs separately from the portal and keeps choices in memory. The [Leptos app](https://github.com/cristiano-andrade/openvez/issues/10) will handle complete turns.
+My Turn runs in the browser. [Leptos](src/main.rs) displays the board and [sends events](src/board.rs) to the same [Rust conversation](../../products/talk/src/transition.rs) used in the native tests. Choices stay in memory and clear when you leave.
 
-From the repository root, start a local server.
+## Run locally
+
+Install [rustup](https://rustup.rs/) and [Trunk 0.22.3](https://github.com/trunk-rs/trunk/releases/tag/v0.22.3). Run these commands from the repository root. The first build downloads dependencies and the matching wasm-bindgen CLI.
 
 ```sh
-python3 -m http.server 3001 --bind 127.0.0.1
+rustup target add wasm32-unknown-unknown
+(cd apps/web && trunk build)
+python3 -m http.server 3001 --bind 127.0.0.1 --directory apps/web/dist
 ```
 
-Open [the preview](http://127.0.0.1:3001/apps/web/preview/) in a recent browser. Switch to English, then use Tab and Space to choose **No** and **More time**. Enlarge the text and switch to Portuguese. Resume the turn and check that the reply is still selected. Audio stays disabled so you can check the text-only view.
+Open [localhost:3001](http://127.0.0.1:3001/). Select English, then **Listen to music** and **That’s not it**. Choose **Drink water**, ask for **More time** and switch to Portuguese. Resume and confirm. The board should display “Quero beber água.”
+
+The loaded board works without a connection. [Offline reopening](https://github.com/cristiano-andrade/openvez/issues/13) and [local speech](https://github.com/cristiano-andrade/openvez/issues/14) are planned. If WebAssembly fails to start, you can still point to phrases in either language.
 
 ## Run the browser checks
 
-Use Node.js 22 or newer and Chrome. For Chromium, set `CHROME_BIN` to its executable path. The test reads files from the checkout and needs no running server.
+Build the app first. Use Node.js 22 or newer and Chrome. For Chromium, set `CHROME_BIN` to its executable path. The test reads `apps/web/dist` directly.
 
 ```sh
 tools_dir=$(mktemp -d)
@@ -20,7 +26,7 @@ npm install --prefix "$tools_dir" --ignore-scripts --no-save --no-package-lock p
 NODE_PATH="$tools_dir/node_modules" node scripts/check-controls.cjs
 ```
 
-The [test](../../scripts/check-controls.cjs) checks both languages with the keyboard, forced colors, reduced motion, 200% text and system fonts. It measures contrast and touch targets. Check screen reader announcements separately.
+The [test](../../scripts/check-controls.cjs) checks visible results against the [Rust test cases](../../docs/architecture/examples/transitions.json) with the network disabled after loading. It also covers keyboard navigation, contrast, target sizes, forced colors, reduced motion, 200% text, system fonts and a blocked WebAssembly download. Check screen reader announcements separately.
 
 ## Assets
 

@@ -1,6 +1,6 @@
 # SDKs and board sharing
 
-These interfaces are planned. The [Talk web app](README.md) will call Rust directly.
+These interfaces are planned. The [Talk web app](../../apps/web/src/board.rs) calls Rust directly.
 
 ## Local clients
 

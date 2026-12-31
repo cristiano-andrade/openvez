@@ -8,7 +8,7 @@ The [Rust workspace](../../Cargo.toml) shares board data across clients. The [po
 | --- | --- |
 | [`openvez-core`](../../crates/openvez-core/src/lib.rs) | Validate IDs and board definitions. Return typed errors without the input. |
 | [`openvez-talk`](../../products/talk/src/lib.rs) | Load My Turn, resolve icons and translations, and apply conversation events. |
-| `apps/web` (planned) | Render with Leptos and WebAssembly. Handle focus, language, storage and local speech. Build with Trunk. |
+| [`openvez-web`](../../apps/web/README.md) | Render the Talk state with Leptos and WebAssembly. Handle language and focus in the browser. Build with Trunk. |
 
 Keep core and Talk independent of the browser, clocks, network and storage. See [why we share Rust code](decisions/0001-rust-workspace.md) and [what stays on the device](decisions/0002-local-first.md).
 

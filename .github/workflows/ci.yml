@@ -11,12 +11,29 @@ permissions:
 jobs:
   web-controls:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Check board controls in Chrome
+      - name: Install Trunk and wasm-bindgen
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 https://github.com/trunk-rs/trunk/releases/download/v0.22.3/trunk-x86_64-unknown-linux-musl.tar.gz -o trunk.tar.gz
+          echo "8c2ace46d7aac385096fee7e6905047a6b449b7917031f2b91e9a1caf437b827  trunk.tar.gz" | sha256sum -c -
+          tar -xzf trunk.tar.gz trunk
+          archive=wasm-bindgen-0.2.132-x86_64-unknown-linux-musl
+          curl -fsSL --retry 3 "https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.132/$archive.tar.gz" -o bindgen.tar.gz
+          echo "b541dbefbab6f8aa68dd86bc0f52a3877bd5ef042bc851639616536ead9bc630  bindgen.tar.gz" | sha256sum -c -
+          tar -xzf bindgen.tar.gz --strip-components=1 "$archive/wasm-bindgen"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Build My Turn
+        working-directory: apps/web
+        run: |
+          rustup target add wasm32-unknown-unknown
+          cargo fetch --locked
+          trunk build --offline --skip-version-check
+      - name: Check bilingual turns and board controls in Chrome
         run: |
           npm install --prefix "$RUNNER_TEMP/controls" --ignore-scripts --no-save --no-package-lock playwright-core@1.62.1
           NODE_PATH="$RUNNER_TEMP/controls/node_modules" node scripts/check-controls.cjs
