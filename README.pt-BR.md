@@ -8,11 +8,17 @@ O OpenVez cria ferramentas para que pessoas com deficiência ou condições neur
 
 A pessoa escolhe **Ouvir música**. Ao ler a frase, percebe que quer água. **Não foi isso** permite voltar à prancha. Ela escolhe **Beber água**, confirma e mostra **Quero beber água.** Ouvir a frase é opcional. **Mais tempo** preserva a etapa até que a pessoa decida continuar.
 
-O [portal](docs/portal.md) inclui a demonstração do Minha Vez. Este repositório contém o projeto e os exemplos para a implementação em Rust. Ainda não há aplicativo Rust para instalar. A primeira versão prevê português do Brasil e inglês, com uso sem internet após o primeiro carregamento completo. A conversa dispensa conta e servidor.
+O [portal](docs/portal.md) inclui a demonstração do Minha Vez. O aplicativo em Rust está previsto para funcionar em português do Brasil e inglês, sem internet após o primeiro carregamento completo e sem exigir conta ou servidor. Ainda não há aplicativo Rust para instalar.
 
 ### Como testar a ideia no papel
 
 Escolham juntos quatro mensagens e acrescentem dois cartões para **Não foi isso** e **Mais tempo**. Combinem como indicar um cartão. Deixem a prancha ao alcance da pessoa e deixem que ela decida quando usar. Confiram se quem ouviu entendeu a mensagem e deem espaço para correções.
+
+## Como testar o workspace Rust
+
+A [biblioteca `openvez-core`](crates/openvez-core/src/lib.rs) valida identificadores de mensagem como `music` e `more_time`. Ela rejeita identificadores em branco ou com espaços no início ou no fim. A prancha e as conversas ainda são exemplos para orientar a implementação.
+
+Com o [rustup](https://rustup.rs/) instalado, execute `cargo test --workspace --locked` na raiz do repositório para testar a biblioteca e seu exemplo de uso. Consulte as [instruções para contribuir](CONTRIBUTING.md#rust-quality-checks) para executar todas as verificações.
 
 ## Por onde começar
 

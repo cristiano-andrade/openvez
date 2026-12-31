@@ -8,11 +8,17 @@ OpenVez builds tools to help people with disabilities or neurological conditions
 
 Someone chooses **Listen to music**. On seeing the sentence, they realize they want water instead. **That’s not it** returns to the board. They select **Drink water**, confirm and show **I want to drink water.** Playing it aloud is optional. **More time** preserves the current step until they choose to continue.
 
-The [portal](docs/portal.md) includes the My Turn demo. This repository holds the design and examples for the Rust implementation. There is no installable Rust app yet. The first release targets Brazilian Portuguese and English, with an offline board after a successful first visit. No account or server is required for this flow.
+The [portal](docs/portal.md) includes the My Turn demo. The planned Rust app will support Brazilian Portuguese and English and work offline after a successful first visit, without an account or server. There is no installable Rust app yet.
 
 ### Try the idea on paper
 
 Choose four messages together and add two cards for **That’s not it** and **More time**. Agree on how to point to a card. Leave the board within reach and let the person decide when to use it. Check that the listener understood and leave room for corrections.
+
+## Try the Rust workspace
+
+The [`openvez-core` library](crates/openvez-core/src/lib.rs) validates message identifiers such as `music` and `more_time`. It rejects blank identifiers and whitespace at either end. The board and conversation examples are still design fixtures.
+
+With [rustup](https://rustup.rs/) installed, run `cargo test --workspace --locked` from the repository root to test the library and its usage example. See the [contributor checks](CONTRIBUTING.md#rust-quality-checks) for the full suite.
 
 ## Start here
 

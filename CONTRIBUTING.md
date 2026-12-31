@@ -15,18 +15,24 @@ The first check validates the sample board and the references in its bilingual c
 
 ## Rust quality checks
 
-Once the first workspace PR adds Cargo.toml, use its pinned stable toolchain, Rust edition 2024 and the committed lockfile. Run these checks on a clean checkout.
+Install [rustup](https://rustup.rs/) and a native linker. From the root of a clean checkout, Cargo uses [the pinned stable toolchain](rust-toolchain.toml) with rustfmt and Clippy. The workspace uses Rust edition 2024 and a single committed `Cargo.lock`. Build and test the library and its documentation example with the following commands.
 
 ```sh
+cargo build --workspace --locked
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
 cargo test --workspace --all-features --locked
 cargo test --workspace --doc --locked
-cargo llvm-cov --package openvez-core --locked --fail-under-lines 80
 git diff --check
 ```
 
-The coverage command requires cargo-llvm-cov and the toolchain's llvm-tools-preview component. Report missing tools explicitly. Keep at least 80% line coverage in the core and test meaningful error paths. Keep domain tests independent of network services.
+For local coverage, install the tools once per toolchain and run the coverage check. Report missing tools explicitly. Keep at least 80% line coverage in the core and test meaningful error paths. Keep domain tests independent of network services.
+
+```sh
+rustup component add llvm-tools-preview
+cargo install cargo-llvm-cov --version 0.9.4 --locked
+cargo llvm-cov --package openvez-core --locked --fail-under-lines 80
+```
 
 ## Issues and pull requests
 
