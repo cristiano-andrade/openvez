@@ -16,6 +16,16 @@ Open [localhost:3001](http://127.0.0.1:3001/). Select English, then **Listen to 
 
 The loaded board works without a connection. [Offline reopening](https://github.com/cristiano-andrade/openvez/issues/13) and [local speech](https://github.com/cristiano-andrade/openvez/issues/14) are planned. If WebAssembly fails to start, you can still point to phrases in either language.
 
+## Check keyboard and screen reader access
+
+Use Tab and Shift+Tab to move, and Enter or Space to activate a button. Try this in both languages with message audio off.
+
+1. Choose **Drink water**. Focus moves to the preview. Listen for the sentence once.
+2. Tab to **Confirm message**, then Shift+Tab to **More time**. Activate it and resume. Focus should return to **Confirm message** with the draft still unconfirmed.
+3. Confirm the message. Tab to **That’s not it** and activate it. Focus should return to **Drink water** with the choice cleared.
+
+The message heading announces itself on focus. A polite status update covers changes while focus is on a control.
+
 ## Run the browser checks
 
 Build the app first. Use Node.js 22 or newer and Chrome. For Chromium, set `CHROME_BIN` to its executable path. The test reads `apps/web/dist` directly.
@@ -26,7 +36,7 @@ npm install --prefix "$tools_dir" --ignore-scripts --no-save --no-package-lock p
 NODE_PATH="$tools_dir/node_modules" node scripts/check-controls.cjs
 ```
 
-The [test](../../scripts/check-controls.cjs) checks visible results against the [Rust test cases](../../docs/architecture/examples/transitions.json) with the network disabled after loading. It also covers keyboard navigation, contrast, target sizes, forced colors, reduced motion, 200% text, system fonts and a blocked WebAssembly download. Check screen reader announcements separately.
+The [test](../../scripts/check-controls.cjs) compares the board with the [Rust examples](../../docs/architecture/examples/transitions.json) after disconnecting the network. It checks focus and names in Chrome’s accessibility tree, including one- and two-column layouts. It also covers contrast, target sizes, forced colors, reduced motion, 200% text, system fonts and a blocked WebAssembly download.
 
 ## Assets
 
