@@ -7,7 +7,7 @@ The [Rust workspace](../../Cargo.toml) shares board data across clients. The [po
 | Component | Responsibility |
 | --- | --- |
 | [`openvez-core`](../../crates/openvez-core/src/lib.rs) | Validate IDs and board definitions. Return typed errors without the input. |
-| [`openvez-talk`](../../products/talk/src/lib.rs) | Load My Turn, map icon keys and look up messages and controls by language. |
+| [`openvez-talk`](../../products/talk/src/lib.rs) | Load My Turn, resolve icons and translations, and apply conversation events. |
 | `apps/web` (planned) | Render with Leptos and WebAssembly. Handle focus, language, storage and local speech. Build with Trunk. |
 
 Keep core and Talk independent of the browser, clocks, network and storage. See [why we share Rust code](decisions/0001-rust-workspace.md) and [what stays on the device](decisions/0002-local-first.md).
@@ -31,16 +31,20 @@ The six cards and four quick replies share eight messages. `something_else` and 
 
 ## Session contract
 
+Start with `State::default()`. Pass the current state and one event to [`talk.transition(state, event)`](../../products/talk/src/transition.rs). Keep the returned state and handle the outcome once. While `state.is_paused()` is true, `state.phase()` holds the phase to resume.
+
 Give each choice one focus stop. Keep the bundled board available if a replacement fails validation. Prefer the person's explicit language, then a supported browser language. `talk.catalog(None)` uses the board default (`pt-BR`). A language change keeps the selected ID, updates the document language and stops audio.
 
 | Action | Result |
 | --- | --- |
 | Choose a message | Preview its sentence in `reviewing`. A new choice replaces the previous one. |
-| Confirm | Display the message in `showing`. Keep correction available. |
-| Correct or reset | Clear the selection, return to `choosing` and restore focus to the original card when possible. **No** is a message. **That’s not it** corrects a choice. |
-| Ask for more time | Enter `paused` without a timer. Preserve the previous state and focus. Repeating the request never nests pauses. Resume restores that state. A different choice starts a new preview. |
-| Play | Request speech once for a confirmed message. Use a matching voice only when the browser identifies it as local. Keep text visible on failure. |
-| Unknown ID or invalid event | Return a stable error. Keep the state and request no speech. |
+| Confirm | Move a preview to `showing`. Keep correction available. |
+| Correct | Clear a preview or confirmed message and return to `choosing`. Restore focus to the original card when possible. **No** is a message. **That’s not it** corrects a choice. |
+| Reset | Clear the turn from any state, including a pause. Restore focus to the original card when possible. |
+| Ask for more time | Pause without a timer. Preserve the previous phase and focus. Repeated requests keep the same pause. Confirm, Correct and Play are unavailable until the person resumes or starts a new choice. |
+| Resume | Restore the saved phase and focus. A different choice during a pause starts a new preview instead. |
+| Play | Request speech once for a confirmed message outside a pause. Use a matching voice only when the browser identifies it as local. Keep text visible on failure. |
+| Unknown ID or invalid event | Return `unknown_message` or `invalid_transition`. Keep the state and request no speech. |
 
 Stop playback on **Stop**, any state change or a hidden page. Keep choices in memory only. Clear the session on exit and when restoring a page from browser history. Exclude choices from URLs, logs, analytics, crash reports and sync.
 
@@ -53,6 +57,6 @@ Stop playback on **Stop**, any state change or a hidden page. Keep choices in me
 
 ## Evidence for the first release
 
-Run `python3 docs/architecture/examples/validate.py` to check the example data. The four [conversation traces](examples/transitions.json) specify expected states, errors and effects for future native and WebAssembly tests. Each case starts fresh. An omitted effect means silence.
+Run `python3 docs/architecture/examples/validate.py` to check the example data. The [transition tests](../../products/talk/tests/transitions.rs) replay the [conversation traces](examples/transitions.json) in [native Rust and WebAssembly](../../CONTRIBUTING.md#test-talk-in-webassembly). Each case starts fresh. An omitted effect means silence.
 
 Test both languages with keyboard and screen reader navigation, enlarged text, high contrast, reduced motion and audio off. Reload offline after a successful visit. Repeat with a failed cache update, blocked storage and no local voice. Inspect storage and network traffic for message data.
