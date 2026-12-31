@@ -64,6 +64,12 @@
   <symbol id="muted" viewBox="0 0 24 24">
     <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 8h4l6-5v18l-6-5H3Zm14 2 5 5m-5 0 5-5"/>
   </symbol>
+  <symbol id="speaker" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 8h4l6-5v18l-6-5H3Zm14 1q3 3 0 6m3-9q5 6 0 12"/>
+  </symbol>
+  <symbol id="stop" viewBox="0 0 24 24">
+    <rect x="4" y="4" width="16" height="16" rx="2" fill="currentColor"/>
+  </symbol>
   <symbol id="contrast-icon" viewBox="0 0 24 24">
     <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
     <path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/>

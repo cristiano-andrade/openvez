@@ -1,10 +1,12 @@
 mod board;
 mod settings;
+mod speech;
 
 use board::Board;
 use leptos::{ev, mount::mount_to_body, prelude::*};
 use openvez_core::MessageId;
 use openvez_talk::{Event, MyTurn, Phase};
+use speech::Audio;
 use wasm_bindgen::prelude::*;
 
 #[wasm_bindgen(module = "/src/offline.js")]
@@ -94,6 +96,8 @@ fn choice(board: Board, id: &MessageId, icon: &str, reply: bool) -> impl IntoVie
 }
 
 fn turn(board: Board) -> impl IntoView {
+    let unavailable = move || board.audio.get() == Audio::Unavailable;
+    let playing = move || board.audio.get() == Audio::Playing;
     let paused = move || board.state.with(|s| s.is_paused());
     let reviewing = move || {
         board
@@ -148,11 +152,24 @@ fn turn(board: Board) -> impl IntoView {
                 </div>
                 <Show when=move || showing() && !paused()>
                     <div class="audio">
-                        <button class="talk-control" disabled aria-describedby="unavailable">
-                            <svg aria-hidden="true"><use href="#muted"/></svg>
-                            {move || board.ui("play")}
+                        <button id="audio" class="talk-control ov-focus"
+                            disabled=unavailable
+                            aria-describedby=move || unavailable().then_some("unavailable")
+                            on:click=move |_| match board.audio.get_untracked() {
+                                Audio::Ready => board.dispatch(Event::Play),
+                                Audio::Playing => speech::stop(),
+                                Audio::Unavailable => {}
+                            }>
+                            <svg aria-hidden="true"><use href=move || match board.audio.get() {
+                                Audio::Unavailable => "#muted",
+                                Audio::Ready => "#speaker",
+                                Audio::Playing => "#stop",
+                            }/></svg>
+                            {move || board.ui(if playing() { "stop" } else { "play" })}
                         </button>
-                        <span id="unavailable">{move || board.ui("audio_unavailable")}</span>
+                        <span id="unavailable" aria-live="polite">
+                            {move || unavailable().then(|| board.ui("audio_unavailable"))}
+                        </span>
                     </div>
                 </Show>
             </div>

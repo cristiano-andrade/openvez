@@ -150,6 +150,7 @@ h2 { margin: 32px 0 16px; font-size: 1.5rem; }
   padding-top: 16px;
 }
 .audio span { flex: 1 1 16rem; }
+.audio span:empty { display: none; }
 .audio button { max-width: 100%; }
 
 #fallback ul { list-style: none; padding: 0; font-size: 1.25rem; font-weight: 700; }
