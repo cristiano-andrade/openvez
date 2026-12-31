@@ -1,17 +1,7 @@
-# ADR 0001 · Rust in one Cargo workspace
+# ADR 0001 · One Rust workspace
 
-**Decision accepted** for OpenVez. The implementation is planned.
+**Accepted.** A correction should behave the same way in a browser and a native app.
 
-## Context
+Keep shared types in `openvez-core` and conversation rules in Talk. Compile the same Rust for native and WebAssembly targets. The [conversation traces](../examples/transitions.json) define the behavior each client must reproduce.
 
-A wrong selection must be just as easy to correct in the browser as it is in a future native app. Rewriting that behavior for each platform would require keeping several implementations in sync.
-
-## Decision
-
-Own the domain model in `crates/openvez-core` and conversation behavior in `products/talk`. Compile the same Rust for host tests and browser WASM. Keep Leptos and device integration in the web app. Add a native adapter or a generated HTTP client only for a concrete consumer. Keep the portal and optional server independently deployable.
-
-## Consequences
-
-A single set of [conversation examples](../examples/transitions.json) can exercise every local binding. Rust is the main implementation language. Host integration still requires generated JavaScript, a service worker and platform packaging. Measure bundle size and startup on the target devices before expanding the PWA.
-
-Revisit the web delivery choice if measured startup or assistive technology failures prevent a person from completing the board flow. Preserve the [domain contract](../README.md) when changing the renderer.
+Keep rendering and device APIs in the host. Add a [binding](../sdks.md) when a client needs one. Revisit the web renderer if startup time or assistive technology prevents someone from completing a turn.

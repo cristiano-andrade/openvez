@@ -1,22 +1,20 @@
-# OpenVez portal
+# Portal
 
-[Source](../apps/portal/index.html) · [Pages configuration](https://github.com/cristiano-andrade/openvez/settings/pages)
-
-The static portal in `apps/portal` is the source for the GitHub Pages project site. Its initial files match the second published OpenVez portal snapshot. The empty `.nojekyll` file requests plain static hosting. The original ChatGPT Site is separate. Changes between hosts are not synchronized.
-
-The portal includes the two language catalogs, seven product descriptions, an illustrated poster and the My Turn demonstration. The demonstration uses the browser speech service if requested. Voice availability and processing depend on the device. This snapshot is separate from the planned offline Rust PWA.
+[Run the demo locally](../README.md#run-the-demo). The [static portal](../apps/portal/) uses plain HTML, CSS and JavaScript. Keep URLs relative so assets load under `/openvez/`.
 
 ## Check a change
 
-Serve the directory with `python3 -m http.server 8000 --bind 127.0.0.1 --directory apps/portal` and open `http://127.0.0.1:8000/`. No build or package installation is needed. Keep every URL relative so the site works under `/openvez/`.
-
-Check both languages, the seven product dialogs, the six message choices, correction, confirmation, large type, missing audio, preferences, the poster download and the mobile menu. Test keyboard focus, Escape, narrow screens and local asset loading. Never add analytics or personal information.
+- Check English and Brazilian Portuguese in the [interface](../apps/portal/content.js) and [message cards](../apps/portal/choices.js).
+- Use the keyboard to choose, correct and confirm a message. Try Escape in dialogs. Check focus, large text, high contrast, the mobile menu and poster download.
+- Turn audio off and check that the sentence stays visible. The demo uses the browser's speech service. The [planned Rust app](architecture/README.md) will offer audio only when a local voice is available.
+- Check changes against the [brand guide](brand/README.md). Report tested browsers and assistive technologies, plus any gaps.
 
 ## Publish a reviewed revision
 
-Use **Deploy from a branch** with **gh-pages** and **/(root)** in Pages settings. The deployment branch must contain only the portal files. The root of the main branch includes development documents and is not a web root.
+Maintainers publish only `apps/portal` to the root of `gh-pages`. Keep `.nojekyll`. [Pages settings](https://github.com/cristiano-andrade/openvez/settings/pages) should point to that branch.
 
-After review, the following commands publish the exact portal tree from the remote default branch. They preserve deployment history and skip unchanged content. Run them in a Git checkout of this repository with push access and Git identity configured.
+<details>
+<summary>Publish the portal from main</summary>
 
 ```sh
 set -eu
@@ -33,3 +31,5 @@ fi
 ```
 
 Check the [Pages runs](https://github.com/cristiano-andrade/openvez/actions) and verify the public page in a fresh browser. A branch update alone does not confirm deployment.
+
+</details>
