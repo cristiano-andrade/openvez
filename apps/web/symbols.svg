@@ -74,4 +74,23 @@
     <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
     <path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/>
   </symbol>
+  <symbol id="devices" viewBox="0 0 48 36">
+    <g stroke="currentColor" stroke-width="2.4" fill="var(--ov-surface)">
+      <rect x="2" y="2" width="34" height="26" rx="2"/>
+      <rect x="26" y="10" width="15" height="22" rx="2"/>
+      <path d="M31 14h5"/>
+    </g>
+  </symbol>
+  <symbol id="lock" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <rect x="4" y="10" width="16" height="12" rx="3"/>
+      <path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/>
+    </g>
+  </symbol>
+  <symbol id="plane" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" d="M2 10 22 2l-7 20-4-9-9-3Zm9 3L22 2"/>
+  </symbol>
+  <symbol id="again" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 10a9 9 0 0 1 16-4l2 3m0-6v6h-6m6 5a9 9 0 0 1-16 4l-2-3m0 6v-6h6"/>
+  </symbol>
 </svg>

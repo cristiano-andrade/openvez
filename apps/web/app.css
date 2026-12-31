@@ -203,3 +203,103 @@ html[data-large] { font-size: 200%; }
   .actions { width: 100%; }
   .actions button, .audio button { flex-direction: column; padding-inline: 8px; }
 }
+
+/* Pairing stays outside the local turn and its focus sequence. */
+.intro, .connection, #pair-peer, .pair-row, .shared-phrase, #delivery {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.intro { justify-content: space-between; margin-bottom: 24px; }
+.intro h1 { margin-bottom: 0; }
+.connection.online, .pair-panel:not(:empty), #shared {
+  background: var(--ov-surface);
+  border-radius: var(--ov-radius-card);
+  padding: 20px;
+}
+.connection.online { gap: 20px; padding: 12px 16px; }
+.connection button, .pair-panel button, #shared button { max-width: 100%; }
+#pair-peer { position: relative; font-size: 1.25rem; flex-wrap: nowrap; }
+#pair-peer svg { flex: none; width: 56px; height: 42px; }
+#pair-peer::after {
+  content: "✓";
+  position: absolute;
+  top: calc(50% + 2px);
+  left: 36px;
+  font: bold 16px/20px sans-serif;
+  width: 20px;
+  text-align: center;
+  color: white;
+  background: #096B36;
+  border-radius: 50%;
+  border: 2px solid var(--ov-surface);
+}
+.pair-panel:not(:empty), #shared { margin-bottom: 24px; }
+.pair-panel h2, #shared h2 { margin-top: 0; }
+.pair-row { align-items: end; margin-block: 12px; }
+.pair-row label { flex: 1 1 14rem; font-weight: bold; min-width: 0; }
+.pair-row input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--ov-touch-target);
+  margin-top: 4px;
+  border-radius: var(--ov-radius-control);
+  border: 2px solid var(--ov-body);
+  font: inherit;
+  padding: 12px;
+  background: var(--ov-surface);
+  color: var(--ov-ink);
+}
+#pair-camera, #pair-qr { width: min(100%, 290px); background: white; }
+#pair-qr { aspect-ratio: 1; forced-color-adjust: none; }
+#pair-invite { display: block; font: bold 1.5rem/1.5 monospace; }
+#pair-status, #shared-status { display: block; margin-bottom: 12px; }
+#shared { border: 3px solid var(--ov-product-tone); }
+.turn + #shared { margin-top: 20px; }
+#shared.receipt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  border: none;
+  padding-block: 12px;
+  margin-top: 8px;
+}
+#shared.receipt:empty { display: none; }
+#shared-reply { font-size: 1.25rem; margin: 0 0 12px; }
+.receipt #shared-reply { margin: 0 auto 0 0; }
+#withdraw { margin-left: auto; }
+.talk-card[aria-pressed="true"] span { text-decoration: underline; text-underline-offset: 4px; }
+.shared-phrase { font: 700 1.75rem/1.375 var(--ov-font-display); margin-bottom: 16px; }
+.shared-phrase svg { width: 86px; height: 76px; }
+.withdrawn { text-decoration: line-through; }
+#delivery { gap: 10px; }
+#delivery svg { width: 24px; height: 24px; }
+.paired .actions {
+  width: 100%;
+  padding-top: 20px;
+  border-top: 2px solid var(--ov-line);
+}
+.paired .audio { display: contents; }
+.paired #unavailable { order: 1; flex-basis: 100%; }
+.paired .actions button { flex: 1 1 auto; gap: 8px; padding-inline: 12px; }
+.talk-control[aria-disabled="true"] {
+  background: var(--ov-soft);
+  color: var(--ov-body);
+  border: 2px dashed currentColor;
+  cursor: default;
+}
+@container (width < 48rem) {
+  .paired .actions button, .pair-row button { flex: 1 1 14rem; }
+}
+@container (width < 24rem) {
+  .connection.online, .pair-panel:not(:empty), #shared { padding: 12px; }
+  .connection button, #shared button, .pair-panel button {
+    flex-direction: column;
+    padding-inline: 8px;
+  }
+  #pair-peer { flex-wrap: wrap; }
+  #pair-peer::after { top: 20px; }
+}

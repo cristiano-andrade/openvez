@@ -9,6 +9,7 @@ pub struct Board {
     pub state: RwSignal<State>,
     pub locale: RwSignal<String>,
     pub feedback: RwSignal<String>,
+    pub local_id: RwSignal<u32>,
     pub audio: ReadSignal<Audio>,
     resume_focus: StoredValue<Option<String>>,
 }
@@ -17,6 +18,7 @@ impl Board {
     pub fn new(talk: MyTurn) -> Self {
         let locale = resolve_locale(&talk, None, window().navigator().language().as_deref());
         let board = Self {
+            local_id: RwSignal::new(0),
             audio: speech::watch(locale),
             locale: RwSignal::new(locale.to_owned()),
             talk: StoredValue::new(talk),
@@ -77,6 +79,18 @@ impl Board {
         self.translate(|catalog| catalog.message(&id).expect("validated choice").text.clone())
     }
 
+    pub fn translate_id(self, key: &str) -> String {
+        let Ok(id) = MessageId::new(key) else {
+            return String::new();
+        };
+        self.translate(|catalog| {
+            catalog
+                .message(&id)
+                .map(|m| m.text.clone())
+                .unwrap_or_default()
+        })
+    }
+
     pub fn pressed(self, id: &MessageId) -> bool {
         self.state.with(|state| {
             (id.as_str() == "more_time" && state.is_paused()) || selected(state) == Some(id)
@@ -122,11 +136,12 @@ impl Board {
             _ => "turn".to_owned(),
         };
         let cleared = matches!(event, Event::Correct | Event::Reset);
+        let confirming = matches!(event, Event::Confirm);
         let next = self.talk.with_value(|talk| talk.transition(state, event));
         if let Outcome::RequestLocalSpeech(id) = next.outcome {
             let text = self
                 .translate(|catalog| catalog.message(&id).expect("validated choice").text.clone());
-            speech::speak(&text);
+            speech::speak(&text, false);
             return;
         }
         if self.state.with_untracked(|current| *current == next.state) {
@@ -134,6 +149,9 @@ impl Board {
         }
         speech::stop();
         self.feedback.set(String::new());
+        if confirming {
+            self.local_id.update(|id| *id += 1);
+        }
         self.state.set(next.state);
         // Let Leptos mount the controls before the next key event. A focused
         // heading reads its own name, so only announce returns to a control.

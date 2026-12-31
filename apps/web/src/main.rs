@@ -1,11 +1,15 @@
 mod board;
+mod connection;
+mod pairing;
 mod settings;
+mod sharing;
 mod speech;
 
 use board::Board;
 use leptos::{ev, mount::mount_to_body, prelude::*};
 use openvez_core::MessageId;
 use openvez_talk::{Event, MyTurn, Phase};
+use sharing::Sharing;
 use speech::Audio;
 use wasm_bindgen::prelude::*;
 
@@ -26,6 +30,20 @@ fn main() {
 
 fn app(talk: MyTurn) -> impl IntoView {
     let board = Board::new(talk);
+    let sharing = Sharing::new(board);
+    let ui = move |key: &str| sharing.named(key);
+    // Language changes redraw visible labels without replaying a previous alert.
+    let announcement = RwSignal::new(String::new());
+    Effect::watch(
+        move || sharing.link.status.get(),
+        move |_, _, _| announcement.set(sharing.notice()),
+        false,
+    );
+    Effect::watch(
+        move || board.locale.get(),
+        move |_, _, _| announcement.set(String::new()),
+        false,
+    );
     let offline = RwSignal::new(None);
     let report = Closure::<dyn Fn(bool, bool)>::new(move |ready, existing| {
         offline.set(Some((ready, existing)));
@@ -56,12 +74,23 @@ fn app(talk: MyTurn) -> impl IntoView {
     view! {
         {settings::toolbar(board)}
         <main class="wrap" on:keydown=prevent_repeat on:focusin=move |event| board.remember_focus(event)>
-            <p class="eyebrow">{move || board.ui("title")}</p>
-            <h1 id="question">{move || board.ui("choose")}</h1>
+            <div class="intro">
+                <div>
+                    <p class="eyebrow">{move || board.ui("title")}</p>
+                    <h1 id="question">{move || board.ui("choose")}</h1>
+                </div>
+                {pairing::badge(sharing.link,ui)}
+            </div>
+            {pairing::panel(sharing.link,ui)}
+            <Show when=move || !sharing.speaker()>{sharing.inbox()}</Show>
+            <div id="pair-live" class="feedback" aria-live="polite" aria-atomic="true">
+                {announcement}
+            </div>
             <div class="choices" id="cards" role="group" aria-labelledby="question">{cards}</div>
             <h2 id="quick">{move || board.ui("replies")}</h2>
             <div class="choices" id="replies" role="group" aria-labelledby="quick">{replies}</div>
-            {turn(board)}
+            {turn(board,sharing)}
+            <Show when=move || sharing.speaker()>{sharing.inbox()}</Show>
             <div class="feedback" role="status" aria-atomic="true">{board.feedback}</div>
         </main>
         <footer class="wrap" id="offline">
@@ -101,9 +130,29 @@ fn choice(board: Board, id: &MessageId, icon: &str, reply: bool) -> impl IntoVie
     }
 }
 
-fn turn(board: Board) -> impl IntoView {
+fn audio(board: Board) -> impl IntoView {
     let unavailable = move || board.audio.get() == Audio::Unavailable;
     let playing = move || board.audio.get() == Audio::Playing;
+    view! {
+        <button id="audio" class="talk-control ov-focus"
+            disabled=unavailable
+            aria-describedby=move || unavailable().then_some("unavailable")
+            on:click=move |_| match board.audio.get_untracked() {
+                Audio::Ready => board.dispatch(Event::Play),
+                Audio::Playing => speech::stop(),
+                Audio::Unavailable => {}
+            }>
+            <svg aria-hidden="true"><use href=move || match board.audio.get() {
+                Audio::Unavailable => "#muted",
+                Audio::Ready => "#speaker",
+                Audio::Playing => "#stop",
+            }/></svg>
+            {move || board.ui(if playing() { "stop" } else { "play" })}
+        </button>
+    }
+}
+
+fn turn(board: Board, sharing: Sharing) -> impl IntoView {
     let paused = move || board.state.with(|s| s.is_paused());
     let reviewing = move || {
         board
@@ -111,6 +160,7 @@ fn turn(board: Board) -> impl IntoView {
             .with(|s| matches!(s.phase(), Phase::Reviewing(_)))
     };
     let showing = move || board.state.with(|s| matches!(s.phase(), Phase::Showing(_)));
+    let paired = move || showing() && !paused() && sharing.speaker();
     let status = move || {
         if paused() {
             "paused"
@@ -123,14 +173,16 @@ fn turn(board: Board) -> impl IntoView {
 
     view! {
         <Show when=move || paused() || reviewing() || showing()>
-            <div class="turn">
+            <div class="turn" class:paired=paired>
                 <h2 id="turn" class="message ov-focus" tabindex="-1">
                     <strong id="status" class:talk-paused=paused>{move || board.ui(status())}</strong>
                     <span id="sentence" class:confirmed=move || showing() && !paused()>
                         {move || board.sentence()}
                     </span>
                 </h2>
+                <Show when=paired>{sharing.delivery()}</Show>
                 <div class="actions">
+                    <Show when=paired>{audio(board)}</Show>
                     <Show when=paused>
                         <button class="talk-control talk-action ov-focus" id="resume"
                             on:click=move |_| board.dispatch(Event::Resume)>
@@ -151,30 +203,18 @@ fn turn(board: Board) -> impl IntoView {
                             {move || board.ui("correct")}
                         </button>
                     </Show>
-                    <button class="talk-control ov-focus" id="reset" class:talk-action=move || showing() && !paused()
+                    <button class="talk-control ov-focus" id="reset" class:talk-action=move || showing() && !paused() && !paired()
                         on:click=move |_| board.dispatch(Event::Reset)>
+                        <Show when=paired><svg aria-hidden="true"><use href="#again"/></svg></Show>
                         {move || board.ui("reset")}
                     </button>
+                    <Show when=paired>{sharing.send_button()}</Show>
                 </div>
                 <Show when=move || showing() && !paused()>
                     <div class="audio">
-                        <button id="audio" class="talk-control ov-focus"
-                            disabled=unavailable
-                            aria-describedby=move || unavailable().then_some("unavailable")
-                            on:click=move |_| match board.audio.get_untracked() {
-                                Audio::Ready => board.dispatch(Event::Play),
-                                Audio::Playing => speech::stop(),
-                                Audio::Unavailable => {}
-                            }>
-                            <svg aria-hidden="true"><use href=move || match board.audio.get() {
-                                Audio::Unavailable => "#muted",
-                                Audio::Ready => "#speaker",
-                                Audio::Playing => "#stop",
-                            }/></svg>
-                            {move || board.ui(if playing() { "stop" } else { "play" })}
-                        </button>
+                        <Show when=move || !paired()>{audio(board)}</Show>
                         <span id="unavailable" aria-live="polite">
-                            {move || unavailable().then(|| board.ui("audio_unavailable"))}
+                            {move || (board.audio.get()==Audio::Unavailable).then(||board.ui("audio_unavailable"))}
                         </span>
                     </div>
                 </Show>
