@@ -14,7 +14,7 @@ const data = {
     "try": "Testar Minha Vez",
     "ourProducts": "Nossos produtos",
     "aboutTag": "Sobre o OpenVez",
-    "mission": "Criamos tecnologia de código aberto para que pessoas com deficiência ou condições neurológicas possam se comunicar, fazer escolhas e viver com mais autonomia.",
+    "mission": "Criar tecnologias livres e acessíveis para que cada pessoa possa se comunicar, aprender e viver com mais autonomia, no seu próprio ritmo.",
     "seePoster": "Ver infográfico",
     "questions": "Perguntas frequentes",
     "motto": "Sua vez. No seu tempo.",
@@ -33,8 +33,8 @@ const data = {
     "reset": "Restaurar padrão",
     "small": "Diminuir texto",
     "big": "Aumentar texto",
-    "download": "Baixar infográfico",
-    "poster": "As sete iniciativas do OpenVez",
+    "download": "Baixar infográfico em PNG",
+    "poster": "Os nove produtos do OpenVez",
     "ask": "O que você quer fazer?",
     "hint": "Escolha uma imagem para mostrar sua mensagem.",
     "confirm": "É isso que você quer dizer?",
@@ -51,37 +51,46 @@ const data = {
       [
         "talk",
         "Autonomia",
-        "Quem usa a ferramenta escolhe o que dizer, pode recusar uma opção e mudar de ideia."
+        "Você decide o que dizer, como responder e quando mudar de ideia."
       ],
       [
         "access",
-        "Acessibilidade desde o início",
-        "Pensamos em diferentes formas de ler, ouvir, navegar e responder desde o primeiro protótipo."
+        "Acessibilidade",
+        "Desde o primeiro protótipo, pensamos em diferentes formas de ler, ouvir, navegar e responder."
+      ],
+      [
+        "heart",
+        "Respeito",
+        "Cada pessoa tem seu ritmo. Uma atividade de leitura precisa respeitar também a idade e os interesses de quem aprende."
       ],
       [
         "users",
         "Participação",
-        "Queremos que as pessoas que usam cada recurso ajudem a decidir o que construir e como testar."
+        "Queremos que as pessoas que usam as ferramentas, suas famílias e profissionais ajudem a escolher e testar os recursos."
       ],
       [
         "shield",
         "Privacidade",
-        "Pedimos só os dados necessários e explicamos como serão usados."
+        "Pedimos apenas os dados necessários e explicamos para que servem."
       ],
       [
         "code",
         "Código aberto",
-        "Queremos que qualquer pessoa possa estudar, adaptar e melhorar nossas ferramentas."
+        "Queremos que qualquer pessoa possa estudar, adaptar e melhorar o código das nossas ferramentas."
       ]
     ],
     "qa": [
       [
         "Para quem é o OpenVez?",
-        "O projeto é voltado a pessoas com deficiência ou condições neurológicas, como a afasia. Inclui pessoas cegas, com baixa visão, surdas, surdocegas, com deficiência motora e pessoas que não usam a fala para se comunicar. Familiares e profissionais também podem participar."
+        "O OpenVez é para quem busca mais autonomia para se comunicar, aprender ou organizar o dia. Isso inclui crianças e adultos em alfabetização, pessoas com afasia, pessoas cegas, com baixa visão, surdas, surdocegas, com deficiência motora ou que se comunicam sem usar a fala. Famílias, educadores e profissionais também podem participar."
       ],
       [
         "O que já posso experimentar?",
-        "No Minha Vez, o protótipo do OpenVez Talk, você pode escolher entre seis mensagens, corrigir uma escolha e mostrar o texto em letras grandes. Também pode ouvir a mensagem se o dispositivo oferecer uma voz compatível. Os outros seis produtos estão em planejamento."
+        "No Minha Vez, o protótipo do OpenVez Talk, você pode escolher entre seis mensagens, corrigir uma escolha e mostrar o texto em letras grandes. Também pode ouvir a mensagem se o dispositivo oferecer uma voz compatível. Os outros oito produtos estão em planejamento."
+      ],
+      [
+        "O OpenVez Learn será só para crianças?",
+        "Não. Planejamos atividades de alfabetização para crianças e adultos e de leitura e escrita para quem está reaprendendo. Os exemplos vão variar conforme a idade e os interesses de cada pessoa, de jogos com sílabas à leitura de uma lista de compras."
       ],
       [
         "Quais recursos de acessibilidade estão previstos?",
@@ -102,12 +111,15 @@ const data = {
     ],
     "missionTitle": "Nossa missão",
     "visionTitle": "Nossa visão",
-    "vision": "Um mundo em que cada pessoa possa decidir sobre a própria vida, independentemente de como vê, ouve, se comunica ou se movimenta.",
+    "vision": "Um mundo em que todas as pessoas possam estudar, trabalhar e participar das decisões sobre a própria vida, com os recursos de que precisam.",
     "valuesTitle": "Nossos valores",
-    "posterStatus": "Minha Vez é o primeiro protótipo do Talk. As outras seis iniciativas estão em planejamento.",
-    "posterError": "Não foi possível preparar a imagem. Tente novamente.",
-    "posterPreparing": "Preparando infográfico…",
-    "posterAccessible": "Descrição em texto do infográfico"
+    "posterStatus": "Minha Vez é o primeiro protótipo do OpenVez Talk. Os outros oito produtos estão em planejamento.",
+    "posterAccessible": "Descrição em texto do infográfico",
+    "intro": "Criamos ferramentas de código aberto para você se comunicar, aprender e organizar sua rotina com mais autonomia.",
+    "zoom": "Ampliar infográfico",
+    "fit": "Ajustar à tela",
+    "posterSubtitle": "Tecnologia assistiva e educação inclusiva",
+    "posterAlt": "Infográfico com o passarinho azul do OpenVez ilustrando os nove produtos. A descrição em texto traz o conteúdo completo."
   },
   "en": {
     "home": "Home",
@@ -123,7 +135,7 @@ const data = {
     "try": "Try My Turn",
     "ourProducts": "Our products",
     "aboutTag": "About OpenVez",
-    "mission": "We build open-source technology so people with disabilities or neurological conditions can communicate, make choices and live more independently.",
+    "mission": "To create free, accessible technology so everyone can communicate, learn and live more independently at their own pace.",
     "seePoster": "View infographic",
     "questions": "Frequently asked questions",
     "motto": "Your turn. At your own pace.",
@@ -142,8 +154,8 @@ const data = {
     "reset": "Reset to defaults",
     "small": "Decrease text size",
     "big": "Increase text size",
-    "download": "Download infographic",
-    "poster": "The seven OpenVez initiatives",
+    "download": "Download infographic as PNG",
+    "poster": "The nine OpenVez products",
     "ask": "What would you like to do?",
     "hint": "Choose a picture to show your message.",
     "confirm": "Is this what you want to say?",
@@ -160,37 +172,46 @@ const data = {
       [
         "talk",
         "Autonomy",
-        "The person using the tool chooses what to say and can say no or change their mind."
+        "You decide what to say, how to respond and when to change your mind."
       ],
       [
         "access",
-        "Accessible by design",
-        "We consider different ways to read, listen, navigate and respond from the first prototype."
+        "Accessibility",
+        "From the first prototype, we consider different ways to read, listen, navigate and respond."
+      ],
+      [
+        "heart",
+        "Respect",
+        "Everyone learns at their own pace. Reading activities should also reflect each learner’s age and interests."
       ],
       [
         "users",
         "Participation",
-        "We want the people who use each feature to help decide what to build and how to test it."
+        "We want the people who use our tools, their families and the professionals who support them to help choose and test features."
       ],
       [
         "shield",
         "Privacy",
-        "We ask only for the data we need and explain how we will use it."
+        "We ask only for the data we need and explain how we use it."
       ],
       [
         "code",
         "Open source",
-        "We want anyone to be able to study, adapt and improve our tools."
+        "We want everyone to be able to study, adapt and improve the code behind our tools."
       ]
     ],
     "qa": [
       [
         "Who is OpenVez for?",
-        "OpenVez is for people with disabilities or neurological conditions such as aphasia. This includes people who are blind, have low vision, are deaf, hard of hearing or deafblind, have motor disabilities or communicate without speech. Families and support professionals are welcome too."
+        "OpenVez is for people who want more independence in communication, learning or daily routines. This includes children and adults learning to read, people with aphasia, people who are blind, have low vision, are deaf, hard of hearing or deafblind, have motor disabilities or communicate without speech. Families, educators and support professionals are welcome too."
       ],
       [
         "What can I try now?",
-        "In My Turn, the OpenVez Talk prototype, you can choose from six messages, correct a choice and show your message in large type. You can also play the message if your device has a compatible voice. The other six products are in planning."
+        "In My Turn, the OpenVez Talk prototype, you can choose from six messages, correct a choice and show your message in large type. You can also play the message if your device has a compatible voice. The other eight products are in planning."
+      ],
+      [
+        "Will OpenVez Learn be just for children?",
+        "No. We plan to offer activities for children and adults learning to read and write for the first time, as well as people relearning those skills. Activities will reflect each person’s age and interests, from syllable games to reading a shopping list."
       ],
       [
         "What accessibility features are planned?",
@@ -211,12 +232,15 @@ const data = {
     ],
     "missionTitle": "Our mission",
     "visionTitle": "Our vision",
-    "vision": "A world where everyone can make decisions about their own life, regardless of how they see, hear, communicate or move.",
+    "vision": "A world where everyone has the tools they need to study, work and take part in decisions about their own life.",
     "valuesTitle": "Our values",
-    "posterStatus": "My Turn is the first Talk prototype. The other six initiatives are in planning.",
-    "posterError": "We couldn’t prepare the image. Please try again.",
-    "posterPreparing": "Preparing infographic…",
-    "posterAccessible": "Text version of the infographic"
+    "posterStatus": "My Turn is the first OpenVez Talk prototype. The other eight products are in planning.",
+    "posterAccessible": "Text version of the infographic",
+    "intro": "We build open-source tools to help you communicate, learn and manage your day more independently.",
+    "zoom": "Enlarge infographic",
+    "fit": "Fit to screen",
+    "posterSubtitle": "Assistive technology and inclusive education",
+    "posterAlt": "An infographic showing the blue OpenVez bird illustrating all nine products. The text version covers the full content."
   }
 };
 
@@ -225,26 +249,26 @@ const products = [
     "Talk",
     [
       "Fazer escolhas e responder por imagens.",
-      "Escolha uma imagem para iniciar uma conversa. No Minha Vez, você pode confirmar ou corrigir a mensagem antes de ouvi-la.",
+      "Escolha uma imagem para iniciar uma conversa. No Minha Vez, você pode confirmar ou corrigir a mensagem antes de mostrá-la ou ouvi-la.",
       "Toque em “Ouvir música” para fazer um pedido. Se mudar de ideia, toque em “Não foi isso” e escolha outra imagem."
     ],
     [
       "Make choices and respond with pictures.",
-      "Choose a picture to start a conversation. My Turn lets you confirm or correct your message before playing it.",
+      "Choose a picture to start a conversation. My Turn lets you confirm or correct your message before showing it or playing it aloud.",
       "Tap “Listen to music” to make a request. If you change your mind, tap “That’s not it” and choose a different picture."
     ]
   ],
   [
-    "Sight",
+    "Learn",
     [
-      "Controlar a tela com o olhar.",
-      "A ideia é permitir que a pessoa selecione itens na tela com o olhar quando tocar ou usar o mouse for difícil.",
-      "Você poderia passar para a próxima foto do álbum mantendo o olhar sobre o botão de avançar."
+      "Aprender ou reaprender a ler e escrever.",
+      "O Learn vai combinar letras, sons e imagens em atividades de alfabetização para crianças e adultos. Quem estiver reaprendendo a ler e escrever também poderá praticar com palavras do dia a dia.",
+      "Ao ver a imagem de uma bola, você poderia juntar BO e LA, ler a palavra e usá-la na frase “Quero a bola”."
     ],
     [
-      "Control the screen with your eyes.",
-      "Sight would let people select items with their gaze when touch or a mouse is difficult to use.",
-      "You could look at the next button to move through a photo album."
+      "Learn or relearn how to read and write.",
+      "Learn will pair letters, sounds and pictures in literacy activities for children and adults. People who are relearning to read and write could also practise with everyday words.",
+      "You could look at a picture of a ball, put B and ALL together, then use the word in “I want the ball.”"
     ]
   ],
   [
@@ -258,6 +282,45 @@ const products = [
       "Hear text read in your own voice.",
       "Voice would turn text into speech using a personal voice created with the speaker’s permission.",
       "You could write a birthday greeting and hear it read aloud in your own voice."
+    ]
+  ],
+  [
+    "Listen",
+    [
+      "Acompanhar conversas com legendas ao vivo.",
+      "O Listen transformaria a fala em legendas e leria em voz alta as respostas digitadas. Sons como o toque de uma campainha poderiam gerar um alerta visual ou uma vibração.",
+      "Na recepção de um hotel, você poderia ler a pergunta na tela e digitar a resposta para que o celular a lesse em voz alta."
+    ],
+    [
+      "Follow conversations with live captions.",
+      "Listen would turn speech into captions and read typed replies aloud. Sounds such as a doorbell could trigger a visual alert or a vibration.",
+      "At a hotel reception desk, you could read the receptionist’s question on screen and type a reply for your phone to read aloud."
+    ]
+  ],
+  [
+    "Focus",
+    [
+      "Organizar tarefas e fazer uma etapa por vez.",
+      "O Focus vai ajudar a dividir uma rotina em etapas curtas, com pistas visuais e pausas que a própria pessoa pode ajustar.",
+      "Para preparar a mochila, você poderia ver um item por vez, marcar o que já guardou e retomar de onde parou depois de uma pausa."
+    ],
+    [
+      "Break tasks into manageable steps.",
+      "Focus will help you divide a routine into short steps, with visual cues and breaks you can adjust.",
+      "While packing your bag, you could check off one item at a time and pick up where you left off after a break."
+    ]
+  ],
+  [
+    "Sight",
+    [
+      "Controlar a tela com o olhar.",
+      "A ideia é permitir que a pessoa selecione itens na tela com o olhar quando tocar ou usar o mouse for difícil.",
+      "Você poderia passar para a próxima foto do álbum mantendo o olhar sobre o botão de avançar."
+    ],
+    [
+      "Control the screen with your eyes.",
+      "Sight would let people select items with their gaze when touch or a mouse is difficult to use.",
+      "You could look at the next button to move through a photo album."
     ]
   ],
   [
@@ -277,39 +340,26 @@ const products = [
     "Care",
     [
       "Organizar os cuidados em família.",
-      "Um calendário compartilhado reuniria tarefas, horários e quem combinou de ajudar em cada momento.",
+      "Um calendário compartilhado reuniria as etapas da rotina, os horários e quem combinou de ajudar em cada tarefa.",
       "Sua família poderia combinar quem vai acompanhar você à consulta de amanhã."
     ],
     [
       "Coordinate care with your family.",
-      "A shared calendar would bring daily tasks, times and responsible family members together.",
+      "A shared calendar would show each step in your routine, the time and who agreed to help with each task.",
       "Your family could arrange who’ll go with you to tomorrow’s appointment."
     ]
   ],
   [
     "Core",
     [
-      "Criar aplicativos com recursos de acessibilidade.",
+      "Criar aplicativos acessíveis com código aberto.",
       "O Core seria uma biblioteca de componentes de código aberto para criar aplicativos acessíveis. Queremos testar esses componentes com teclado, leitores de tela e linhas Braille.",
       "Ao criar um app de leitura, você poderia incluir controles prontos para ampliar as letras e ajustar o contraste."
     ],
     [
-      "Build apps with accessibility features.",
+      "Build accessible apps with open-source tools.",
       "Core would be an open-source library of accessible app components. We plan to test them with keyboards, screen readers and refreshable Braille displays.",
       "When building a reading app, you could use ready-made controls for text size and contrast."
-    ]
-  ],
-  [
-    "Listen",
-    [
-      "Acompanhar conversas com legendas ao vivo e responder por texto.",
-      "O Listen é pensado para pessoas surdas ou com perda auditiva. A proposta é transformar a fala em legendas, ler respostas digitadas em voz alta e oferecer alertas visuais ou por vibração.",
-      "Na recepção de um hotel, você poderia ler a pergunta na tela e digitar a resposta para que o celular a lesse em voz alta."
-    ],
-    [
-      "Follow conversations with live captions and reply by typing.",
-      "Listen is designed for people who are deaf or hard of hearing. It would turn speech into captions, read typed replies aloud and provide visual or vibration alerts.",
-      "At a hotel reception desk, you could read the receptionist’s question on screen and type a reply for your phone to read aloud."
     ]
   ]
 ];

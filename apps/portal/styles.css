@@ -83,8 +83,10 @@ h1{font-size:clamp(3.5rem,5.84vw,5.35rem);line-height:1.055;letter-spacing:-.052
 #catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .talk{--tint:#e9f5ff;--tone:#095bdf;--rim:#d2eaff}
 .sight{--tint:#f1edff;--tone:#7044d1;--rim:#e6ddff}
+.learn{--tint:#fff3dd;--tone:#9e4800;--rim:#ffdfac}
+.focus{--tint:#f0f9df;--tone:#416a08;--rim:#dcecbf}
 .voice{--tint:#e4f9f3;--tone:#007c6d;--rim:#c6f0e7}
-.memory{--tint:#fff3de;--tone:#a64e00;--rim:#ffebc5}
+.memory{--tint:#ffefe8;--tone:#af3c10;--rim:#ffdbcc}
 .care{--tint:#ffeef2;--tone:#ba2859;--rim:#ffdce6}
 .listen{--tint:#e1f8fe;--tone:#006579;--rim:#bdebf5}
 .core{--tint:#e9f0ff;--tone:#354ec9;--rim:#d7e3ff}
@@ -100,13 +102,8 @@ h1{font-size:clamp(3.5rem,5.84vw,5.35rem);line-height:1.055;letter-spacing:-.052
 .talk .state{color:#0753c5}
 .state i{font-size:.855rem}
 .art{width:85%;max-width:260px;aspect-ratio:400/230;position:relative;display:block;overflow:hidden;mix-blend-mode:multiply;margin:1.2em auto .88em}
-.art img{position:absolute;display:block;width:256%;height:auto;pointer-events:none;max-width:none;left:var(--left);top:var(--top)}
-.talk .art{--left:-16%;--top:-128.7%}
-.sight .art{--left:-143%;--top:-128.7%}
-.voice .art{--left:-16%;--top:-282%}
-.memory .art{--left:-143%;--top:-282%}
-.care .art{--left:-16%;--top:-435.6%}
-.core .art{--left:-143%;--top:-435.6%}
+.art img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.listen .art{mix-blend-mode:normal}
 /* Mission, questions and footer */
 .about{background:#f0f8ff;padding:5.25rem 0;position:relative}
 .about-grid{display:grid;grid-template-columns:1fr 1.06fr;gap:8%;align-items:start}
@@ -172,8 +169,8 @@ label.setting{cursor:pointer}
 .setting input:checked{background:var(--blue)}
 .setting input:checked:before{margin-left:auto}
 #reset{margin-top:1rem}
-.poster{width:min(94%,740px)}
-.poster canvas{width:100%;height:auto;margin-top:1rem;display:block;background:white}
+.poster{width:min(94%,960px)}
+
 .poster details{margin-top:1rem}.poster summary{padding:.65em 0;font-size:1rem}.poster dl dt{font-weight:700}.poster dl dd{margin:0 0 .65em;color:var(--body)}
 .poster .btn{display:inline-flex;min-height:44px;padding:.5rem 1rem}
 :lang(en) h1{font-size:clamp(3rem,5.2vw,4.7rem)}
@@ -254,10 +251,7 @@ label.setting{cursor:pointer}
 .contrast .hero,.contrast .about{background:white}
 .contrast .intro p{font-weight:700}
 .contrast .clouds{display:none}
-.core .art{--left:-130%}
-.memory .art{--left:-137%}
-.art img{filter:brightness(1.018)}
-.big-message{margin-top:1.25rem;min-height:44px;color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+ .big-message{margin-top:1.25rem;min-height:44px;color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .bigview{width:min(94%,1120px);text-align:center}
 .bigview #modal-body{padding:clamp(3rem,6vw,5rem) 1.4rem}
 .bigview svg:not(button svg){width:clamp(5rem,15vw,10rem);margin:auto}
@@ -266,21 +260,7 @@ label.setting{cursor:pointer}
 @media(min-width:741px) and (max-width:990px){.large .links{display:none}.large .links.open{display:grid;background:white;position:absolute;top:100%;padding:1rem;width:100%;left:0;box-shadow:var(--shadow);max-height:80dvh;overflow:auto}.large .utils #mobile-toggle{display:flex}.large .products-list{position:static;box-shadow:none}.large #catalog{grid-template-columns:1fr 1fr}}
 @media(max-width:565px){.large .setting{flex-wrap:wrap}.large #modal-title{overflow-wrap:anywhere}.large .board{grid-template-columns:repeat(2,minmax(0,1fr))}.large .demo-card{overflow-wrap:anywhere}}
 
-/* Listen has a stand-alone illustration, unlike the six original icons. */
-.listen .art {mix-blend-mode:normal}
-.listen .art img {inset:0;width:100%;height:100%;object-fit:contain;filter:none}
 .products-list{max-height:calc(100dvh - var(--navHeight) - 20px);overflow:auto}
-@media(min-width:566px){
-  .product.listen{
-    grid-column:1/-1;display:grid;align-content:center;text-align:left;align-items:center;
-    grid-template-columns:32% 1fr;grid-template-rows:auto auto auto;column-gap:3%;
-    padding:1.8rem 1.65rem;min-height:205px
-  }
-  .product.listen .art{grid-column:1;grid-row:1/4;margin:auto;width:90%}
-  .product.listen .prod-head{grid-column:2;grid-row:1;align-self:end}
-  .product.listen .prod-copy{grid-row:2;grid-column:2;margin:.55rem 2rem 0 0;max-width:35em}
-  .product.listen .state{grid-row:3;grid-column:2;justify-self:start;align-self:start}
-}
 @media(min-width:841px){
   .principles{position:relative}
   .principles:before{content:"";position:absolute;left:-8.2%;bottom:0;top:-3.4rem;width:1px;background:#cedff4}
@@ -302,3 +282,46 @@ label.setting{cursor:pointer}
 }
 .contrast .principles:before{background:var(--ink)}
 .contrast .purpose{border-color:var(--ink)}
+
+/* The nine tools share one card layout and one accessible infographic. */
+.catalog-poster{display:flex;justify-content:center;margin-top:2.25rem}
+.poster-preview button{display:flex;align-items:center;gap:1.7em;padding:1.5rem 1.6rem;border-radius:24px;background:#dfefff;color:var(--ink);text-align:left;width:100%;transition:background .2s}
+.poster-preview img{width:32%;height:auto;border-radius:6px;box-shadow:0 5px 14px #1e467e22;transform:rotate(-4deg)}
+.poster-preview button:hover{background:#d5eafe}
+.poster-preview button>span>span{font:700 1.43rem/1.16 var(--round);letter-spacing:-.028em;display:block}
+.poster-preview strong{display:block;margin-top:.68rem;color:#084ac7;font-size:1rem;text-decoration:underline;text-underline-offset:.25em}
+.poster-actions{display:flex;gap:.75rem;flex-wrap:wrap}
+#poster-frame{overflow:auto;max-height:64dvh;margin-top:1rem;background:#eef4ff;overscroll-behavior:contain}
+#poster-frame:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+#poster-frame img{display:block;width:100%;height:auto}
+#poster-frame.zoomed img{width:max(1300px,155%);max-width:none}
+.poster details p{margin-block:1rem}
+.poster .btn{font-size:1rem}
+.contrast .poster-preview button{border:2px solid var(--ink);background:#fff}
+@media(min-width:841px){
+  .products-list{display:grid;grid-template-columns:repeat(2,1fr);left:-45px;min-width:27rem}
+  .products-list .all{grid-column:1/-1;justify-content:center}
+}
+@media(min-width:566px) and (max-width:840px), (min-width:741px) and (max-width:990px){
+  #catalog .core:last-child:nth-child(odd){grid-column:1/-1;max-width:100%}
+}
+@media(min-width:841px) and (max-width:990px){html:not(.large) #catalog .core:last-child:nth-child(odd){grid-column:auto}}
+@media(min-width:991px) and (max-width:1160px){.large .links{gap:.8rem;font-size:.9rem}.large .utils{gap:.55rem}.large .brand{font-size:1.65rem}}
+@media(max-width:840px){
+  .products-list{max-height:none}
+  .poster-preview img{max-width:110px}
+}
+@media(max-width:565px){
+  .poster-preview button{padding:1.1rem;gap:1.1rem}
+  .poster-preview button>span>span{font-size:1.23rem}
+  .poster #modal-body{padding:1.2rem}
+  .poster-actions,.poster-actions .btn{width:100%}
+  .poster #modal-title{font-size:1.4rem}
+  .poster-actions{gap:.5rem}
+  .poster details{margin-top:.55rem}
+  .poster summary{gap:.4rem}
+  .large .product{padding:1rem}
+  .large .prod-name{font-size:1.2rem}
+  .large .flyout button,.large .flyout a{white-space:normal}
+}
+@media(max-width:360px){.large .brand{font-size:1.22rem}.large .utils #lang-toggle{font-size:.75rem}}

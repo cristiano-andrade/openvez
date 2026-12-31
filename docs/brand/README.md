@@ -10,6 +10,12 @@ Write **OpenVez** as one word. Use the full [product name](institutional.md) on 
 - Leave a quarter of the mark's height clear on each side. Minimum widths are 120 px for the logo and 24 px for the [mark](assets/mark.svg).
 - Give a standalone home link an accessible name. Use empty alt text when the name is already visible. Describe the action in an informative [illustration](assets/listen.png). Keep instructions readable without the [mascot](assets/mascot.png).
 
+## Product illustrations
+
+The [catalog artwork](../../apps/portal/assets/products/) pairs each product with a distinct action. OpenVez Learn shows an airplane beside the letter A, which works in both portal languages. OpenVez Focus shows a checklist and a timer. The timer is illustrative. My Turn never times out a choice.
+
+Use the product identifiers in [tokens.json](tokens.json) for the nine palettes. Learn uses amber, Focus uses green and Memory uses coral. Keep names and availability visible without relying on color. The [infographics](institutional.md#infographics) use the same captions as the catalog. Follow the [regeneration instructions](../portal.md#update-the-infographics) when changing them.
+
 ## Controls
 
 Use the [design tokens](tokens.json) and [CSS](tokens.css) with the local fonts. Select a product with `data-ov-product="talk"` and high contrast with `data-ov-contrast="high"`. Keep a visible text label for each choice.
