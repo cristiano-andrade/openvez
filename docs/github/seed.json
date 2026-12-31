@@ -1,0 +1,758 @@
+{
+  "project": {
+    "title": "OpenVez Roadmap",
+    "statuses": [
+      "Backlog",
+      "Ready",
+      "In Progress",
+      "In Review",
+      "Done"
+    ],
+    "priorities": [
+      "P0",
+      "P1",
+      "P2"
+    ]
+  },
+  "milestones": [
+    {
+      "id": "foundation",
+      "title": "v0.1.0 — Foundation",
+      "description": "Build a small Rust workspace and prove the semantics of a conversation using a fictional, bilingual board and deterministic tests."
+    },
+    {
+      "id": "talk-offline",
+      "title": "v0.2.0 — Talk offline",
+      "description": "Use OpenVez Talk in Brazilian Portuguese or English from a browser, including after a successful first load without a network connection."
+    },
+    {
+      "id": "native-sdks",
+      "title": "v0.3.0 — Native SDKs",
+      "description": "Demonstrate shared local Talk behavior in Rust, Swift, Kotlin, Python and JavaScript. Evaluate Ruby separately as an experimental binding."
+    },
+    {
+      "id": "self-hosted-api",
+      "title": "v0.4.0 — Self-hosted API",
+      "description": "Demonstrate optional self-hosting and contract-generated network clients while keeping the offline board independent of servers."
+    }
+  ],
+  "labels": [
+    {
+      "name": "type:feature",
+      "color": "1D76DB",
+      "description": "Add a user or developer capability"
+    },
+    {
+      "name": "type:maintenance",
+      "color": "6A737D",
+      "description": "Maintain tooling, coordinate integration or verify delivery"
+    },
+    {
+      "name": "area:core",
+      "color": "0E8A16",
+      "description": "Shared Rust types and validation"
+    },
+    {
+      "name": "area:ci",
+      "color": "0E8A16",
+      "description": "Automated checks and reproducible builds"
+    },
+    {
+      "name": "area:talk",
+      "color": "0E8A16",
+      "description": "OpenVez Talk conversation rules and default board"
+    },
+    {
+      "name": "area:web",
+      "color": "0E8A16",
+      "description": "Browser interface, device integration and offline support"
+    },
+    {
+      "name": "area:ux",
+      "color": "0E8A16",
+      "description": "Interaction design, wording and visual design"
+    },
+    {
+      "name": "area:sdk",
+      "color": "0E8A16",
+      "description": "Language bindings and installed client tests"
+    },
+    {
+      "name": "area:api",
+      "color": "0E8A16",
+      "description": "Optional HTTP interface, storage and deployment"
+    },
+    {
+      "name": "accessibility",
+      "color": "F143AB",
+      "description": "Access by keyboard, assistive technology and different communication modes"
+    }
+  ],
+  "issues": [
+    {
+      "id": "foundation",
+      "milestone": "foundation",
+      "parent": null,
+      "blockedBy": [],
+      "priority": "P0",
+      "status": "Backlog",
+      "labels": [
+        "type:maintenance",
+        "area:core",
+        "area:talk"
+      ],
+      "title": "Verify the Rust foundation with a complete conversation",
+      "summary": "Check that the workspace can express a choice, a correction and a pause before any browser code is required.",
+      "behavior": "Use the linked child issues to collect one validation report for the integrated Rust crates. Link the canonical examples and checks.",
+      "acceptance": [
+        "Every child has a merged change with passing target-branch checks. Unresolved blockers keep this parent open.",
+        "A clean checkout validates the bilingual board and replays the documented conversations using local Rust alone."
+      ],
+      "tests": [
+        "Run the documented workspace commands and record the exact revision, CI URLs and fixture results.",
+        "Verify that neither domain crate links a browser, network, database or speech runtime."
+      ],
+      "outOfScope": "No user interface, foreign bindings, backend or package publishing."
+    },
+    {
+      "id": "workspace",
+      "milestone": "foundation",
+      "parent": "foundation",
+      "blockedBy": [],
+      "priority": "P0",
+      "status": "Ready",
+      "labels": [
+        "type:maintenance",
+        "area:core",
+        "area:ci"
+      ],
+      "title": "Initialize the Rust workspace with a tested message identifier",
+      "summary": "Give contributors a small working first pull request and a reproducible check before adding Talk.",
+      "behavior": "Create a virtual Cargo workspace with resolver 3, a pinned stable Rust toolchain, edition 2024 and only crates/openvez-core. Model a locale-independent MessageId with a fallible constructor and a typed error.",
+      "acceptance": [
+        "Commit Cargo.lock, ignore target artifacts and document the toolchain, clean build and local checks in English.",
+        "Accept a message identifier such as music and reject empty or whitespace-only input without silently correcting it.",
+        "Run formatting, strict Clippy and locked workspace tests in minimal pull-request and default-branch CI."
+      ],
+      "tests": [
+        "Test music, more_time, empty and whitespace-only identifiers, including equality and typed errors.",
+        "Run cargo fmt --all -- --check, cargo clippy --workspace --all-targets --all-features -- -D warnings and cargo test --workspace --all-features --locked."
+      ],
+      "outOfScope": "Do not scaffold empty apps, services, adapters or separate product crates in the first pull request."
+    },
+    {
+      "id": "board-contract",
+      "milestone": "foundation",
+      "parent": "foundation",
+      "blockedBy": [
+        "workspace"
+      ],
+      "priority": "P0",
+      "status": "Backlog",
+      "labels": [
+        "type:feature",
+        "area:core"
+      ],
+      "title": "Validate versioned board definitions in the shared core",
+      "summary": "Make malformed configuration fail predictably before it reaches any interface.",
+      "behavior": "Model the schema used by docs/architecture/examples/board.json in openvez-core. Validate board and message IDs, icon keys, locales and ordered card and quick-reply collections.",
+      "acceptance": [
+        "Read schema version 1 while preserving order, reject unsupported versions and reject a default locale absent from the locale list.",
+        "Reject repeated IDs within a collection. Allow a card and a quick reply to reference the same message.",
+        "Report a typed error with a safe field location without echoing the input payload."
+      ],
+      "tests": [
+        "Round-trip the canonical fixture and mutate copies to exercise duplicate cards, an unsupported version, blank IDs and an unknown default locale.",
+        "Confirm that something_else and more_time can each appear in both collections."
+      ],
+      "outOfScope": "No product-specific message names in the shared crate, rendering, asset loading or remote configuration."
+    },
+    {
+      "id": "talk-content",
+      "milestone": "foundation",
+      "parent": "foundation",
+      "blockedBy": [
+        "board-contract"
+      ],
+      "priority": "P0",
+      "status": "Backlog",
+      "labels": [
+        "type:feature",
+        "area:talk",
+        "area:ux"
+      ],
+      "title": "Load the bilingual My Turn board from its canonical examples",
+      "summary": "Give all clients the same starter content for Minha Vez and My Turn.",
+      "behavior": "Add products/talk and consume the versioned board, pt-BR.json and en.json from docs/architecture/examples as one source of truth. Validate message and UI coverage before displaying the board.",
+      "acceptance": [
+        "Retain the six ordered cards music, photos, water, rest, something_else and more_time and quick replies yes, no, something_else and more_time.",
+        "Resolve all visible labels and message text by ID with pt-BR as the default. Keep spoken text distinct from short labels.",
+        "Missing translations, unknown icon keys and broken message references return actionable validation errors."
+      ],
+      "tests": [
+        "Compare both catalogs for key parity and test accented text, punctuation and the English locale.",
+        "Remove a reply translation and an icon mapping separately and assert the relevant failure."
+      ],
+      "outOfScope": "No photo library access, media playback, personal data, machine translation or editing interface."
+    },
+    {
+      "id": "talk-transitions",
+      "milestone": "foundation",
+      "parent": "foundation",
+      "blockedBy": [
+        "talk-content"
+      ],
+      "priority": "P0",
+      "status": "Backlog",
+      "labels": [
+        "type:feature",
+        "area:talk"
+      ],
+      "title": "Model choosing, correcting and pausing a message in Rust",
+      "summary": "Preserve the person’s control of each turn and separate answers from interface actions.",
+      "behavior": "Implement a pure transition function in products/talk. Feed it the current state and an event and return the next state, any requested effect and typed errors. Use the canonical transition examples.",
+      "acceptance": [
+        "Selecting an ordinary message opens review. Confirm displays it. Correct returns to choosing. Yes and No remain messages, distinct from Confirm and Correct.",
+        "More time pauses choosing, reviewing or showing without a deadline. Repeating it preserves the original state. Resume restores that state and its message.",
+        "Only explicit Play on a confirmed message can request local speech. Invalid events preserve state and emit no effects. Reset clears the turn."
+      ],
+      "tests": [
+        "Replay every step in docs/architecture/examples/transitions.json against Rust and compare states, errors and effects.",
+        "Add checks for Yes, pausing before a choice, repeated pauses, a different choice replacing a paused draft and an invalid action while paused.",
+        "Run the same traces in the native and WebAssembly test environments."
+      ],
+      "outOfScope": "No DOM, timers, speech engine, storage, telemetry or transport in the transition function."
+    },
+    {
+      "id": "talk-offline",
+      "milestone": "talk-offline",
+      "parent": null,
+      "blockedBy": [],
+      "priority": "P0",
+      "status": "Backlog",
+      "labels": [
+        "type:maintenance",
+        "area:talk",
+        "area:web",
+        "accessibility"
+      ],
+      "title": "Qualify My Turn for a conversation without a connection",
+      "summary": "Provide a single place to verify the whole offline experience with the person in control.",
+      "behavior": "Coordinate evidence across the child issues. Verify that the visible board, correction, quick replies, pause and optional audio still work without a network or account.",
+      "acceptance": [
+        "All linked children meet their criteria on the target branch. The getting-started instructions describe the first connected visit and how to verify offline readiness.",
+        "The documented limitations distinguish tested devices and assistive technology from environments still requiring validation."
+      ],
+      "tests": [
+        "Follow the instructions on a fresh browser profile, disconnect, reload and complete a turn in both languages.",
+        "Record a link to the accessibility and privacy results with the tested commit and browser versions."
+      ],
+      "outOfScope": "No desktop shell, account, sync, hosted dependency or medical efficacy claim."
+    },
+    {
+      "id": "web-tokens",
+      "milestone": "talk-offline",
+      "parent": "talk-offline",
+      "blockedBy": [
+        "workspace"
+      ],
+      "priority": "P1",
+      "status": "Backlog",
+      "labels": [
+        "type:feature",
+        "area:web",
+        "area:ux",
+        "accessibility"
+      ],
+      "title": "Apply the brand palette to accessible board controls",
+      "summary": "Give every card and control recognizable states across input methods.",
+      "behavior": "Use the OpenVez guide and docs/brand/tokens.css for foregrounds, surfaces, borders and focus. Render a labeled card, quick reply and action button in a local test surface for the web client.",
+      "acceptance": [
+        "Selected, paused, focused and disabled states have textual or shape cues in addition to color.",
+        "Provide visible focus in forced colors and support reduced motion, enlarged text and targets at least 48 CSS pixels in both dimensions.",
+        "Use local assets with documented licensing and a system fallback when fonts are unavailable."
+      ],
+      "tests": [
+        "Measure normal text contrast of at least 4.5:1 and essential visual indicators of at least 3:1 against their adjacent colors.",
+        "Check a long Portuguese label at 200% text size, keyboard focus and forced colors."
+      ],
+      "outOfScope": "No independent design-system package, external font requests or second copy of the palette."
+    },
+    {
+      "id": "web-board",
+      "milestone": "talk-offline",
+      "parent": "talk-offline",
+      "blockedBy": [
+        "talk-transitions",
+        "web-tokens"
+      ],
+      "priority": "P0",
+      "status": "Backlog",
+      "labels": [
+        "type:feature",
+        "area:web",
+        "area:talk",
+        "area:ux"
+      ],
+      "title": "Render a complete turn in the Leptos browser app",
+      "summary": "Let a person choose and correct a message in Brazilian Portuguese or English.",
+      "behavior": "Build apps/web with Leptos CSR, Rust WebAssembly and Trunk. Render the current Talk state and dispatch Rust events through one adapter. Use semantic buttons with visible text and locally bundled symbols.",
+      "acceptance": [
+        "Offer the six cards and four quick replies. Share focus stops for something_else and more_time when both sets are visible. Distinguish answering from confirming.",
+        "Review, confirm, correct, pause, resume and reset are operable without speech input. Display the confirmed message in text.",
+        "Changing between pt-BR and en updates labels, message text and document language without changing the selected ID or losing the turn.",
+        "Resolve an explicit locale before the browser language and board default. Provide a readable HTML fallback when WebAssembly cannot start."
+      ],
+      "tests": [
+        "Run a real browser test for music, correction, water and confirmation and check a separate No reply.",
+        "Switch language in review and after a pause, verify the visible message and compare the sequence with Rust results."
+      ],
+      "outOfScope": "No duplicate decision logic in UI code, tracking, service dependency or automatic audio."
+    },
+    {
+      "id": "keyboard-access",
+      "milestone": "talk-offline",
+      "parent": "talk-offline",
+      "blockedBy": [
+        "web-board"
+      ],
+      "priority": "P0",
+      "status": "Backlog",
+      "labels": [
+        "type:feature",
+        "area:web",
+        "accessibility"
+      ],
+      "title": "Keep focus and announcements predictable across a turn",
+      "summary": "Make selection, correction and pause usable with a keyboard, switch input or screen reader.",
+      "behavior": "Define logical navigation and focus for each view. Use native controls, a localized accessible name for each action and one concise status announcement per meaningful change.",
+      "acceptance": [
+        "Tab and reverse Tab follow reading order. Enter and Space activate the focused action once. No timing gesture or pointer is required.",
+        "Correct restores a useful choice focus. Resume returns to the saved position without losing the selected message or triggering it again.",
+        "Each symbol has a visible label. Decorative icons are hidden from the accessibility tree. Screen reader feedback is independent of optional message audio."
+      ],
+      "tests": [
+        "Automate the keyboard path through select, pause, resume, confirm and correction, checking active element and names after every step.",
+        "Inspect the accessibility tree in both locales and test order when cards wrap onto new lines."
+      ],
+      "outOfScope": "No custom screen reader, global keyboard hooks or fixed-response timers."
+    },
+    {
+      "id": "device-preferences",
+      "milestone": "talk-offline",
+      "parent": "talk-offline",
+      "blockedBy": [
+        "web-board"
+      ],
+      "priority": "P1",
+      "status": "Backlog",
+      "labels": [
+        "type:feature",
+        "area:web",
+        "accessibility"
+      ],
+      "title": "Keep optional language and accessibility settings on this device",
+      "summary": "Remember useful display choices while keeping conversations out of durable storage.",
+      "behavior": "Offer optional local persistence of the chosen locale and supported accessibility preferences through a versioned IndexedDB adapter. Provide a clear reset for saved settings and an in-memory fallback.",
+      "acceptance": [
+        "Allowlist language, text size, contrast and motion. Never store message IDs, selected content, drafts, turn history or speech requests.",
+        "Denied storage, invalid values or a failed upgrade leave the board usable with safe defaults.",
+        "After clearing preferences and reloading, language resolution falls back to the browser then the board default. The turn starts empty."
+      ],
+      "tests": [
+        "Set preferences, complete a synthetic turn and inspect the database before and after a reload and reset.",
+        "Simulate a blocked open and malformed records. Verify that keyboard navigation and the board remain available."
+      ],
+      "outOfScope": "No accounts, analytics, cloud backup, session replay or persistence of conversation state."
+    },
+    {
+      "id": "offline-cache",
+      "milestone": "talk-offline",
+      "parent": "talk-offline",
+      "blockedBy": [
+        "web-board"
+      ],
+      "priority": "P0",
+      "status": "Backlog",
+      "labels": [
+        "type:feature",
+        "area:web"
+      ],
+      "title": "Reopen the bilingual board offline after a successful visit",
+      "summary": "Make offline availability truthful and resilient to partial downloads.",
+      "behavior": "Ship a PWA manifest and a service worker that caches a coherent version of the app shell, WebAssembly, board, two catalogs, icons and required local assets. Expose readiness only after verification.",
+      "acceptance": [
+        "Report readiness only once the worker controls the page and a complete cache supports a cold navigation and language switch with the network disabled.",
+        "Show the localized unavailable message on installation failure. Preserve the previous complete cache during a failed update and while old sessions are still using it.",
+        "Cache only known static assets. Never cache interaction data or API responses. No third-party resources are required."
+      ],
+      "tests": [
+        "Serve a production build, verify readiness, close the page, disable the network and reopen it in the same browser profile.",
+        "Interrupt a subsequent deployment by withholding the new Wasm asset and confirm the prior board still loads."
+      ],
+      "outOfScope": "No promise of first use without prior installation, background synchronization or cache of personal content."
+    },
+    {
+      "id": "local-speech",
+      "milestone": "talk-offline",
+      "parent": "talk-offline",
+      "blockedBy": [
+        "web-board"
+      ],
+      "priority": "P1",
+      "status": "Backlog",
+      "labels": [
+        "type:feature",
+        "area:web",
+        "area:talk",
+        "accessibility"
+      ],
+      "title": "Read a confirmed message aloud only on request",
+      "summary": "Offer optional device-local speech while keeping the visible message usable on its own.",
+      "behavior": "Handle the Talk speech effect in the browser adapter. Select only a confirmed local voice compatible with the active language. If that cannot be established, keep the text and show the localized audio-unavailable state.",
+      "acceptance": [
+        "Play requires an explicit action on a confirmed message. Never speak on select, confirmation, resume, startup or language change.",
+        "Stop cancels active speech. State changes, a hidden page or a language change cancel stale playback without queuing a replacement.",
+        "Missing APIs, remote-only voices and playback errors preserve the message, correction and reset actions."
+      ],
+      "tests": [
+        "Use a fake adapter to assert zero unsolicited calls, one call for Play and cancellation on Stop and correction.",
+        "Check an available local voice offline and repeat with no compatible local voice. Verify that the app sends no speech request over the network."
+      ],
+      "outOfScope": "No recording, microphone permission, voice cloning, remote synthesis or change to assistive technology settings."
+    },
+    {
+      "id": "browser-audit",
+      "milestone": "talk-offline",
+      "parent": "talk-offline",
+      "blockedBy": [
+        "keyboard-access",
+        "device-preferences",
+        "offline-cache",
+        "local-speech"
+      ],
+      "priority": "P0",
+      "status": "Backlog",
+      "labels": [
+        "type:maintenance",
+        "area:web",
+        "accessibility",
+        "area:ci"
+      ],
+      "title": "Verify offline access, privacy and assistive technology on the built app",
+      "summary": "Catch barriers invisible to unit tests and publish a reproducible test record.",
+      "behavior": "Exercise the production PWA using synthetic messages. Combine browser automation with a documented manual desktop and mobile screen reader pass. Distinguish failures, untested cases and verified results.",
+      "acceptance": [
+        "Record exact browser, operating system, assistive technology, language and build revision for each manual result.",
+        "Cover a keyboard-only turn, mobile touch exploration, narrow-screen reflow, enlarged text, no audio and no connection.",
+        "Verify no telemetry, third-party calls, message-bearing logs or retained choices. Keep unverified required cases open."
+      ],
+      "tests": [
+        "Automate a two-language disconnected session, check outgoing requests and inspect origin storage after clearing a completed turn.",
+        "Use a desktop screen reader and a mobile screen reader to check names, focus on Resume and correction, and one announcement per meaningful state change.",
+        "Navigate away and back, including a browser back-forward cache restore. Assert an empty session, no resumed speech and no message in the URL."
+      ],
+      "outOfScope": "No real participant data, fabricated manual results or blanket accessibility certification."
+    },
+    {
+      "id": "native-sdks",
+      "milestone": "native-sdks",
+      "parent": null,
+      "blockedBy": [],
+      "priority": "P1",
+      "status": "Backlog",
+      "labels": [
+        "type:maintenance",
+        "area:sdk"
+      ],
+      "title": "Verify that local SDKs agree on the same conversation",
+      "summary": "Give integrators trustworthy evidence of which language packages work offline.",
+      "behavior": "Coordinate a support matrix of runtime, platform, package type and conformance results. Document the Rust implementation reused by each local binding and any unsupported targets.",
+      "acceptance": [
+        "Each claimed target has an installed example and links to a test run for the same contract revision.",
+        "Document experimental Ruby separately, with a proof or precise blocker. Unverified capabilities remain explicitly unverified."
+      ],
+      "tests": [
+        "Follow each recorded installation example in a clean supported environment without starting an API.",
+        "Compare results for correction, pause, invalid input and explicit playback against the shared Rust examples."
+      ],
+      "outOfScope": "No promise of equal platform support, registry publication, remote clients or desktop host."
+    },
+    {
+      "id": "rust-sdk",
+      "milestone": "native-sdks",
+      "parent": "native-sdks",
+      "blockedBy": [
+        "talk-transitions"
+      ],
+      "priority": "P1",
+      "status": "Backlog",
+      "labels": [
+        "type:feature",
+        "area:sdk",
+        "area:core",
+        "area:talk"
+      ],
+      "title": "Expose a small Rust API for local Talk clients",
+      "summary": "Give binding authors a stable entry point into the existing Rust implementation.",
+      "behavior": "Document and test a Cargo consumer that loads a board, starts a session, supplies events and receives typed states, errors and requested effects from the existing crates.",
+      "acceptance": [
+        "Expose validated data and actions without a browser, runtime service or transport dependency.",
+        "Define how clients reset a session, handle invalid actions and act on a speech request. Keep implementation details out of the public surface.",
+        "Include a compilable example using local Cargo paths and the bilingual fixture."
+      ],
+      "tests": [
+        "Build an independent consumer and run the documented example and Rust documentation tests.",
+        "Run two independent sessions to check isolation and reset one without affecting the other."
+      ],
+      "outOfScope": "No second Rust state machine, universal value dispatcher, package registry upload or server dependency."
+    },
+    {
+      "id": "uniffi-mobile",
+      "milestone": "native-sdks",
+      "parent": "native-sdks",
+      "blockedBy": [
+        "rust-sdk"
+      ],
+      "priority": "P1",
+      "status": "Backlog",
+      "labels": [
+        "type:feature",
+        "area:sdk"
+      ],
+      "title": "Use the Rust conversation from Swift and Kotlin",
+      "summary": "Allow native mobile apps to integrate Talk without embedding a web view.",
+      "behavior": "Define one narrow UniFFI boundary in bindings/uniffi over the Rust session API. Prove one installed native consumer before adding the other. Document ownership, cleanup, error mapping and supported build targets.",
+      "acceptance": [
+        "Build and load each native library and its generated language bindings together in an actual consumer.",
+        "Each consumer reads the shared board, handles a correction and resumes a paused selection with identical results.",
+        "Invalid identifiers and illegal transitions become predictable errors without terminating the host process."
+      ],
+      "tests": [
+        "Compile and run the Swift and Kotlin consumers with an explicit platform and toolchain record for each.",
+        "Check Unicode strings, repeated session creation and disposal, isolation and failure recovery."
+      ],
+      "outOfScope": "No new mobile application, app store submission, native TTS implementation or independent transition code."
+    },
+    {
+      "id": "uniffi-scripting",
+      "milestone": "native-sdks",
+      "parent": "native-sdks",
+      "blockedBy": [
+        "uniffi-mobile"
+      ],
+      "priority": "P2",
+      "status": "Backlog",
+      "labels": [
+        "type:feature",
+        "area:sdk"
+      ],
+      "title": "Run a Python consumer and assess experimental Ruby support",
+      "summary": "Make local scripting useful and document the limits of the available bindings.",
+      "behavior": "Generate a Python binding from the shared UniFFI interface and qualify Ruby separately against the chosen generator and runtime. Record any unsupported signatures or packaging constraints.",
+      "acceptance": [
+        "A clean Python environment imports the assembled local package and exercises a conversation without a service.",
+        "Document a reproducible Ruby experiment with tool versions and execution evidence or a concrete incompatibility. Keep Ruby experimental.",
+        "Neither consumer implements its own conversation rules or falls back silently to a remote client."
+      ],
+      "tests": [
+        "Exercise the installed Python package with accented text, invalid events and a resumed choice.",
+        "Attempt the same small Ruby sequence in an isolated runtime. Record the exact failing build or runtime step if blocked."
+      ],
+      "outOfScope": "No promise of Ruby parity without executed tests and no publishing to package registries."
+    },
+    {
+      "id": "wasm-sdk",
+      "milestone": "native-sdks",
+      "parent": "native-sdks",
+      "blockedBy": [
+        "rust-sdk"
+      ],
+      "priority": "P1",
+      "status": "Backlog",
+      "labels": [
+        "type:feature",
+        "area:sdk",
+        "area:web"
+      ],
+      "title": "Package local Talk bindings for JavaScript consumers",
+      "summary": "Let developers embed the same behavior outside the Leptos application.",
+      "behavior": "Use wasm-bindgen in bindings/wasm to wrap the Rust API in a separate WebAssembly package with JavaScript initialization and generated type declarations. Document asset loading, cleanup and error conversion.",
+      "acceptance": [
+        "The packaged example loads its Wasm asset locally and exercises Talk without an HTTP API.",
+        "Expose structured states, errors and effect requests with stable IDs. Retain ownership of playback in the host.",
+        "The first-party Leptos application continues to call the Rust crates directly."
+      ],
+      "tests": [
+        "Load the assembled package in a clean browser consumer and exercise a complete conversation.",
+        "Check initialization failure, a missing Wasm asset and an unknown message ID. Verify that none triggers a network fallback."
+      ],
+      "outOfScope": "No handwritten domain logic in JavaScript or TypeScript, hosted CDN or app rewrite."
+    },
+    {
+      "id": "sdk-conformance",
+      "milestone": "native-sdks",
+      "parent": "native-sdks",
+      "blockedBy": [
+        "uniffi-mobile",
+        "uniffi-scripting",
+        "wasm-sdk"
+      ],
+      "priority": "P1",
+      "status": "Backlog",
+      "labels": [
+        "type:maintenance",
+        "area:sdk",
+        "area:ci"
+      ],
+      "title": "Regenerate local bindings and check installed packages for drift",
+      "summary": "Catch stale wrappers and behavioral differences before an SDK change is accepted.",
+      "behavior": "Provide an xtask command for deterministic generation and a CI matrix that consumes assembled bindings. Pin generators and compare actual output with the shared transition traces.",
+      "acceptance": [
+        "Document cargo xtask sdk generate --all, test --all and package --all. Use a versioned target manifest and clean staging. Fail when an enabled generator is missing.",
+        "Run conformance per supported runtime and report each tested platform, fixture count and failure separately.",
+        "Preserve explicit unsupported or experimental results. A generated file alone cannot count as a successful runtime check."
+      ],
+      "tests": [
+        "Generate twice in clean directories and compare results. Deliberately modify an output in a temporary copy to test drift detection.",
+        "Introduce an incorrect expected transition in an isolated fixture and verify that the matching runtime job fails."
+      ],
+      "outOfScope": "No manual edits to generated wrappers or requirement to install every SDK toolchain for the default Rust build."
+    },
+    {
+      "id": "self-hosted-api",
+      "milestone": "self-hosted-api",
+      "parent": null,
+      "blockedBy": [],
+      "priority": "P2",
+      "status": "Backlog",
+      "labels": [
+        "type:maintenance",
+        "area:api"
+      ],
+      "title": "Verify optional board sharing on a self-hosted installation",
+      "summary": "Give operators an end-to-end test of configuration sharing after the use case has been reviewed.",
+      "behavior": "Coordinate the child changes and demonstrate an authorized configuration read, a conditional replacement and a stale update. Keep the standalone board independent.",
+      "acceptance": [
+        "A documented installation can be reproduced with synthetic boards in isolation. The client and server evidence refer to compatible contract revisions.",
+        "The browser still works offline when the service is stopped or permission is revoked. Conversation data never appears on the server."
+      ],
+      "tests": [
+        "Follow the operator guide from a clean environment, exercise the published example and remove the test deployment.",
+        "Recheck the disconnected browser flow with the server absent and confirm no message exchange depends on it."
+      ],
+      "outOfScope": "No hosted production service, publication, automatic enrollment, conversation synchronization or messaging."
+    },
+    {
+      "id": "sharing-boundaries",
+      "milestone": "self-hosted-api",
+      "parent": "self-hosted-api",
+      "blockedBy": [
+        "board-contract"
+      ],
+      "priority": "P2",
+      "status": "Backlog",
+      "labels": [
+        "type:maintenance",
+        "area:api"
+      ],
+      "title": "Define permissions and data boundaries for sharing a board",
+      "summary": "Resolve the need for remote configuration before implementing a service.",
+      "behavior": "Use a fictional example to document who owns a workspace and board, who can read or revise it and how a device connects, disconnects or loses access. Require a deliberate opt-in and review before implementation.",
+      "acceptance": [
+        "Define identity, per-board read and write authorization, revocation, deletion and retention, including backup and restore expectations.",
+        "Allow only known configuration IDs and permitted layout settings. Exclude choices, conversation state, personal content, audio and accessibility preferences.",
+        "Document behavior for lost access, conflicts and unavailability, including preservation of the local board and a reviewed decision on whether to proceed."
+      ],
+      "tests": [
+        "Walk through owner, reader, unrelated workspace and revoked-access scenarios with synthetic data.",
+        "Review example payloads and operational logs against the allowlist. Record any unresolved decision explicitly."
+      ],
+      "outOfScope": "No server implementation, infrastructure deployment or transfer of user data."
+    },
+    {
+      "id": "boards-api",
+      "milestone": "self-hosted-api",
+      "parent": "self-hosted-api",
+      "blockedBy": [
+        "sharing-boundaries"
+      ],
+      "priority": "P2",
+      "status": "Backlog",
+      "labels": [
+        "type:feature",
+        "area:api",
+        "area:core"
+      ],
+      "title": "Store validated board revisions and reject stale replacements",
+      "summary": "Allow an authorized client to update a board without overwriting another person’s changes.",
+      "behavior": "After a positive sharing decision, implement an optional Axum service on Tokio with PostgreSQL migrations. Validate configuration through the Rust core and enforce workspace and board permissions per request.",
+      "acceptance": [
+        "GET /v1/boards/{board_id} returns a validated definition and strong ETag. PUT requires If-Match and rechecks the revision in the write transaction.",
+        "Reject unauthorized access, missing preconditions, invalid definitions and disallowed fields before writing. A stale revision returns 412 and leaves the current version intact.",
+        "Use stable error codes and exclude credentials, board payloads and conversation content from logs."
+      ],
+      "tests": [
+        "Run integrations against disposable PostgreSQL with two workspaces and test read-only, denied and revoked credentials.",
+        "Race two writes with the same ETag. Assert one succeeds, one returns 412 and a subsequent read yields the winning revision."
+      ],
+      "outOfScope": "No event ingestion, speech endpoints, automated conflict resolution or change to the offline Talk startup path."
+    },
+    {
+      "id": "http-sdk",
+      "milestone": "self-hosted-api",
+      "parent": "self-hosted-api",
+      "blockedBy": [
+        "boards-api",
+        "sdk-conformance"
+      ],
+      "priority": "P2",
+      "status": "Backlog",
+      "labels": [
+        "type:feature",
+        "area:api",
+        "area:sdk"
+      ],
+      "title": "Generate a board client from the versioned HTTP contract",
+      "summary": "Prove that a consumer can update configuration safely through a generated client.",
+      "behavior": "Describe GET and PUT as getBoard and replaceBoard with utoipa. Export contracts/http/v1/openapi.json and run a pinned OpenAPI Generator for one initial target through the SDK tooling.",
+      "acceptance": [
+        "The contract describes credentials, ETag, If-Match, error bodies and 412. Regeneration is deterministic and changes are reviewable.",
+        "Require explicit credentials and a base URL from the caller. Expose the returned revision and surface conflicts without automatic overwrite.",
+        "Document a comparison and deliberate retry path preserving the local configuration and demonstrate it using a clean consumer."
+      ],
+      "tests": [
+        "Install the staged SDK in an isolated project and test read, write, conflict, denied access and network failure against the disposable service.",
+        "Regenerate twice, compare normalized output and confirm generated sources contain no manual fixes or credentials."
+      ],
+      "outOfScope": "No generation for every language at once, registry publication or implementation of the Talk state machine in a network client."
+    },
+    {
+      "id": "operator-guide",
+      "milestone": "self-hosted-api",
+      "parent": "self-hosted-api",
+      "blockedBy": [
+        "boards-api"
+      ],
+      "priority": "P2",
+      "status": "Backlog",
+      "labels": [
+        "type:maintenance",
+        "area:api"
+      ],
+      "title": "Rehearse installing, restoring and disconnecting an optional server",
+      "summary": "Give a self-hosting operator a tested recovery procedure before entrusting a server with configuration.",
+      "behavior": "Document and exercise isolated setup, configuration, identity prerequisites, migrations, revocation, backup, restore and safe teardown with synthetic data.",
+      "acceptance": [
+        "The example reads secrets from an operator-provided source and exposes no real credentials or default production destination.",
+        "Restore an isolated backup into a fresh database, validate permissions and revisions, and explain data deletion and backup expiry.",
+        "Document the effect of disconnection and revocation on local use and available configuration. Include a troubleshooting check that reveals no user data."
+      ],
+      "tests": [
+        "Start from an empty test database, apply migrations, save two revisions, restore a snapshot and verify the expected revision and access rules.",
+        "Exercise disconnect and revocation independently. Confirm the standalone application can still complete a turn."
+      ],
+      "outOfScope": "No live deployment, production credentials, managed infrastructure or operational service commitments."
+    }
+  ]
+}
