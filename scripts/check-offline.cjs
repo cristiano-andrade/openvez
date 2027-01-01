@@ -137,12 +137,19 @@ async function main() {
     await profile.setOffline(false);
     await page.click('#choice-no');
     await update();
-    await page.waitForFunction(async () => !!(await navigator.serviceWorker.getRegistration()).waiting);
+    // Observe the new worker from outside /talk/ so the observer cannot delay
+    // activation. Closing the last controlled page only starts that transition.
+    const observer = await profile.newPage();
+    await observer.goto(new URL('/outside', scope).href);
+    const registration = await observer.evaluateHandle(url => navigator.serviceWorker.getRegistration(url), scope);
+    const waiting = await observer.waitForFunction(reg => reg.waiting, registration);
     assert.equal((await page.evaluate(() => caches.keys())).length, 2);
     assert.equal(await page.innerText('#sentence'), pt.messages.no.text);
     await page.close();
     disconnected = true;
     await profile.setOffline(true);
+    await observer.waitForFunction(worker => worker.state === 'activated', waiting);
+    await observer.close();
     page = await visit();
     await page.getByText(pt.ui.offline_ready).waitFor();
     assert.notEqual(await checkCache(page, scope), original);
