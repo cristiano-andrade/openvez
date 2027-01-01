@@ -65,6 +65,13 @@ jobs:
           cargo build --workspace --locked
           cargo test --workspace --all-features --locked
           cargo test --workspace --doc --locked
+      - name: Check the standalone Rust example
+        working-directory: examples/rust
+        run: |
+          cargo fmt -- --check
+          cargo fetch --locked
+          cargo clippy --all-targets --frozen -- -D warnings
+          cargo run --frozen
       - name: Build Talk for browsers and run the Rust tests in WebAssembly
         run: |
           rustup target add wasm32-unknown-unknown wasm32-wasip1
