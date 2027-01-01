@@ -33,6 +33,13 @@ case "$language" in
         install -m 755 "$lib" "$sdk"
         install -m 644 "$src/openvez_uniffi.rb" "$sdk"
         ;;
+    http-typescript)
+        cp bindings/http/{index.ts,package.json} "$sdk/"
+        cp -R "$src/client" "$src/openapi.json" "$sdk/"
+        cd "$sdk"
+        tsc --strict --target ES2022 --module Node16 --resolveJsonModule --declaration --outDir dist index.ts
+        npm pack --offline --ignore-scripts --loglevel error
+        ;;
     javascript)
         cp bindings/wasm/package.json "$src"/* "$sdk/"
         cd "$sdk"
