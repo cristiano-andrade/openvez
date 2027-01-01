@@ -12,7 +12,7 @@ const data = {
     "suffix": "tempo.",
     "explore": "Explorar produtos",
     "openTalk": "Abrir OpenVez Talk",
-    "try": "Testar Minha Vez",
+    "try": "Ver demonstração",
     "ourProducts": "Nossos produtos",
     "aboutTag": "Sobre o OpenVez",
     "mission": "Criar tecnologias livres e acessíveis para que cada pessoa possa se comunicar, aprender e viver com mais autonomia, no seu próprio ritmo.",
@@ -99,7 +99,7 @@ const data = {
       ],
       [
         "Preciso instalar alguma coisa?",
-        "Não. A demonstração funciona no navegador do celular, do tablet ou do computador. Para ouvir uma mensagem, é preciso ter uma voz disponível no dispositivo."
+        "Não. A demonstração e a prancha do Talk funcionam no navegador. Para usar a prancha sem internet, abra o Talk com conexão e aguarde o aviso de que a prancha está pronta. O áudio depende de uma voz local compatível."
       ],
       [
         "Como posso adaptar a leitura?",
@@ -134,7 +134,7 @@ const data = {
     "suffix": "pace.",
     "explore": "Explore products",
     "openTalk": "Launch OpenVez Talk",
-    "try": "Try My Turn",
+    "try": "Try the demo",
     "ourProducts": "Our products",
     "aboutTag": "About OpenVez",
     "mission": "To create free, accessible technology so everyone can communicate, learn and live more independently at their own pace.",
@@ -221,7 +221,7 @@ const data = {
       ],
       [
         "Do I have to install anything?",
-        "No. The demo works in a browser on your phone, tablet or computer. To hear a message, your device needs an available voice."
+        "No. The demo and the Talk board run in your browser. To use the board offline, open Talk while connected and wait for the ready message. Audio in Talk needs a compatible local voice."
       ],
       [
         "How can I adjust the display?",

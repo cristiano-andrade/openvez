@@ -150,6 +150,7 @@ dialog::backdrop{background:#091c4077;backdrop-filter:blur(6px)}
 .example{background:var(--tint);border-radius:16px;padding:1.1rem;margin:1.35rem 0}
 .example p{margin-top:.25em}
 .detail .btn{width:100%}
+.detail .btn + .btn{margin-top:12px}
 .demo{width:min(92%,680px);text-align:center}
 .demo .kicker{margin:.1rem 1.5rem .86rem}
 .demo #modal-title{margin:0 0 .25em}
@@ -203,7 +204,7 @@ label.setting{cursor:pointer}
  .links.open{display:block}.links a,.links .nav-link{width:100%;justify-content:space-between}.current:after{display:none}
  .products-list{position:static;box-shadow:none;background:var(--soft);border:0;margin-bottom:.5rem}
  .utils{gap:.65rem}#catalog{grid-template-columns:1fr 1fr}.prod-name{font-size:1.45rem}.product{padding:1.3rem}
- .hero-grid{min-height:400px}.hero .btn{padding:.7rem .82rem;font-size:.915rem;min-height:47px}
+ .hero-grid{min-height:400px}.hero .btn{padding:.7rem .82rem;font-size:.915rem;min-height:48px}
  .intro p{font-size:1rem}.about-grid{grid-template-columns:1fr;gap:2.5rem}.about h2{max-width:none}
  .end{justify-content:center;flex-wrap:wrap}.end>span{display:none}.end .brand{margin-right:auto}
 }
