@@ -23,6 +23,25 @@ fn reject(path: &str, value: Value, expected: Error) {
 }
 
 #[test]
+fn edits_apply_the_same_checks_as_loading_the_document() {
+    let bundled = Board::from_json(BUNDLED).unwrap();
+    let saved = read(LOCAL).unwrap();
+    let build = |cards| {
+        EditableBoard::from_parts(
+            saved.default_locale(),
+            saved.categories().to_vec(),
+            cards,
+            &bundled,
+        )
+    };
+    let mut cards = saved.cards().to_vec();
+    assert_eq!(build(cards.clone()).unwrap(), saved);
+    cards[1].id = cards[0].id;
+    assert_eq!(build(cards), Err(Error::DuplicateCard(1)));
+    assert_eq!(build(vec![]).unwrap().categories().len(), 2);
+}
+
+#[test]
 fn bilingual_round_trip_keeps_local_content_out_of_bundled_boards() {
     let board = read(LOCAL).unwrap();
     assert_eq!(board.schema_version(), 1);

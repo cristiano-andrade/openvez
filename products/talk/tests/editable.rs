@@ -80,3 +80,56 @@ fn only_a_local_turn_can_select_a_personal_key_and_it_cannot_be_sent() {
         &Phase::Reviewing(MessageId::new("no").unwrap())
     );
 }
+
+#[test]
+fn editing_and_copying_preserve_ids_categories_and_other_translations() {
+    use openvez_talk::editor::{Action, Draft};
+    let talk = MyTurn::load().unwrap();
+    let saved = EditableBoard::from_json(LOCAL, talk.board()).unwrap();
+    let first = &saved.cards()[0];
+    let mut edit = Draft::start(Action::Edit(first.id), Some(&saved), "en").unwrap();
+    edit.phrase.label = "Help me".into();
+    edit.icon = "photo".into();
+    let edited = edit.preview(&talk, Some(&saved)).unwrap();
+    assert_eq!(edited.cards()[0].id, first.id);
+    assert_eq!(edited.cards()[0].category_id, first.category_id);
+    assert_eq!(edited.phrase(first.id, "en").unwrap().label, "Help me");
+    assert_eq!(saved.phrase(first.id, "en").unwrap().label, "Help");
+    assert!(edited.phrase(first.id, "pt-BR") == saved.phrase(first.id, "pt-BR"));
+
+    let mut copy = Draft::start(Action::Duplicate(first.id), Some(&edited), "pt-BR").unwrap();
+    copy.phrase.text = "Preciso de ajuda.".into();
+    let copied = copy.preview(&talk, Some(&edited)).unwrap();
+    let second = &copied.cards()[1];
+    assert_ne!(first.id, second.id);
+    assert_eq!(second.category_id, first.category_id);
+    assert_eq!(second.icon, "photo");
+    assert_eq!(copied.phrase(second.id, "en").unwrap().label, "Help me");
+    assert_eq!(
+        copied.phrase(second.id, "pt-BR").unwrap().text,
+        copy.phrase.text
+    );
+    assert!(copied.cards()[0] == edited.cards()[0]);
+    let remove = Draft::start(Action::Remove(second.id), Some(&copied), "en").unwrap();
+    assert_eq!(remove.preview(&talk, Some(&copied)).unwrap(), edited);
+    assert!(remove.preview(&talk, Some(&edited)).is_none());
+}
+
+#[test]
+fn editing_a_fallback_keeps_its_language_and_revalidates_the_whole_candidate() {
+    use openvez_talk::editor::{Action, Draft};
+    let talk = MyTurn::load().unwrap();
+    let board = EditableBoard::from_json(LOCAL, talk.board()).unwrap();
+    let id = board.cards()[1].id;
+    let mut draft = Draft::start(Action::Edit(id), Some(&board), "en").unwrap();
+    assert_eq!(draft.phrase.locale, "pt-BR");
+    draft.phrase.text = "Vamos ao parque.".into();
+    let edited = draft.preview(&talk, Some(&board)).unwrap();
+    assert_eq!(edited.phrase(id, "en").unwrap().locale, "pt-BR");
+    assert_eq!(edited.phrase(id, "en").unwrap().text, draft.phrase.text);
+    draft.icon = "missing".into();
+    assert!(draft.preview(&talk, Some(&board)).is_none());
+    draft.icon = "moon".into();
+    draft.phrase.text.clear();
+    assert!(draft.preview(&talk, Some(&board)).is_none());
+}
