@@ -36,6 +36,7 @@ const UI_KEYS: &[&str] = &[
     "audio_unavailable",
     "offline_ready",
     "offline_unavailable",
+    "portal",
     "pair",
     "pair_title",
     "scope",

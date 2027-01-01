@@ -37,7 +37,7 @@ With the [browser test dependencies](#run-the-browser-checks) on `NODE_PATH`, ru
 
 ## Install on a phone
 
-Open the production board over HTTPS. Use the full board address, including its trailing slash. The portal demo runs separately.
+On the [portal](https://cristiano-andrade.github.io/openvez/), choose **Launch OpenVez Talk**. Use the address ending in `/openvez/talk/` to install the board. **Try the demo** opens a separate preview. The [Pages build](../../docs/portal.md#publish-a-reviewed-revision) runs on one device. For pairing, use a trusted [session host](../session-host/README.md) instead.
 
 - **Android with Chrome** — Open the browser menu, choose **Add to Home screen**, then **Install** if offered.
 - **iPhone or iPad with Safari** — Open **Share**, choose **Add to Home Screen**, enable **Open as Web App** if shown, then select **Add**.

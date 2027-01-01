@@ -31,6 +31,10 @@ fn main() {
 fn app(talk: MyTurn) -> impl IntoView {
     let board = Board::new(talk);
     let sharing = Sharing::new(board);
+    // Only the combined Pages build has a portal one directory above Talk.
+    let portal = document()
+        .document_element()
+        .is_some_and(|root| root.has_attribute("data-ov-portal"));
     let ui = move |key: &str| sharing.named(key);
     // Alternate live regions so two accepted turns with identical text
     // each populate an empty region. Only the latest notice stays on the page.
@@ -91,9 +95,12 @@ fn app(talk: MyTurn) -> impl IntoView {
                     <p class="eyebrow">{move || board.ui("title")}</p>
                     <h1 id="question">{move || board.ui("choose")}</h1>
                 </div>
-                {pairing::badge(sharing.link,ui)}
+                {portal.then(|| view! {
+                    <a class="talk-control ov-focus" href="../">{move || board.ui("portal")}</a>
+                })}
+                {(!portal).then(|| pairing::badge(sharing.link,ui))}
             </div>
-            {pairing::panel(sharing.link,ui)}
+            {(!portal).then(|| pairing::panel(sharing.link,ui))}
             <Show when=move || !sharing.speaker()>{sharing.inbox()}</Show>
             <div id="pair-live" class="feedback">
                 <div aria-live="polite">{first}</div>

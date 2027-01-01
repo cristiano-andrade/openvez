@@ -40,6 +40,11 @@ jobs:
           python3 apps/web/test_package.py
           cargo build -p openvez-session-host --locked
           node scripts/check-pair.cjs
+      - name: Check the Pages tree over HTTPS
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/controls/node_modules"
+          python3 apps/web/build_pages.py "$RUNNER_TEMP/pages"
+          node scripts/check-pages.cjs "$RUNNER_TEMP/pages"
 
   rust:
     runs-on: ubuntu-latest

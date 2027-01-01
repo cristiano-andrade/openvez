@@ -26,15 +26,18 @@ def clean_revision():
     return output("git", "rev-parse", "HEAD")
 
 
-def build():
+def build(*, pages_dist=None):
     # Panic locations in Wasm otherwise disclose the build machine's directories.
     cargo = Path(os.environ.get("CARGO_HOME", Path.home() / ".cargo")).resolve()
     paths = [(Path.home(), "home"), (cargo, "cargo"), (ROOT, "source")]
     flags = "\x1f".join(f"--remap-path-prefix={path}={name}" for path, name in paths)
-    subprocess.run(
-        ["trunk", "build", "--release", "--offline", "--skip-version-check"],
-        cwd=WEB, check=True, env={**os.environ, "CARGO_ENCODED_RUSTFLAGS": flags},
-    )
+    command = ["trunk", "build", "--release", "--offline", "--skip-version-check"]
+    if pages_dist:
+        command.extend(["--dist", str(pages_dist)])
+    subprocess.run(command, cwd=WEB, check=True, env={
+        **os.environ, "CARGO_ENCODED_RUSTFLAGS": flags,
+        "OPENVEZ_PAGES": "1" if pages_dist else "0",
+    })
 
 
 def site_files(dist, revision):

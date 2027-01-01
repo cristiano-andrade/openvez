@@ -10,7 +10,7 @@ Run `node scripts/check-portal.cjs` from the repository root with Node.js 22 or 
 - In both languages, open the infographic from the catalog and the About section. Check its text alternative, zoom, filename and downloaded image.
 - Check English and Brazilian Portuguese in the [interface](../apps/portal/content.js) and [message cards](../apps/portal/choices.js).
 - Use the keyboard to choose, correct and confirm a message. Try Escape in dialogs. Check focus, large text, high contrast, the mobile menu and poster download.
-- Turn audio off and check that the sentence stays visible. The demo uses the browser's speech service. The [planned Rust app](architecture/README.md) will offer audio only when a local voice is available.
+- Turn audio off and check that the sentence stays visible. The demo uses the browser's speech service. The [Talk board](../apps/web/README.md) plays audio only with a compatible local voice.
 - Check changes against the [brand guide](brand/README.md). Report tested browsers and assistive technologies, plus any gaps.
 
 ## Update the infographics
@@ -30,25 +30,57 @@ Review the rendered text and images in both languages. Commit the updated PNGs a
 
 ## Publish a reviewed revision
 
-Maintainers publish only `apps/portal` to the root of `gh-pages`. Keep `.nojekyll`. [Pages settings](https://github.com/cristiano-andrade/openvez/settings/pages) should point to that branch.
+[GitHub Pages](https://github.com/cristiano-andrade/openvez/settings/pages) serves the root of `gh-pages` with HTTPS enforced. Keep `.nojekyll` and publish the two directories together.
 
-<details>
-<summary>Publish the portal from main</summary>
+| Address | What runs there |
+| --- | --- |
+| [Portal](https://cristiano-andrade.github.io/openvez/) | Product catalog and demo. No service worker. |
+| [Talk](https://cristiano-andrade.github.io/openvez/talk/) | Installable board. Its manifest, worker and cached files stay under `/openvez/talk/`. |
+
+**Launch OpenVez Talk** opens the board. **Back to OpenVez** leaves the turn and returns to the portal. The portal and board share an origin and storage quota. The portal uses its own display keys in local storage. Talk saves display settings in IndexedDB only on request. The board works in memory if storage is blocked.
+
+After the offline notice, you can choose, pause, confirm and correct without a connection. Speech requires a local voice. The portal requires a connection. Pages offers no pairing controls or relay. Use the [session host](../apps/session-host/README.md) on a separate trusted origin to pair devices.
+
+### Prepare the Pages PR
+
+Start from a clean, reviewed source revision with the [web tools](../apps/web/README.md#run-the-browser-checks), Python 3.9+, OpenSSL and Git. Set `NODE_PATH` to the directory containing Playwright. The builder reads tracked portal files, builds Talk separately, verifies its offline manifest and adds license notices. Only the combined site enables the link between the two apps.
 
 ```sh
 set -eu
-git fetch origin main gh-pages
-source_commit=$(git rev-parse origin/main)
-portal_tree=$(git rev-parse "$source_commit:apps/portal")
+git fetch origin gh-pages
 previous=$(git rev-parse origin/gh-pages)
-git cat-file -e "$portal_tree:index.html"
-git cat-file -e "$portal_tree:.nojekyll"
-if [ "$portal_tree" != "$(git rev-parse "$previous^{tree}")" ]; then
-  release=$(git commit-tree "$portal_tree" -p "$previous" -m "deploy: publish portal from $source_commit")
-  git push origin "$release:refs/heads/gh-pages"
-fi
+revision=$(git rev-parse HEAD)
+work=$(mktemp -d)
+site="$work/pages"
+cargo fetch --locked
+python3 apps/web/build_pages.py "$site"
+node scripts/check-pages.cjs "$site"
+gitdir=$(git rev-parse --absolute-git-dir)
+tree=$(
+  cd "$site"
+  export GIT_DIR="$gitdir" GIT_WORK_TREE="$site" GIT_INDEX_FILE="$work/index"
+  git add --force --all -- .
+  git write-tree
+)
+git diff --stat "$previous" "$tree"
 ```
 
-Check the [Pages runs](https://github.com/cristiano-andrade/openvez/actions) and verify the public page in a fresh browser. A branch update alone does not confirm deployment.
+Check the diff for unexpected files and deletions. Preserve any existing custom domain or unrelated content. If the tree changed, open a PR against `gh-pages` with the source revision and previous Pages commit. Use the same shell.
 
-</details>
+```sh
+branch="deploy/talk-$(git rev-parse --short=12 HEAD)"
+release=$(git commit-tree "$tree" -p "$previous" -m "deploy: publish portal and Talk from $revision")
+git push origin "$release:refs/heads/$branch"
+gh pr create --base gh-pages --head "$branch" --title "Publish portal and Talk" \
+  --body "Source $revision. Previous Pages commit $previous. Local HTTPS checks passed."
+```
+
+After approval and merge, check the [Pages run](https://github.com/cristiano-andrade/openvez/actions). Open both addresses in a fresh profile. Check the build ID in **Settings**, test both languages and reopen Talk offline. Verify that the portal has no worker controller. A successful source build alone cannot confirm publication.
+
+### Caching and rollback
+
+Pages controls response headers. The portal currently returns `Cache-Control: max-age=600` and an ETag. Check both addresses and `talk/sw.js` with `curl -I` after deployment. Allow for CDN cache expiry. On a server you control, use `Cache-Control: no-cache` for HTML, the manifest and the worker. Reserve long immutable caching for content-hashed files. Serve Wasm as `application/wasm`.
+
+Talk bypasses the HTTP cache when checking its worker and downloading assets. An incomplete update leaves the current board usable. Close all Talk tabs and installed windows after the new worker downloads, then reopen and verify the revision.
+
+To roll back, open a new PR against the latest `gh-pages` with the last working Pages tree. In the commands above set `tree=$(git rev-parse "$good^{tree}")` for that known good Pages commit and use a fresh branch and rollback message. Keep other changes made since that deployment. Check the restored revision online and offline. Never force-push. For the first deployment the previous tree is portal-only. Restoring it removes the public Talk route but cannot remove an installed worker. To recover installed boards, serve a corrected build at the same scope.
