@@ -124,6 +124,16 @@ impl Settings {
     }
 }
 
+fn build_label(board: Board) -> String {
+    let revision = document()
+        .document_element()
+        .and_then(|root| root.get_attribute("data-ov-revision"));
+    match revision.filter(|id| !id.is_empty()) {
+        Some(id) => format!("{} {id}", board.ui("build")),
+        None => board.ui("build_unknown"),
+    }
+}
+
 pub fn toolbar(board: Board) -> impl IntoView {
     let settings = Settings::new(board);
     let expanded = RwSignal::new(false);
@@ -192,6 +202,7 @@ pub fn toolbar(board: Board) -> impl IntoView {
                                 {move || notice.get().map(|key| board.ui(key))}
                             </span>
                         </p>
+                        <p id="build-revision">{move || build_label(board)}</p>
                     </div>
                 </Show>
             </div>
