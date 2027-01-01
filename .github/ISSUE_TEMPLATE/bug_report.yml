@@ -5,6 +5,20 @@ body:
   - type: markdown
     attributes:
       value: This report is public. Use fictional examples and leave out personal information and credentials.
+      
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where did this happen?
+      options:
+        - Portal demo
+        - Talk web board
+        - Paired session
+        - Documentation
+        - Other or unsure
+    validations:
+      required: false
+      
   - type: textarea
     id: reproduce
     attributes:
