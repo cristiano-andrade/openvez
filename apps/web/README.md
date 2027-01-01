@@ -44,7 +44,15 @@ Use Tab and Shift+Tab to move, and Enter or Space to activate a button. Try this
 
 The message heading announces itself on focus. A polite status update covers changes while focus is on a control.
 
-The [test record](https://github.com/cristiano-andrade/openvez/issues/15) covers Chromium on Linux with Orca. Mobile screen reader testing is still open. On a phone, explore the same controls by touch with TalkBack or VoiceOver. Repeat offline with larger text and record the device, OS, browser, reader, languages, build and any missed or repeated announcements.
+## Check on a phone
+
+Use TalkBack or VoiceOver with message playback off. Test both English and Brazilian Portuguese. Wait for [offline readiness](#reopen-offline), close the tab, disconnect and reopen the same address. Turn on **Larger text**.
+
+1. Explore by touch. Activate **Drink water**, then **More time**. Check that each heading is announced once.
+2. Activate **Pick up where I left off**. The draft should still need confirmation. Check whether the reader returns to the preview or, if you focused **Confirm message** before pausing, to that button.
+3. Confirm, then activate **That’s not it**. Listen for the cleared choice and check that focus returns to **Drink water**.
+
+In the [test record](https://github.com/cristiano-andrade/openvez/issues/15), include the build revision, phone model, OS, browser and screen reader versions. For each language, note where focus landed and any missing or repeated announcements. Use only the example phrases.
 
 ## Run the browser checks
 

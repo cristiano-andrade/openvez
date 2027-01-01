@@ -13,6 +13,33 @@ async function checkEmpty(page, scope) {
   ]), [null, '', 0, 0, []]);
 }
 
+// Exercise direct touch without first moving keyboard focus to Confirm.
+// Actual screen reader gestures and speech need a separate phone check.
+async function checkTouch(page, { messages, ui }) {
+  const button = name => page.getByRole('button', { name, exact: true });
+  const feedback = page.getByRole('status');
+  async function heading(state, message) {
+    const turn = page.getByRole('heading', { name: state + ' ' + message, exact: true });
+    assert.ok(await turn.evaluate(el => el === document.activeElement));
+    assert.equal(await feedback.textContent(), '');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+
+  await button(ui.large).tap();
+  assert.equal(await button(ui.large).getAttribute('aria-pressed'), 'true');
+  await button(messages.water.label).tap();
+  await heading(ui.review, messages.water.text);
+  await button(messages.more_time.label).tap();
+  await heading(ui.paused, messages.more_time.text);
+  await button(ui.resume).tap();
+  await heading(ui.review, messages.water.text);
+  await button(ui.confirm).tap();
+  await heading(ui.showing, messages.water.text);
+  await button(ui.correct).tap();
+  assert.ok(await button(messages.water.label).evaluate(el => el === document.activeElement));
+  assert.equal(await feedback.textContent(), ui.cleared);
+}
+
 module.exports = async function checkSession(browser, scope, files, checkCache) {
   const outside = new URL('/outside', scope).href;
   for (const catalog of [pt, en]) {
@@ -63,7 +90,10 @@ module.exports = async function checkSession(browser, scope, files, checkCache) 
     assert.equal(await page.getAttribute(':focus-visible', 'id'), 'choice-water');
     await checkEmpty(page, scope);
 
-    await page.tap('#large');
+    await page.setViewportSize({ width: 320, height: 640 });
+    await checkTouch(page, catalog);
+    await checkEmpty(page, scope);
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.tap('#choice-no');
     await page.tap('#choice-more_time');
     await page.tap('#resume');
