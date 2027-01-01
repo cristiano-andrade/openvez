@@ -126,6 +126,7 @@ async function main() {
     await checkSession(browser, scope, files, checkCache);
     await require('./check-revisions.cjs')(browser, scope);
     await require('./check-editor.cjs')(browser, scope);
+    await require('./check-categories.cjs')(browser, scope);
     // Chromium blocks installation in private contexts. Use a disposable profile.
     profile = await chromium.launchPersistentContext('', { ...options, locale: 'pt-BR' });
     profile.setDefaultTimeout(10000);

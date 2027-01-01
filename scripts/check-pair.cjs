@@ -146,6 +146,13 @@ async function checkPersonalCard(browser, address) {
   await a.tap('#review-board');
   await a.tap('#save-board');
   await a.getByText(pt.ui.board_saved).waitFor();
+  await a.tap('#organize-cards');
+  await a.tap('#rename-category-1');
+  await a.fill('#category-name', 'Escola');
+  await a.tap('#review-layout');
+  await a.tap('#save-board');
+  await a.getByText(pt.ui.board_saved).waitFor();
+  assert.equal(await a.innerText('#category-1'), 'Escola');
   await a.tap('#back-board');
   await a.tap('#choice-personal-2');
   await a.tap('#confirm');
