@@ -1,9 +1,11 @@
 //! Only a reviewed, validated document crosses the storage boundary.
-use crate::{Board, board::focus};
+mod editor;
+pub use editor::panel;
+
+use crate::{Board, board::focus, speech};
 use leptos::prelude::*;
 use openvez_core::editable::EditableBoard;
-use openvez_talk::{MyTurn, State, personal_key};
-use serde_json::json;
+use openvez_talk::{State, editor::Draft, personal_key};
 use std::sync::Arc;
 use wasm_bindgen::prelude::*;
 use wasm_bindgen_futures::spawn_local;
@@ -33,7 +35,7 @@ type Content = Arc<EditableBoard>;
 
 #[derive(Clone)]
 enum Review {
-    Add(Content),
+    Change(Content),
     Reset,
 }
 
@@ -44,8 +46,7 @@ pub struct Library {
     revision: RwSignal<Option<f64>>,
     busy: RwSignal<bool>,
     notice: RwSignal<Option<&'static str>>,
-    label: RwSignal<String>,
-    text: RwSignal<String>,
+    draft: RwSignal<Option<Draft>>,
     review: RwSignal<Option<Review>>,
 }
 
@@ -57,8 +58,7 @@ impl Library {
             revision: RwSignal::new(None),
             busy: RwSignal::new(false),
             notice: RwSignal::new(None),
-            label: RwSignal::new(String::new()),
-            text: RwSignal::new(String::new()),
+            draft: RwSignal::new(None),
             review: RwSignal::new(None),
         };
         // A late load or commit cannot change the meaning of a choice in progress.
@@ -78,8 +78,8 @@ impl Library {
 
     fn discard(self) {
         self.review.set(None);
-        self.label.set(String::new());
-        self.text.set(String::new());
+        self.draft.set(None);
+        speech::stop_preview();
     }
 
     fn reload(self) {
@@ -119,22 +119,6 @@ impl Library {
         });
     }
 
-    fn preview(self) {
-        let candidate = self.board.talk.with_value(|talk| {
-            append(
-                talk,
-                self.saved.get_untracked().as_deref(),
-                &self.board.locale.get_untracked(),
-                &self.label.get_untracked(),
-                &self.text.get_untracked(),
-            )
-        });
-        match candidate {
-            Some(board) => self.review(Review::Add(Arc::new(board))),
-            None => self.notice.set(Some("board_invalid")),
-        }
-    }
-
     fn review(self, action: Review) {
         self.notice.set(None);
         self.review.set(Some(action));
@@ -151,12 +135,13 @@ impl Library {
             return;
         };
         let next = match review {
-            Review::Add(board) => Some(board),
+            Review::Change(board) => Some(board),
             Review::Reset => None,
         };
         let encode =
             |content: &Content| serde_json::to_string(content).expect("validated document");
         let previous = self.saved.get_untracked().as_ref().map(encode);
+        speech::stop_preview();
         self.busy.set(true);
         spawn_local(async move {
             let result = save(expected, next.as_ref().map(encode), previous).await;
@@ -195,41 +180,6 @@ fn focus_later(id: &'static str) {
     });
 }
 
-// Start in the first category. Keep all existing IDs, translations and order.
-fn append(
-    talk: &MyTurn,
-    saved: Option<&EditableBoard>,
-    locale: &str,
-    label: &str,
-    text: &str,
-) -> Option<EditableBoard> {
-    let mut data = match saved {
-        Some(board) => serde_json::to_value(board).ok()?,
-        None => json!({"schema_version":1, "default_locale":locale, "categories":[], "cards":[]}),
-    };
-    let mut used = std::collections::BTreeSet::new();
-    if let Some(board) = saved {
-        used.extend(board.categories().iter().map(|c| c.id.get()));
-        used.extend(board.cards().iter().map(|c| c.id.get()));
-    }
-    let mut free = (1..=u32::MAX).filter(|id| !used.contains(id));
-    if data["categories"].as_array()?.is_empty() {
-        let labels = talk
-            .board()
-            .locales()
-            .iter()
-            .map(|tag| json!({"locale":tag, "label":talk.catalog(Some(tag)).ui("personal")}))
-            .collect::<Vec<_>>();
-        data["categories"] = json!([{"id":free.next()?, "labels":labels}]);
-    }
-    let card = json!({
-        "id":free.next()?, "category_id":data["categories"][0]["id"], "icon":"speech_bubble",
-        "translations":[{"locale":data["default_locale"], "label":label, "text":text}]
-    });
-    data["cards"].as_array_mut()?.push(card);
-    EditableBoard::from_json(&data.to_string(), talk.board()).ok()
-}
-
 pub fn cards(board: Board) -> impl IntoView {
     move || {
         let content = board.personal.get()?;
@@ -242,90 +192,5 @@ pub fn cards(board: Board) -> impl IntoView {
             <h2 id="personal-title">{move || board.ui("personal")}</h2>
             <div class="choices" id="personal-cards" role="group" aria-labelledby="personal-title">{tiles}</div>
         })
-    }
-}
-
-pub fn panel(library: Library) -> impl IntoView {
-    let Library {
-        board,
-        saved,
-        busy,
-        label,
-        text,
-        review,
-        notice,
-        revision,
-    } = library;
-    let language = move || {
-        saved
-            .with(|content| content.as_ref().map(|b| b.default_locale().to_owned()))
-            .unwrap_or_else(|| board.locale.get())
-    };
-    let conflict = move || notice.get() == Some("board_conflict");
-    let unavailable = move || notice.get() == Some("board_unavailable");
-    let editing = move || review.with(Option::is_none);
-    let preview_language = move || {
-        review.with(|action| match action {
-            Some(Review::Add(candidate)) => candidate.default_locale().to_owned(),
-            _ => board.locale.get(),
-        })
-    };
-    let resetting = move || review.with(|action| matches!(action, Some(Review::Reset)));
-    let cancel = move |_| {
-        library.discard();
-        if !conflict() && !unavailable() {
-            notice.set(None);
-        }
-        focus_later(if conflict() || unavailable() {
-            "reload-board"
-        } else {
-            "card-label"
-        });
-    };
-    view! {
-        <section class="preferences library" aria-labelledby="board-heading">
-            <h2 id="board-heading">{move || board.ui("personal")}</h2>
-            <p>{move || board.ui("board_hint")}</p>
-            <Show when=move || editing() && revision.get().is_some() && !conflict() && !unavailable()>
-                <label>{move || format!("{} ({})", board.ui("card_label"), language())}
-                    <input id="card-label" class="ov-focus" lang=language autocomplete="off" spellcheck="false"
-                        prop:value=move || label.get() on:input=move |event| label.set(event_target_value(&event))/>
-                </label>
-                <label>{move || board.ui("card_text")}
-                    <input id="card-text" class="ov-focus" lang=language autocomplete="off" spellcheck="false"
-                        prop:value=move || text.get() on:input=move |event| text.set(event_target_value(&event))/>
-                </label>
-                <button class="talk-control talk-action ov-focus" id="review-board"
-                    on:click=move |_| library.preview()>{move || board.ui("review_board")}</button>
-                <Show when=move || saved.with(Option::is_some) || notice.get()==Some("board_broken")>
-                    <button class="talk-control ov-focus" id="reset-board"
-                        on:click=move |_| library.review(Review::Reset)>{move || board.ui("reset_board")}</button>
-                </Show>
-            </Show>
-            <Show when=move || !editing()>
-                <div id="board-preview" class="ov-focus" tabindex="-1">
-                    <Show when=resetting fallback=move || view! {
-                        <strong lang=preview_language>{move || label.get()}</strong>
-                        <p lang=preview_language>{move || text.get()}</p>
-                    }>
-                        {move || board.ui("board_reset_warning")}
-                    </Show>
-                </div>
-                <button id="save-board" class="talk-control talk-action ov-focus"
-                    aria-disabled=move || (busy.get() || conflict() || unavailable()).to_string()
-                    on:click=move |_| if !conflict() && !unavailable() { library.commit() }>
-                    {move || board.ui(if resetting() {"confirm_reset"} else {"save_board"})}
-                </button>
-                <button id="cancel-board" class="talk-control ov-focus" disabled=move || busy.get()
-                    on:click=cancel>{move || board.ui("cancel")}</button>
-            </Show>
-            <p id="board-notice" aria-live="polite" aria-atomic="true">
-                {move || notice.get().map(|key| board.ui(key))}
-            </p>
-            <Show when=move || conflict() || unavailable()>
-                <button class="talk-control ov-focus" id="reload-board" disabled=move || busy.get()
-                    on:click=move |_| library.reload()>{move || board.ui("reload_board")}</button>
-            </Show>
-        </section>
     }
 }

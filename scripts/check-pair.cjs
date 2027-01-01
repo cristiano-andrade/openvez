@@ -141,10 +141,15 @@ async function checkPersonalCard(browser, address) {
   await a.tap('#review-board');
   await a.tap('#save-board');
   await a.getByText(pt.ui.board_saved).waitFor();
-  await a.tap('#settings');
+  await a.tap('#edit_card-2');
+  await a.fill('#card-text', 'Papel, por favor.');
+  await a.tap('#review-board');
+  await a.tap('#save-board');
+  await a.getByText(pt.ui.board_saved).waitFor();
+  await a.tap('#back-board');
   await a.tap('#choice-personal-2');
   await a.tap('#confirm');
-  assert.equal(await a.innerText('#sentence'), 'Quero papel.');
+  assert.equal(await a.innerText('#sentence'), 'Papel, por favor.');
   assert.equal(await a.locator('#send, #delivery').count(), 0);
   assert.equal(left.frames.length, before);
   assert.equal(await b.locator('#shared, #personal-cards').count(), 0);

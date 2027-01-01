@@ -121,7 +121,15 @@ module.exports = async function checkSpeech(browser, loadApp) {
     await page.click('#settings');
     await page.fill('#card-label', 'A');
     await page.fill('#card-text', 'A.');
+    await addVoices();
     await page.click('#review-board');
+    assert.deepEqual(await counts(), [8, 6], 'Opening a preview must be silent');
+    await page.click('#play-preview');
+    assert.equal(await page.innerText('#play-preview'), ui.stop);
+    assert.equal(await page.evaluate(() => speechSynthesis.calls.at(-1).text), 'A.');
+    await page.click('#back-board');
+    assert.deepEqual(await counts(), [9, 7], 'Leaving the editor stops its own speech');
+    await page.click('#settings');
     await page.click('#save-board');
     await page.getByText(ui.board_saved).waitFor();
     await page.click('#settings');
@@ -130,7 +138,7 @@ module.exports = async function checkSpeech(browser, loadApp) {
     await page.click('#choice-personal-2');
     await page.click('#confirm');
     assert.equal(await page.getAttribute('#sentence', 'lang'), locale);
-    assert.equal((await counts())[0], 8);
+    assert.equal((await counts())[0], 9);
     await page.evaluate(tag => {
       speechSynthesis.voices = speechSynthesis.voices.filter(v => !v.lang.startsWith(tag));
       speechSynthesis.dispatchEvent(new Event('voiceschanged'));

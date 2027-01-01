@@ -110,6 +110,36 @@ impl EditableBoard {
             return Err(EditError::LimitExceeded);
         }
         let data: Document = object(json).ok_or(EditError::InvalidDocument)?;
+        Self::validate(data, bundled)
+    }
+
+    /// Check an edited copy before it can be previewed, used or saved.
+    pub fn from_parts(
+        default_locale: &str,
+        categories: Vec<Category>,
+        cards: Vec<PersonalCard>,
+        bundled: &Board,
+    ) -> Result<Self, EditError> {
+        let board = Self::validate(
+            Document {
+                schema_version: 1,
+                default_locale: default_locale.to_owned(),
+                categories,
+                cards,
+            },
+            bundled,
+        )?;
+        if serde_json::to_vec(&board)
+            .map_err(|_| EditError::InvalidDocument)?
+            .len()
+            > MAX_BYTES
+        {
+            return Err(EditError::LimitExceeded);
+        }
+        Ok(board)
+    }
+
+    fn validate(data: Document, bundled: &Board) -> Result<Self, EditError> {
         if data.schema_version != 1 {
             return Err(EditError::UnsupportedVersion);
         }

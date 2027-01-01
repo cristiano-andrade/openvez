@@ -1,6 +1,7 @@
 // Only the current utterance belongs to Talk. Never queue a second request.
 let active;
 let received;
+let previewing;
 let report;
 
 function localVoice(requested) {
@@ -51,7 +52,15 @@ export function stopReceived() {
   if (received) stop();
 }
 
-export function speak(text, fromPartner, language) {
+export function stopPreview() {
+  if (previewing) stop();
+}
+
+export function preview(text, language) {
+  speak(text, false, language, true);
+}
+
+export function speak(text, fromPartner, language, isPreview = false) {
   if (active || document.hidden) return;
   const voice = localVoice(language);
   if (!voice) return refresh(language);
@@ -70,6 +79,7 @@ export function speak(text, fromPartner, language) {
       refresh(language);
     };
     received = fromPartner;
+    previewing = isPreview;
     active = utterance;
     refresh();
     window.speechSynthesis.speak(utterance);

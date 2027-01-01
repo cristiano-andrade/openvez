@@ -100,12 +100,16 @@ impl Board {
         }
     }
 
+    pub fn audio_for(self, locale: &str) -> Audio {
+        self.voices.get().status(locale)
+    }
+
     pub fn audio(self) -> Audio {
-        self.voices.get().status(&self.sentence_language())
+        self.audio_for(&self.sentence_language())
     }
 
     pub fn partner_audio(self) -> Audio {
-        self.voices.get().status(&self.locale.get())
+        self.audio_for(&self.locale.get())
     }
 
     pub fn sentence(self) -> String {

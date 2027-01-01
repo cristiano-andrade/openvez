@@ -15,6 +15,7 @@
 //! ```
 
 mod catalog;
+pub mod editor;
 mod error;
 pub mod exchange;
 mod transition;

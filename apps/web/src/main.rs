@@ -95,7 +95,7 @@ fn app(talk: MyTurn) -> impl IntoView {
             <div class="intro">
                 <div>
                     <p class="eyebrow">{move || board.ui("title")}</p>
-                    <h1 id="question">{move || board.ui("choose")}</h1>
+                    <h1 id="question" class="ov-focus" tabindex="-1">{move || board.ui("choose")}</h1>
                 </div>
                 {portal.then(|| view! {
                     <a class="talk-control ov-focus" href="../">{move || board.ui("portal")}</a>
@@ -138,20 +138,25 @@ fn prevent_repeat(event: ev::KeyboardEvent) {
     }
 }
 
-fn choice(board: Board, id: &MessageId, icon: &str, reply: bool) -> impl IntoView + use<> {
-    let key = id.as_str().to_owned();
-    let id = StoredValue::new(id.clone());
-    let style = if reply { "talk-reply" } else { "talk-card" };
-    let view_box = if reply || matches!(icon, "clock" | "speech_bubble") {
+fn symbol(icon: &str) -> impl IntoView + use<> {
+    let view_box = if matches!(icon, "yes" | "no" | "clock" | "speech_bubble") {
         "0 0 24 24"
     } else {
         "0 0 112 96"
     };
+    view! { <svg aria-hidden="true" viewBox=view_box><use href=format!("#{icon}")/></svg> }
+}
+
+fn choice(board: Board, id: &MessageId, icon: &str, reply: bool) -> impl IntoView + use<> {
+    let key = id.as_str().to_owned();
+    let id = StoredValue::new(id.clone());
+    let style = if reply { "talk-reply" } else { "talk-card" };
+
     view! {
         <button id=format!("choice-{key}") data-id=key class=format!("talk-control ov-focus {style}")
             aria-pressed=move || id.with_value(|id| board.pressed(id)).to_string()
             on:click=move |_| board.dispatch(Event::Select(id.get_value()))>
-            <svg aria-hidden="true" viewBox=view_box><use href=format!("#{icon}")/></svg>
+            {symbol(icon)}
             <span lang=move || id.with_value(|id| board.language(id))>{move || id.with_value(|id| board.label(id))}</span>
         </button>
     }
