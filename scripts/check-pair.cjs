@@ -280,9 +280,18 @@ async function exercise(browser, address) {
   await left.privacy();
   await right.privacy();
 
+  // The saved Send button disappears if the partner goes offline during a pause.
+  await a.focus('#send');
+  await a.tap('#choice-more_time');
   await right.context.setOffline(true);
   await b.locator('#pair-reconnect').waitFor();
   await a.getByText(pt.ui.await_peer.replace('{name}', 'Ana')).waitFor();
+  await a.locator('#resume').press('Enter');
+  assert.equal(await a.evaluate(() => document.activeElement.id), 'turn');
+  assert.equal(await a.innerText('#sentence'), pt.messages.no.text);
+  assert.equal(await a.getByRole('status').textContent(), '');
+  await a.keyboard.press('Tab');
+  assert.equal(await a.getAttribute(':focus', 'id'), 'correct');
   for (const page of [a, b]) assert.equal(await page.locator('#shared, #send').count(), 0);
   await b.tap('#choice-music');
   await b.tap('#confirm');
