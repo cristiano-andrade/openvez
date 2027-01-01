@@ -10,6 +10,10 @@ OpenVez builds open-source tools for communication, inclusive education and ever
 
 To [try two devices](apps/session-host/README.md), pair with someone you trust. You choose when to send a confirmed phrase. The other person sees it in their language and can reply.
 
+## Community and Cloud
+
+You can build and run OpenVez without a Cloud account. This public repository includes the apps and shared Rust code. The planned self-hosted board API will stay here too. The optional managed service will live in a separate private repository. See [how Community and Cloud work together](docs/architecture/README.md#openvez-community-and-cloud).
+
 ## Explore the nine products
 
 The [product guide](docs/brand/institutional.md) explains our mission, vision and values. OpenVez Talk has a working prototype. The other eight products are in planning.
@@ -37,6 +41,8 @@ python3 -m http.server 3000 --bind 127.0.0.1 --directory apps/portal
 Open [localhost:3000](http://127.0.0.1:3000/). In English, select **Try My Turn**, choose **Listen to music**, then **That’s not it**. Choose **Drink water** and confirm to show “I want to drink water.”
 
 ## Test the Rust workspace
+
+Try a bilingual conversation without a browser or server in [Rust](docs/architecture/sdks.md#use-talk-from-rust) or [Swift and Kotlin](bindings/uniffi/README.md).
 
 [`openvez-core`](crates/openvez-core/src/lib.rs) validates message IDs and [board definitions](docs/architecture/README.md#board-format). [`openvez-talk`](products/talk/src/lib.rs) handles [choices, corrections and pauses](docs/architecture/README.md#session-contract). [Run the Leptos app](apps/web/README.md) to try the Rust conversation in your browser. The portal runs separately.
 

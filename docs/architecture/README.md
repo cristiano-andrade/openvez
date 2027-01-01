@@ -2,6 +2,29 @@
 
 The [Rust workspace](../../Cargo.toml) shares board data across clients. The [portal demo](../portal.md) runs separately in JavaScript.
 
+## OpenVez Community and Cloud
+
+This decision applies across OpenVez products. Talk and its [local clients](sdks.md) work offline. The self-hosted API and managed Cloud services are planned. Contributors can build, test and run the public project without private repository access, Cloud credentials or a subscription.
+
+| Repository | Scope |
+| --- | --- |
+| `openvez` (public) | Rust core, product logic, accessible clients, offline operation, local integrations, SDKs, versioned contracts, examples and the optional self-hosted board service. |
+| `openvez-cloud` (private) | Managed hosting, account and organization management, tenant isolation, subscriptions, billing, opt-in board synchronization and backup, AWS deployment and operational monitoring. |
+
+The public code and documentation remain under [Apache 2.0](../../LICENSE). Others may offer commercial services using that code under the license terms. The [brand exclusions](../../README.md#license) still apply. The private implementation and commercial service terms are maintained separately.
+
+### How the repositories work together
+
+Cloud consumes versioned public packages and contracts. Keep private dependencies out of public builds and CI. When a change affects both repositories, document the contract, compatibility rules and synthetic examples here first. Test the private implementation against the same examples. Keep deployment details and production data out of public issues and fixtures.
+
+For example, changing how a board is validated belongs in Core. Enforcing an organization's subscription limit belongs in Cloud. A client adapter handles remote access so neither rule introduces network calls into the Talk session.
+
+### What can leave a device
+
+- **Local use.** Opening a board, choosing a card and requesting speech work offline after setup. An expired subscription or service outage must leave the local board usable.
+- **Optional sharing.** A person explicitly chooses a destination and authorizes sharing a board configuration. Use the [board API](sdks.md#optional-http-api) for self-hosted or managed access. Never fall back to Cloud automatically. On a revision conflict, preserve the local copy for comparison.
+- **Conversation privacy.** Selecting or confirming a card keeps the choice on the device. In a [paired session](decisions/0002-local-first.md#optional-exchange-with-one-partner), only an explicit send shares the confirmed phrase ID with the partner. Exclude drafts, choices, confirmed messages and audio from synchronization, backups and telemetry.
+
 ## Components
 
 | Component | Responsibility |

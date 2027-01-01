@@ -1,0 +1,13 @@
+[package]
+name = "talk-example"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+openvez-core = { path = "../../crates/openvez-core" }
+openvez-talk = { path = "../../products/talk" }
+
+# Resolve dependencies independently of the web app.
+[workspace]

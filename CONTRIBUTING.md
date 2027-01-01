@@ -21,6 +21,7 @@ For [two-device sessions](docs/architecture/decisions/0002-local-first.md), chec
 | Talk web app | [Build My Turn](apps/web/README.md#run-locally) | Run the [browser checks](apps/web/README.md#run-the-browser-checks) after rebuilding. |
 | Board messages | [Example catalogs](docs/architecture/examples/) | Keep IDs stable. Run the Python checks below and `cargo test -p openvez-talk --locked`. |
 | Rust | [Architecture](docs/architecture/README.md) | Run the Rust checks below. |
+| Native bindings | [Swift and Kotlin](bindings/uniffi/README.md) | Run both clients against the shared conversations. |
 
 ### Example data and roadmap
 
@@ -41,6 +42,15 @@ cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
 cargo build --workspace --locked
 cargo test --workspace --all-features --locked
 cargo test --workspace --doc --locked
+```
+
+The [Rust example](docs/architecture/sdks.md#use-talk-from-rust) has its own Cargo workspace. Check it separately when changing core or Talk.
+
+```sh
+cargo fmt --manifest-path examples/rust/Cargo.toml -- --check
+cargo fetch --manifest-path examples/rust/Cargo.toml --locked
+cargo clippy --manifest-path examples/rust/Cargo.toml --all-targets --frozen -- -D warnings
+cargo run --manifest-path examples/rust/Cargo.toml --frozen
 ```
 
 <details>
