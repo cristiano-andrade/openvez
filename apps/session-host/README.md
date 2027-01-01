@@ -36,6 +36,8 @@ Open the HTTPS address on both devices. Keep the Rust listener on loopback. Cadd
 4. **That’s not it** clears a local choice. **Correct sent message** marks the shared phrase as withdrawn on both devices. Choose **No** and confirm. Ana only receives that new message if you send it.
 5. Disconnect the phone from the network. Keep using its local board. Reconnect within a minute and check that nothing is replayed. Repeat, but end sharing on the tablet before reconnecting the phone. A new invitation is now required.
 
+To check announcements while paired, turn on the phone's screen reader and focus a board card. Send **Drink water** from the tablet. Select **Choose again**, then pick, confirm and send the same phrase. Listen for one announcement per send. Focus should stay on the card.
+
 The one-use code expires after five minutes, including the consent step. A conversation has no turn timer. The camera reads only the code and stops after a scan or cancellation. The code also works if the camera is unavailable.
 
 When a connection drops, both clients clear the shared turn. A tab keeps an in-memory credential for manual reconnection. Either person can end sharing. A disconnected device learns of revocation on its next attempt. If neither side can reach the host, the disconnected session expires there after 60 seconds. Closing the tab discards the credential.

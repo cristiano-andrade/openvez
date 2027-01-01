@@ -179,6 +179,33 @@ async function checkPendingReplies(browser, address) {
   await right.context.close();
 }
 
+async function checkRepeatedMessages(speaker, partner) {
+  const regions = partner.locator('#pair-live [aria-live="polite"]');
+  for (const catalog of [pt, en]) {
+    await partner.selectOption('#language', catalog.locale);
+    await partner.focus('#choice-rest');
+    await partner.evaluate(() => { window.alerts.length = 0; });
+    const notice = catalog.ui.received.replace('{name}', 'Bia') + '. ' + catalog.messages.water.text;
+    let previous = -1;
+    for (let turn = 1; turn <= 3; turn++) {
+      await speaker.tap('#reset');
+      await speaker.tap('#choice-water');
+      await speaker.tap('#confirm');
+      await speaker.tap('#send');
+      await speaker.locator('#delivery').filter({ hasText: en.ui.delivered }).waitFor();
+      // Each new turn deserves its own announcement. A copy of its frame does not.
+      await partner.evaluate(() => repeatFrame());
+      assert.deepEqual(await partner.evaluate(() => alerts.filter(Boolean)), Array(turn).fill(notice));
+      // Writing identical text back to the same region can be silent in Orca.
+      const contents = await regions.allTextContents();
+      assert.deepEqual(contents.filter(Boolean), [notice]);
+      assert.notEqual(contents.indexOf(notice), previous);
+      previous = contents.indexOf(notice);
+      assert.equal(await partner.getAttribute(':focus', 'id'), 'choice-rest');
+    }
+  }
+}
+
 async function exercise(browser, address) {
   const left = await client(browser, address, pt, 1180);
   const right = await client(browser, address, en, 390);
@@ -310,6 +337,9 @@ async function exercise(browser, address) {
   assert.deepEqual(await b.evaluate(() => plays), [pt.messages.no.text]);
   await b.tap('#reply-repeat');
   await a.locator('#shared-reply').filter({ hasText: en.ui.repeat }).waitFor();
+  await b.locator('#shared-status').filter({ hasText: pt.ui.delivered }).waitFor();
+  await checkRepeatedMessages(a, b);
+  assert.deepEqual(await b.evaluate(() => plays), [pt.messages.no.text]);
   await b.tap('#pair');
   await a.locator('#pair-status').filter({ hasText: en.ui.ended }).waitFor();
   for (const page of [a, b]) assert.equal(await page.locator('#pair-peer, #shared, #send').count(), 0);
