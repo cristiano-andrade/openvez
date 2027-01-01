@@ -1,5 +1,5 @@
 [workspace]
-members = ["apps/session-host", "apps/web", "bindings/uniffi", "bindings/wasm", "crates/openvez-core", "products/talk", "xtask"]
+members = ["apps/board-api", "apps/session-host", "apps/web", "bindings/uniffi", "bindings/wasm", "crates/openvez-core", "products/talk", "xtask"]
 resolver = "3"
 
 [workspace.package]
