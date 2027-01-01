@@ -54,7 +54,18 @@ Use TalkBack or VoiceOver with message playback off. Test both English and Brazi
 2. Activate **Pick up where I left off**. The draft should still need confirmation. Check whether the reader returns to the preview or, if you focused **Confirm message** before pausing, to that button.
 3. Confirm, then activate **That’s not it**. Listen for the cleared choice and check that focus returns to **Drink water**.
 
-In the [test record](https://github.com/cristiano-andrade/openvez/issues/15), include the build revision, phone model, OS, browser and screen reader versions. For each language, note where focus landed and any missing or repeated announcements. Use only the example phrases.
+Open **Settings** on the same tab, even offline. Copy the short commit ID beside **Talk build**. If the build is unknown, record that. Only release builds from a clean Git checkout show a commit ID.
+
+Add the results to [the test record](https://github.com/cristiano-andrade/openvez/issues/15). Use only the example phrases. Leave out names, device identifiers and pairing codes.
+
+```text
+Talk build, phone model and OS version
+Browser and version
+TalkBack or VoiceOver and version
+Offline reopening and larger text
+English — focus after Resume and correction, missing or repeated announcements
+Brazilian Portuguese — focus after Resume and correction, missing or repeated announcements
+```
 
 ## Run the browser checks
 

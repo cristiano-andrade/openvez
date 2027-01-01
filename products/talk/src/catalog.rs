@@ -15,6 +15,8 @@ const UI_KEYS: &[&str] = &[
     "save_settings",
     "reset_settings",
     "settings_hint",
+    "build",
+    "build_unknown",
     "settings_saved",
     "settings_reset",
     "settings_unavailable",

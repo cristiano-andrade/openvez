@@ -22,6 +22,24 @@ const files = new Map(readdirSync(dir, { recursive: true }).filter(path => types
   .map(path => [path, readFileSync(join(dir, path))]));
 assert.ok(files.has('sw.js'), 'Run trunk build --release first');
 
+const revisionTag = /data-ov-revision="([a-f0-9]*)"/;
+const [, revision] = files.get('index.html').toString().match(revisionTag);
+if (process.env.GITHUB_SHA) {
+  assert.ok(revision.length >= 12 && process.env.GITHUB_SHA.startsWith(revision));
+}
+// Exercise both a clean checkout and an unversioned build in either order.
+const nextRevision = revision ? '' : '2a1b3c4d5e6f';
+
+async function checkRevision(page, { ui }, id) {
+  const settings = page.locator('#settings');
+  await settings.press('Enter');
+  const label = page.locator('#build-revision');
+  assert.equal(await label.innerText(), id ? ui.build + ' ' + id : ui.build_unknown);
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'settings');
+  await settings.press('Enter');
+  assert.equal(await label.count(), 0);
+}
+
 // A second deployment names a new Wasm file. Change the matching HTML integrity
 // in the worker so that only withholding the new binary can break this install.
 function nextBuild() {
@@ -29,7 +47,8 @@ function nextBuild() {
   const next = 'next.wasm';
   const hash = html => createHash('sha256').update(html).digest('base64');
   const before = files.get('index.html').toString();
-  const after = before.replaceAll(previous, next);
+  const after = before.replaceAll(previous, next)
+    .replace(revisionTag, `data-ov-revision="${nextRevision}"`);
   files.set('index.html', after);
   files.set('sw.js', files.get('sw.js').toString()
     .replace(/const release = .*?;/, 'const release = "next";')
@@ -105,8 +124,10 @@ async function main() {
     await profile.setOffline(true);
     page = await visit();
     await page.getByText(pt.ui.offline_ready).waitFor();
+    await checkRevision(page, pt, revision);
     await page.selectOption('#language', 'en');
     await page.getByText(en.ui.offline_ready).waitFor();
+    await checkRevision(page, en, revision);
     await page.click('#choice-water');
     await page.click('#confirm');
     assert.equal(await page.innerText('#sentence'), en.messages.water.text);
@@ -123,6 +144,7 @@ async function main() {
     await page.getByText(en.ui.offline_unavailable).waitFor();
     assert.ok(requests.includes('/talk/' + blocked));
     assert.deepEqual(await page.evaluate(() => caches.keys()), [original]);
+    await checkRevision(page, en, revision);
     assert.equal(await page.innerText('#sentence'), en.messages.water.text);
     await page.close();
     disconnected = true;
@@ -144,6 +166,7 @@ async function main() {
     const registration = await observer.evaluateHandle(url => navigator.serviceWorker.getRegistration(url), scope);
     const waiting = await observer.waitForFunction(reg => reg.waiting, registration);
     assert.equal((await page.evaluate(() => caches.keys())).length, 2);
+    await checkRevision(page, pt, revision);
     assert.equal(await page.innerText('#sentence'), pt.messages.no.text);
     await page.close();
     disconnected = true;
@@ -154,6 +177,9 @@ async function main() {
     await page.getByText(pt.ui.offline_ready).waitFor();
     assert.notEqual(await checkCache(page, scope), original);
     assert.equal(await page.locator('link[as="fetch"]').getAttribute('href'), './next.wasm');
+    await checkRevision(page, pt, nextRevision);
+    await page.selectOption('#language', 'en');
+    await checkRevision(page, en, nextRevision);
     // An evicted asset must invalidate readiness until a connected visit repairs it.
     await page.evaluate(async () => {
       const cache = await caches.open((await caches.keys())[0]);

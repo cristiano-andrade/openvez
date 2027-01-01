@@ -20,6 +20,8 @@
     "save_settings": "Save on this device",
     "reset_settings": "Clear saved settings",
     "settings_hint": "Save your language, text size, contrast and motion settings. Messages are never saved.",
+    "build": "Talk build",
+    "build_unknown": "Talk build unknown",
     "settings_saved": "Settings saved on this device.",
     "settings_reset": "Saved settings cleared.",
     "settings_unavailable": "Settings are only available for this visit.",

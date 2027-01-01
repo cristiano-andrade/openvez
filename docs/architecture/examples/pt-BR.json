@@ -20,6 +20,8 @@
     "save_settings": "Salvar neste dispositivo",
     "reset_settings": "Apagar ajustes salvos",
     "settings_hint": "Salve o idioma, o tamanho do texto, o contraste e o movimento. As mensagens não são salvas.",
+    "build": "Versão do Talk",
+    "build_unknown": "Versão do Talk não identificada",
     "settings_saved": "Ajustes salvos neste dispositivo.",
     "settings_reset": "Ajustes apagados.",
     "settings_unavailable": "Os ajustes valem só para esta visita.",

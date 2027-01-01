@@ -1,15 +1,33 @@
 // Trunk emits hashed file names, including the modules imported by wasm-bindgen.
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const hash = data => createHash('sha256').update(data).digest('base64');
 const source = file => new URL(file, import.meta.url);
 
+function revision() {
+  // An archive may be unpacked inside an unrelated Git checkout.
+  if (!existsSync(source('../../.git'))) return '';
+  const git = (...args) => execFileSync('git', ['--no-optional-locks', ...args], {
+    cwd: source('../../'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']
+  }).trim();
+  try {
+    if (git('status', '--porcelain', '--untracked-files=normal')) return '';
+    const id = git('rev-parse', '--short=12', 'HEAD');
+    return /^[a-f0-9]{12,64}$/.test(id) ? id : '';
+  } catch {
+    return '';
+  }
+}
+
 function build(dir) {
   const index = join(dir, 'index.html');
-  const html = readFileSync(index, 'utf8').replace('</head>',
-    '<link rel="manifest" href="./manifest.webmanifest"></head>');
+  // Keep the revision with the cached page, even while an update is waiting.
+  const html = readFileSync(index, 'utf8')
+    .replace('<html ', `<html data-ov-revision="${revision()}" `)
+    .replace('</head>', '<link rel="manifest" href="./manifest.webmanifest"></head>');
   writeFileSync(index, html);
   copyFileSync(source('manifest.webmanifest'), join(dir, 'manifest.webmanifest'));
 
