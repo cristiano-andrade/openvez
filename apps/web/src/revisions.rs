@@ -1,6 +1,8 @@
 //! Only a reviewed, validated document crosses the storage boundary.
 mod editor;
+mod organizer;
 pub use editor::panel;
+use organizer::Mode;
 
 use crate::{Board, board::focus, speech};
 use leptos::prelude::*;
@@ -43,6 +45,8 @@ enum Review {
 pub struct Library {
     board: Board,
     saved: RwSignal<Option<Content>>,
+    undo: RwSignal<Option<Content>>,
+    mode: RwSignal<Mode>,
     revision: RwSignal<Option<f64>>,
     busy: RwSignal<bool>,
     notice: RwSignal<Option<&'static str>>,
@@ -55,6 +59,8 @@ impl Library {
         let library = Self {
             board,
             saved: RwSignal::new(None),
+            undo: RwSignal::new(None),
+            mode: RwSignal::new(Mode::Cards),
             revision: RwSignal::new(None),
             busy: RwSignal::new(false),
             notice: RwSignal::new(None),
@@ -79,7 +85,20 @@ impl Library {
     fn discard(self) {
         self.review.set(None);
         self.draft.set(None);
+        self.mode.set(Mode::Cards);
         speech::stop_preview();
+    }
+
+    // Reuse the existing recovery copy. Never expose a broken record or undo a reset.
+    fn replace(self, saved: Option<Content>, previous: Option<Content>) {
+        let undo = previous.filter(|old| {
+            saved.as_ref().is_some_and(|current| {
+                old.categories().len() > current.categories().len()
+                    || old.cards().len() > current.cards().len()
+            })
+        });
+        self.undo.set(undo);
+        self.saved.set(saved);
     }
 
     fn reload(self) {
@@ -101,19 +120,20 @@ impl Library {
                         .map(Arc::new)
                 })
             };
+            let previous = rows.previous().as_deref().and_then(parse);
             let (saved, status) = match rows.latest() {
                 None => (None, None),
                 Some(json) => match parse(&json) {
                     Some(board) => (Some(board), None),
-                    None => match rows.previous().as_deref().and_then(parse) {
+                    None => match previous.clone() {
                         Some(board) => (Some(board), Some("board_recovered")),
                         None => (None, Some("board_broken")),
                     },
                 },
             };
-            return_focus("reload-board");
+            return_focus("reload-board", "card-label");
             self.discard();
-            self.saved.set(saved);
+            self.replace(saved, previous);
             self.revision.set(Some(rows.revision()));
             self.notice.set(status);
         });
@@ -153,9 +173,20 @@ impl Library {
                 Ok(revision) => {
                     let reset = next.is_none();
                     self.revision.set(Some(revision));
-                    self.saved.set(next);
+                    let organizing = !matches!(self.mode.get_untracked(), Mode::Cards);
+                    self.replace(next, self.saved.get_untracked());
                     self.discard();
-                    return_focus("save-board");
+                    if organizing {
+                        self.mode.set(Mode::Groups);
+                    }
+                    return_focus(
+                        "save-board",
+                        if organizing {
+                            "groups-heading"
+                        } else {
+                            "card-label"
+                        },
+                    );
                     if reset { "board_reset" } else { "board_saved" }
                 }
             };
@@ -165,12 +196,12 @@ impl Library {
 }
 
 // A delayed database response must not steal focus from the conversation.
-fn return_focus(button: &str) {
+fn return_focus(button: &str, target: &'static str) {
     if document()
         .active_element()
         .is_some_and(|el| el.id() == button)
     {
-        focus_later("card-label");
+        focus_later(target);
     }
 }
 
@@ -182,15 +213,29 @@ fn focus_later(id: &'static str) {
 
 pub fn cards(board: Board) -> impl IntoView {
     move || {
-        let content = board.personal.get()?;
-        let tiles = content
-            .cards()
+        let content = board.personal.get().filter(|b| !b.cards().is_empty())?;
+        let locale = board.locale.get();
+        let groups = content
+            .categories()
             .iter()
-            .map(|card| crate::choice(board, &personal_key(card.id), &card.icon, false))
+            .filter_map(|category| {
+                let label = content.category_label(category.id, &locale)?;
+                let mut cards = content
+                    .cards()
+                    .iter()
+                    .filter(|c| c.category_id == category.id)
+                    .peekable();
+                cards.peek()?;
+                let tiles = cards
+                    .map(|card| crate::choice(board, &personal_key(card.id), &card.icon, false))
+                    .collect_view();
+                let title = format!("category-{}", category.id);
+                Some(view! {
+                    <h2 id=title.clone() lang=label.locale.clone()>{label.label.clone()}</h2>
+                    <div class="choices" role="group" aria-labelledby=title>{tiles}</div>
+                })
+            })
             .collect_view();
-        Some(view! {
-            <h2 id="personal-title">{move || board.ui("personal")}</h2>
-            <div class="choices" id="personal-cards" role="group" aria-labelledby="personal-title">{tiles}</div>
-        })
+        Some(view! { <div id="personal-cards">{groups}</div> })
     }
 }

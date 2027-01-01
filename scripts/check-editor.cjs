@@ -8,7 +8,7 @@ async function checkLayout(page) {
   const issues = await page.locator('.library').evaluate(section => {
     const problems = [];
     if (document.documentElement.scrollWidth > innerWidth) problems.push('horizontal scroll');
-    for (const el of section.querySelectorAll('button, .symbol-option, .card-fields input')) {
+    for (const el of section.querySelectorAll('button, .symbol-option, .card-fields input, .card-fields select')) {
       const box = el.getBoundingClientRect();
       if (box.width < 48 || box.height < 48 || box.right > innerWidth || box.left < 0 ||
           el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) {
@@ -134,3 +134,5 @@ module.exports = async function checkEditor(browser, scope) {
   }
   console.log('Bilingual card editing, keyboard, touch, focus, 200% text and offline reopening passed.');
 };
+
+module.exports.checkLayout = checkLayout;

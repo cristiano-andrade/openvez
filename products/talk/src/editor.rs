@@ -1,4 +1,7 @@
 //! Personal card drafts never change a saved board or the current conversation.
+mod layout;
+pub use layout::LayoutChange;
+
 use crate::MyTurn;
 use openvez_core::editable::{Category, EditableBoard, Label, PersonalCard, Phrase};
 use std::{collections::BTreeSet, num::NonZeroU32};
@@ -23,6 +26,7 @@ impl Action {
 #[derive(Clone)]
 pub struct Draft {
     pub action: Action,
+    pub category_id: Option<NonZeroU32>,
     pub phrase: Phrase,
     pub icon: String,
 }
@@ -35,12 +39,14 @@ impl Draft {
             let card = board.cards().iter().find(|card| card.id == id)?;
             return Some(Self {
                 action,
+                category_id: Some(card.category_id),
                 phrase: board.phrase(id, language)?.clone(),
                 icon: card.icon.clone(),
             });
         }
         Some(Self {
             action,
+            category_id: saved.and_then(|b| b.categories().first().map(|c| c.id)),
             phrase: Phrase {
                 locale: saved
                     .map_or(language, EditableBoard::default_locale)
@@ -57,14 +63,7 @@ impl Draft {
         let mut categories = saved.map_or_else(Vec::new, |b| b.categories().to_vec());
         let mut cards = saved.map_or_else(Vec::new, |b| b.cards().to_vec());
         let locale = saved.map_or(self.phrase.locale.as_str(), EditableBoard::default_locale);
-        let used: BTreeSet<_> = categories
-            .iter()
-            .map(|c| c.id)
-            .chain(cards.iter().map(|c| c.id))
-            .collect();
-        let mut free = (1..=u32::MAX)
-            .filter_map(NonZeroU32::new)
-            .filter(|id| !used.contains(id));
+        let mut free = free_ids(&categories, &cards);
 
         match self.action {
             Action::Add => {
@@ -87,12 +86,20 @@ impl Draft {
                         labels,
                     });
                 }
-                cards.push(PersonalCard {
-                    id: free.next()?,
-                    category_id: categories[0].id,
-                    icon: self.icon.clone(),
-                    translations: vec![self.phrase.clone()],
-                });
+                let category_id = self.category_id.unwrap_or(categories[0].id);
+                let at = cards
+                    .iter()
+                    .rposition(|c| c.category_id == category_id)
+                    .map_or(cards.len(), |i| i + 1);
+                cards.insert(
+                    at,
+                    PersonalCard {
+                        id: free.next()?,
+                        category_id,
+                        icon: self.icon.clone(),
+                        translations: vec![self.phrase.clone()],
+                    },
+                );
             }
             Action::Remove(id) => {
                 let index = cards.iter().position(|card| card.id == id)?;
@@ -117,4 +124,18 @@ impl Draft {
         }
         EditableBoard::from_parts(locale, categories, cards, talk.board()).ok()
     }
+}
+
+fn free_ids(
+    categories: &[Category],
+    cards: &[PersonalCard],
+) -> impl Iterator<Item = NonZeroU32> + use<> {
+    let used: BTreeSet<_> = categories
+        .iter()
+        .map(|c| c.id)
+        .chain(cards.iter().map(|c| c.id))
+        .collect();
+    (1..=u32::MAX)
+        .filter_map(NonZeroU32::new)
+        .filter(move |id| !used.contains(id))
 }

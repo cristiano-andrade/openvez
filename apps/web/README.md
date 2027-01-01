@@ -72,9 +72,13 @@ Changes last for this visit unless you choose **Settings → Save on this device
 2. Choose **Review card**. Check the picture and phrase. Only **Play message** requests a local voice. Choose **Keep editing**, **Save board** or **Cancel**.
 3. Choose **Back to board** to resume the conversation. Personal cards appear below the quick replies when the current turn ends. They work offline and have no Send button.
 
-Under **Saved cards**, choose **Edit**, **Duplicate** or **Delete card**. A duplicate starts with the original card’s translations and symbol. Review the copy before saving. Deletion requires confirmation. **Cancel** keeps the saved card. After deletion, the recovery copy keeps the card until the next save or reset.
+Under **Saved cards**, choose **Edit**, **Duplicate** or **Delete card**. A duplicate starts with the original card’s translations and symbol. Review the copy before saving. Deletion requires confirmation. **Cancel** keeps the saved card.
 
-The first card sets the board language. Changing the interface language while editing keeps the draft in its original language. Anyone using this browser profile can read saved cards.
+Choose **Organize cards** to create or rename a category. To move a card, choose **Move**, select its destination and position, then choose **Review changes → Save board**. Empty categories stay in the editor.
+
+To delete a category that has cards, first choose where to put them. They go after the cards already there, in their original order. Check the preview and confirm **Delete category**. **Organize cards → Undo deletion** restores the last deleted category or card until the next save or reset, even offline.
+
+The first card or category sets the board language. Changing the interface language while editing keeps the draft in its original language. Anyone using this browser profile can read saved cards.
 
 Reopen the same address in the same browser profile. Talk tries the latest save, then the previous valid copy, then the original board. Clearing site data can remove both copies.
 
@@ -132,7 +136,7 @@ The [test](../../scripts/check-controls.cjs) compares the board with the [Rust e
 
 The same command [checks display settings](../../scripts/check-preferences.cjs) and [simulates speech](../../scripts/check-speech.cjs). The [board revision tests](../../scripts/check-revisions.cjs) run with the offline test and cover conflicting tabs, interrupted writes, unavailable storage, quota errors and damaged data.
 
-The [offline test](../../scripts/check-offline.cjs) installs Talk in a temporary Chromium profile, launches it with the server disconnected, decodes the home screen icons offline and tests recovery after an incomplete update or cache eviction. The [session checks](../../scripts/check-session.cjs) inspect requests, console output, storage and browser history during keyboard and simulated touch input.
+The [offline test](../../scripts/check-offline.cjs) installs Talk in a temporary Chromium profile, launches it with the server disconnected, decodes the home screen icons offline and tests recovery after an incomplete update or cache eviction. The [category checks](../../scripts/check-categories.cjs) cover reordering and undo after an offline reload at 200% text size. The [session checks](../../scripts/check-session.cjs) inspect requests, console output, storage and browser history during keyboard and simulated touch input.
 
 The [two-client test](../../scripts/check-pair.cjs) starts the Rust host on loopback. It reads the generated QR through a simulated camera, retries with a manual code, and checks what each browser sends, displays and retains.
 
