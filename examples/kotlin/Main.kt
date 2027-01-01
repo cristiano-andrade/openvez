@@ -55,7 +55,7 @@ private fun replay(step: Step, session: TalkSession) {
         }
         check(session.state() == previous && step.effect == null)
     }
-    check(describe(session.state()) == step.state)
+    check(describe(session.state()) == step.state) { "Unexpected state" }
 }
 
 private fun checkIsolation(talk: Talk) {

@@ -64,4 +64,4 @@ export PATH="$NODE_PATH/.bin:$PATH"
 bindings/wasm/check.sh
 ```
 
-The check installs the archive in an empty directory, type-checks the example and runs the [shared conversations](../../docs/architecture/examples/transitions.json) offline. It also checks isolated sessions, rejected input and failed Wasm loads. The browser may request each local file once. Any additional request fails the test.
+The check runs [`cargo xtask sdk test javascript`](../README.md). It installs the archive in an empty directory, type-checks the example and runs the [shared conversations](../../docs/architecture/examples/transitions.json) offline. It also checks isolated sessions, rejected input and failed Wasm loads. The browser may request each local file once. Any additional request fails the test.

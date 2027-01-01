@@ -21,6 +21,7 @@ For [two-device sessions](docs/architecture/decisions/0002-local-first.md), chec
 | Talk web app | [Build My Turn](apps/web/README.md#run-locally) | Run the [browser checks](apps/web/README.md#run-the-browser-checks) after rebuilding. |
 | Board messages | [Example catalogs](docs/architecture/examples/) | Keep IDs stable. Run the Python checks below and `cargo test -p openvez-talk --locked`. |
 | Rust | [Architecture](docs/architecture/README.md) | Run the Rust checks below. |
+| Shared SDK changes | [SDK checks](bindings/README.md) | Run `cargo xtask sdk test --all` or replace `--all` with a client name. |
 | Native bindings | [UniFFI examples](bindings/uniffi/README.md) | Run Swift, Kotlin, Python and experimental Ruby against the shared conversations. |
 | JavaScript bindings | [Browser example](bindings/wasm/README.md#test-the-package) | Run `bindings/wasm/check.sh` to test the installed package offline in Chrome. |
 

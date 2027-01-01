@@ -50,7 +50,7 @@ def replay(session, step):
         speech = update.local_speech_id
         effect = None if speech is None else "request_local_speech:" + speech
         assert effect == step.get("effect")
-    assert describe(session.state()) == step["state"]
+    assert describe(session.state()) == step["state"], "Unexpected state"
 
 
 def check_isolation(talk):

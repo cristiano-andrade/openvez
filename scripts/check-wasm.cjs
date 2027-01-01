@@ -1,9 +1,12 @@
 'use strict';
 
 const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { chromium } = require('playwright-core');
-const traces = require('../docs/architecture/examples/transitions.json');
+const traces = JSON.parse(readFileSync(
+  process.argv[3] || join(__dirname, '../docs/architecture/examples/transitions.json'), 'utf8'
+));
 
 const client = process.argv[2];
 const pkg = join(client, 'node_modules/@openvez/talk');
@@ -57,12 +60,12 @@ async function exercise(traces) {
             reject(session, action, error);
           } else {
             const update = session.dispatch(action);
-            check(describe(update.state) === state, 'Incorrect update');
+            check(describe(update.state) === state, 'Unexpected state in update');
             const request = update.effect;
             const actual = request && request.kind + ':' + request.id;
             check(actual === effect, 'Unexpected speech request');
           }
-          check(describe(session.state()) === state, 'Incorrect session state');
+          check(describe(session.state()) === state, 'Unexpected state in session');
           steps++;
         }
       } finally {
@@ -133,7 +136,7 @@ async function run(browser, scenario) {
       await context.setOffline(true);
       const steps = await page.evaluate(exercise, traces);
       assert.ok(steps > 0);
-      console.log('JavaScript passed %d conversations and %d steps offline.', traces.cases.length, steps);
+      console.log('JavaScript passed %d conversations, %d steps offline.', traces.cases.length, steps);
     } else {
       assert.equal(result, scenario, 'Wrong Wasm initialization failure');
     }
