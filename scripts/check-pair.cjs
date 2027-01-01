@@ -129,6 +129,56 @@ async function pair(a, b, camera) {
   assert.equal(await b.innerText('#pair-peer'), 'Connected to Bia');
 }
 
+async function checkPendingReplies(browser, address) {
+  const left = await client(browser, address, pt, 900);
+  const right = await client(browser, address, en, 390);
+  const a = left.page, b = right.page;
+  await b.clock.install();
+  await pair(a, b, false);
+  // Let the speaker see each reply but withhold its delivery receipt.
+  await a.evaluate(() => { window.holdReceipt = true; });
+
+  async function sendChoice(id) {
+    await a.tap('#choice-' + id);
+    await a.tap('#confirm');
+    await a.tap('#send');
+    await a.locator('#delivery').filter({ hasText: pt.ui.delivered }).waitFor();
+    await b.locator('#shared-text').filter({ hasText: en.messages[id].text }).waitFor();
+  }
+
+  async function reply() {
+    await b.tap('#reply-bring');
+    await a.locator('#shared-reply').filter({ hasText: pt.ui.bring }).waitFor();
+    await b.locator('#shared-status').filter({ hasText: en.ui.pending }).waitFor();
+  }
+
+  await sendChoice('water');
+  await reply();
+  await a.tap('#withdraw');
+  await b.locator('#shared-status').filter({ hasText: en.ui.withdrawn }).waitFor();
+  await b.clock.fastForward(16000);
+  assert.equal(await b.locator('#pair-peer').count(), 1, 'Withdrawal must keep the session open');
+
+  await sendChoice('water');
+  await reply();
+  await sendChoice('no');
+  await b.clock.fastForward(16000);
+  assert.equal(await b.locator('#pair-peer').count(), 1, 'A new turn must keep the session open');
+  assert.equal(await b.locator('#shared-reply').count(), 0);
+
+  // Repeating a frame must not cancel the current reply's deadline.
+  await reply();
+  await b.evaluate(() => repeatFrame());
+  await b.clock.fastForward(16000);
+  await b.locator('#pair-status').filter({ hasText: en.ui.failed_offline }).waitFor();
+  const turns = left.sent().filter(f => f.event === 'phrase').map(f => f.turn);
+  assert.deepEqual(right.sent().map(f => f.turn), turns);
+  await left.privacy();
+  await right.privacy();
+  await left.context.close();
+  await right.context.close();
+}
+
 async function exercise(browser, address) {
   const left = await client(browser, address, pt, 1180);
   const right = await client(browser, address, en, 390);
@@ -277,6 +327,7 @@ async function exercise(browser, address) {
     browser = await chromium.launch(process.env.CHROME_BIN ?
       { executablePath: process.env.CHROME_BIN } : { channel: 'chrome' });
     await exercise(browser, address);
+    await checkPendingReplies(browser, address);
     console.log('Two clients passed manual and QR pairing, consent, exchange, recovery and privacy checks.');
   } finally {
     await browser?.close();
