@@ -31,6 +31,8 @@ For remote clients, terminate HTTPS at a trusted proxy. Disable request logging,
 
 ## Read and replace a layout
 
+See the [OpenAPI contract](../../contracts/http/v1/openapi.json) and the [TypeScript client](../../bindings/http/README.md) for a worked example.
+
 Send `Authorization: Bearer <token>` on each request. The route ID identifies the remote board. The JSON ID `my_turn` identifies the bundled template.
 
 1. `GET /v1/boards/B17` returns the [board definition](../../docs/architecture/examples/board.json) and a quoted strong `ETag`. Keep the tag with the layout you reviewed.

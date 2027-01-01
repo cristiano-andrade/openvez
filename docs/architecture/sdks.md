@@ -45,7 +45,7 @@ The [self-hosted service](../../apps/board-api/README.md) shares only the order 
 3. `PUT` requires `If-Match`. Check and update the revision in one transaction.
 4. On `412 Precondition Failed`, keep the local board and let the person compare revisions before retrying.
 
-The service uses Axum, Tokio and PostgreSQL. The [versioned OpenAPI contract and generated client](https://github.com/cristiano-andrade/openvez/issues/23) are planned.
+The service uses Axum, Tokio and PostgreSQL. The [OpenAPI contract](../../contracts/http/v1/openapi.json) generates an experimental [TypeScript client for Node.js](../../bindings/http/README.md). Its [example](../../examples/http-typescript/main.ts) asks separately before comparing and replacing.
 
 ## Releases
 

@@ -2,14 +2,16 @@
   "schema_version": 1,
   "generators": {
     "uniffi-bindgen": "0.33.0",
-    "wasm-bindgen": "0.2.132"
+    "wasm-bindgen": "0.2.132",
+    "openapi-generator-cli": "7.29.0"
   },
   "targets": [
     { "name": "swift", "generator": "uniffi-bindgen", "support": "supported" },
     { "name": "kotlin", "generator": "uniffi-bindgen", "support": "supported" },
     { "name": "python", "generator": "uniffi-bindgen", "support": "supported" },
     { "name": "ruby", "generator": "uniffi-bindgen", "support": "experimental" },
-    { "name": "javascript", "generator": "wasm-bindgen", "support": "supported" }
+    { "name": "javascript", "generator": "wasm-bindgen", "support": "supported" },
+    { "name": "http-typescript", "generator": "openapi-generator-cli", "support": "experimental" }
   ],
   "unverified": ["iOS", "macOS", "Android", "Kotlin/Native"]
 }

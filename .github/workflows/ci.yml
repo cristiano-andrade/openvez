@@ -139,14 +139,24 @@ jobs:
       - name: Fetch the verified Ruby FFI gem
         if: matrix.name == 'ruby'
         run: bindings/uniffi/fetch-ruby.sh
+      - name: Set up the OpenAPI generator, TypeScript and PostgreSQL
+        if: matrix.name == 'http-typescript'
+        run: |
+          bindings/http/generator.sh fetch
+          npm install --prefix "$RUNNER_TEMP/http" --ignore-scripts --no-save --no-package-lock typescript@5.9.3
+          echo "$RUNNER_TEMP/http/node_modules/.bin" >> "$GITHUB_PATH"
+          echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+          echo "$(pg_config --bindir)" >> "$GITHUB_PATH"
       - name: Generate twice and test the installed package
         run: |
           uname -sm
           rustc -Vv
           cargo fetch --locked
-          cargo xtask sdk generate "$CLIENT"
+          # The HTTP test regenerates twice and compares against the checked-in contract.
+          if [[ "$CLIENT" != http-typescript ]]; then cargo xtask sdk generate "$CLIENT"; fi
           cargo xtask sdk test "$CLIENT"
       - name: Verify rejection of an incorrect transition
+        if: matrix.name != 'http-typescript'
         run: |
           jq '.cases[0].steps[0].state = "choosing"' docs/architecture/examples/transitions.json > "$RUNNER_TEMP/wrong.json"
           if cargo xtask sdk test "$CLIENT" --traces "$RUNNER_TEMP/wrong.json" > "$RUNNER_TEMP/check.log" 2>&1; then

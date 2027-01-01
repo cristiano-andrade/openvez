@@ -1,4 +1,4 @@
-//! Build and exercise the local Talk bindings on the Linux host.
+//! Build and exercise the local Talk bindings and the optional board client.
 use anyhow::{Context, Result, bail, ensure};
 use serde::Deserialize;
 use std::collections::{HashMap, HashSet};
@@ -6,6 +6,9 @@ use std::env;
 use std::fs;
 use std::path::Path;
 use std::process::{Command, Stdio};
+
+const HTTP: &str = "http-typescript";
+const CONTRACT: &str = "contracts/http/v1/openapi.json";
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -35,6 +38,7 @@ impl Manifest {
             let generator = match name {
                 "swift" | "kotlin" | "python" | "ruby" => "uniffi-bindgen",
                 "javascript" => "wasm-bindgen",
+                HTTP => "openapi-generator-cli",
                 _ => bail!("unknown SDK target {name}"),
             };
             ensure!(
@@ -75,6 +79,12 @@ fn check_generator(name: &str, version: &str) -> Result<()> {
 
 fn generate(target: &Target, build: &Path, out: &Path) -> Result<()> {
     fs::create_dir(out)?;
+    if target.name == HTTP {
+        return run(Command::new("bindings/http/generator.sh")
+            .arg("generate")
+            .arg(out)
+            .env("CARGO_TARGET_DIR", build));
+    }
     let mut command = Command::new(&target.generator);
     if target.name == "javascript" {
         command
@@ -129,6 +139,11 @@ fn retain(stage: &Path, source: &Path, destination: &Path) -> Result<()> {
 }
 
 fn test(target: &Target, package: &Path, traces: &Path) -> Result<()> {
+    if target.name == HTTP {
+        return run(Command::new("python3")
+            .args(["-B", "apps/board-api/tests/http_client.py"])
+            .arg(package));
+    }
     let fixture: serde_json::Value = serde_json::from_slice(&fs::read(traces)?)?;
     let cases = fixture["cases"]
         .as_array()
@@ -162,13 +177,7 @@ fn test(target: &Target, package: &Path, traces: &Path) -> Result<()> {
     Ok(())
 }
 
-fn execute(
-    target: &Target,
-    version: &str,
-    action: &str,
-    build: &Path,
-    traces: &Path,
-) -> Result<()> {
+fn build_local_binding(target: &Target, version: &str) -> Result<()> {
     check_generator(&target.generator, version)?;
     let mut cargo = Command::new("cargo");
     cargo.args(["build", "--frozen", "-p"]);
@@ -182,8 +191,19 @@ fn execute(
     } else {
         cargo.arg("openvez-uniffi");
     }
-    run(&mut cargo)?;
+    run(&mut cargo)
+}
 
+fn execute(
+    target: &Target,
+    version: &str,
+    action: &str,
+    build: &Path,
+    traces: &Path,
+) -> Result<()> {
+    if target.name != HTTP {
+        build_local_binding(target, version)?;
+    }
     let sdk = build.join("sdk").join(&target.name);
     fs::create_dir_all(&sdk)?;
     let stage = tempfile::tempdir_in(&sdk)?;
@@ -192,6 +212,18 @@ fn execute(
     generate(target, build, &first)?;
     generate(target, build, &second)?;
     compare(&first, &second).context("generation is not deterministic")?;
+
+    if target.name == HTTP {
+        let contract = first.join("openapi.json");
+        if action == "generate" {
+            fs::copy(contract, CONTRACT)?;
+        } else {
+            ensure!(
+                fs::read(contract)? == fs::read(CONTRACT)?,
+                "stale {CONTRACT}, review changes then run cargo xtask sdk generate {HTTP}"
+            );
+        }
+    }
 
     let saved = sdk.join("generated");
     if action == "generate" {
@@ -232,7 +264,9 @@ fn main() -> Result<()> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
     let traces = match extra {
         [] => root.join("docs/architecture/examples/transitions.json"),
-        [flag, file] if action == "test" && flag == "--traces" => fs::canonicalize(file)?,
+        [flag, file] if action == "test" && flag == "--traces" && selection != HTTP => {
+            fs::canonicalize(file)?
+        }
         _ => bail!(usage),
     };
     env::set_current_dir(root)?;

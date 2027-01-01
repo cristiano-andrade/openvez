@@ -1,8 +1,8 @@
-# Check the Talk SDKs
+# Check the SDKs
 
 Run these commands from the repository root on x86-64 Linux with glibc and GNU diff. A normal Rust build needs no SDK generators.
 
-For a single client, follow its setup guide and replace `--all` with its name. For all five, complete both the [UniFFI setup](uniffi/README.md#run-the-examples-on-linux) and the [browser setup](wasm/README.md#test-the-package), including the Kotlin and Ruby downloads. Fetch Rust dependencies with `cargo fetch --locked` before going offline.
+For one client, follow its setup guide and replace `--all` with its name. For all six, set up [UniFFI](uniffi/README.md#run-the-examples-on-linux), the [browser](wasm/README.md#test-the-package) and the [HTTP client](http/README.md#test-the-package). Fetch Rust dependencies with `cargo fetch --locked` before going offline.
 
 ```sh
 cargo xtask sdk generate --all
@@ -15,7 +15,7 @@ Each command works on its own. Output goes under `target/sdk/<name>/` or the equ
 | Command | What it checks | Output |
 | --- | --- | --- |
 | `generate` | Run the pinned generator twice in empty directories and compare every file. | Refresh `generated/` after both runs agree. |
-| `test` | Assemble a fresh package, load it in an isolated client and compare each step with the [shared conversations](../docs/architecture/examples/transitions.json). | Report each client’s platform, support level and result. Temporary installations are removed on exit. |
+| `test` | Install a fresh package and run its consumer in isolation. | Report each client’s platform, support level and result. Temporary installations are removed on exit. |
 | `package` | Assemble a clean local package. | Replace `package/` for that client. Nothing is published. |
 
 Both `test` and `package` repeat the generation check and reject differences from a saved `generated/` directory. Review the source change and run `cargo xtask sdk generate python` to refresh Python, for example. Never patch generated files.
@@ -31,7 +31,10 @@ The [versioned manifest](targets.json) supplies the generator versions and [CI m
 | `python` | Importable `openvez_talk` directory with Rust library | [CPython in a fresh virtual environment](../examples/python/main.py) |
 | `ruby` (experimental) | Ruby file and Rust library, requires FFI | [MRI with isolated gems](../examples/ruby/main.rb) |
 | `javascript` | npm archive with ES module, Wasm and TypeScript declarations | [Chrome](../examples/javascript/main.js) |
+| `http-typescript` (experimental) | npm archive for the optional board API | [Node.js](../examples/http-typescript/main.ts) |
 
-Only `test` runs the client. Expect four conversations and 22 steps per target. CI also checks that each client rejects a deliberately incorrect state. To replay a separate synthetic fixture, use `cargo xtask sdk test python --traces /path/to/copy.json`.
+The five local Talk clients replay four [conversations](../docs/architecture/examples/transitions.json) with 22 steps. CI checks that each rejects a deliberately incorrect state. To use another fixture, run `cargo xtask sdk test python --traces /path/to/copy.json`.
+
+The HTTP client checks layout updates against a disposable service. Its `generate` command also refreshes the [versioned contract](../contracts/http/v1/openapi.json).
 
 These results cover Linux. iOS, macOS, Android and Kotlin/Native remain unverified. The [Rust reference tests](../products/talk/tests/transitions.rs) run separately with `cargo test -p openvez-talk --locked`.
