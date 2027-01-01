@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "my_turn",
+  "default_locale": "pt-BR",
+  "locales": ["pt-BR", "en"],
+  "cards": [
+    {"id": "water", "icon": "water_drop"},
+    {"id": "music", "icon": "music_note"},
+    {"id": "photos", "icon": "photo"},
+    {"id": "rest", "icon": "moon"},
+    {"id": "something_else", "icon": "speech_bubble"},
+    {"id": "more_time", "icon": "clock"}
+  ],
+  "quick_replies": ["yes", "no", "something_else", "more_time"]
+}
