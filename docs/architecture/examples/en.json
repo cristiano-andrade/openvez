@@ -41,6 +41,7 @@
     "audio_unavailable": "Audio is unavailable. Your message is on screen.",
     "offline_ready": "The board is ready to use offline.",
     "offline_unavailable": "You may need a connection next time you open this board.",
+    "portal": "Back to OpenVez",
     "pair": "Connect a device",
     "pair_title": "Talk on two devices",
     "scope": "Only messages you send, replies and corrections pass through the server. Other choices stay here.",

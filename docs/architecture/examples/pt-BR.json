@@ -41,6 +41,7 @@
     "audio_unavailable": "O áudio está indisponível. A mensagem está na tela.",
     "offline_ready": "A prancha está pronta para usar sem internet.",
     "offline_unavailable": "A prancha pode precisar de internet na próxima vez.",
+    "portal": "Voltar ao OpenVez",
     "pair": "Conectar dispositivo",
     "pair_title": "Conversar em dois dispositivos",
     "scope": "Só as mensagens que você enviar, as respostas e as correções passam pelo servidor. As outras escolhas ficam aqui.",
