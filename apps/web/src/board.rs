@@ -11,7 +11,7 @@ use std::sync::Arc;
 pub struct Board {
     pub talk: StoredValue<MyTurn>,
     pub state: RwSignal<State>,
-    pub personal: RwSignal<Option<Arc<EditableBoard>>>,
+    pub personal: Memo<Option<Arc<EditableBoard>>>,
     pub locale: RwSignal<String>,
     pub feedback: RwSignal<String>,
     pub local_id: RwSignal<u32>,
@@ -20,15 +20,25 @@ pub struct Board {
 }
 
 impl Board {
-    pub fn new(talk: MyTurn) -> Self {
+    pub fn new(talk: MyTurn, saved: ReadSignal<Option<Arc<EditableBoard>>>) -> Self {
         let locale = resolve_locale(&talk, None, window().navigator().language().as_deref());
+        let state = RwSignal::new(State::default());
+        // Freeze the layout for the turn. When it ends, render the latest save
+        // in the same update so focus resolves against the new buttons.
+        let personal = Memo::new(move |previous| {
+            if state.with(|s| s == &State::default()) {
+                saved.get()
+            } else {
+                previous.cloned().flatten()
+            }
+        });
         let board = Self {
             local_id: RwSignal::new(0),
             voices: speech::watch(),
             locale: RwSignal::new(locale.to_owned()),
             talk: StoredValue::new(talk),
-            state: RwSignal::new(State::default()),
-            personal: RwSignal::new(None),
+            state,
+            personal,
             feedback: RwSignal::new(String::new()),
             resume_focus: StoredValue::new(None),
         };

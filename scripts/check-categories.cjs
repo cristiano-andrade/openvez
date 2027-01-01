@@ -79,6 +79,8 @@ module.exports = async function checkCategories(browser, scope) {
     await checkLayout(page);
 
     // Reorder with only the keyboard. Preview and cancel leave the live board untouched.
+    await enter('choice-personal-3');
+    await enter('confirm');
     await accessible('button', ui.move_card + ' · ' + ui.personal + ' · 2. B');
     await enter('move-card-3');
     await focus('layout-heading');
@@ -101,6 +103,11 @@ module.exports = async function checkCategories(browser, scope) {
     await page.locator('#move-position').press('Home');
     await enter('review-layout');
     await save();
+    assert.equal(await page.innerText('#sentence'), 'B.');
+    assert.deepEqual(await order(), ['choice-personal-2', 'choice-personal-3']);
+    await enter('correct');
+    await page.locator('#choice-personal-3:first-child').waitFor();
+    await focus('choice-personal-3');
     assert.deepEqual(await order(), ['choice-personal-3', 'choice-personal-2']);
 
     // Put the last card in the empty group, then move its sibling after it.

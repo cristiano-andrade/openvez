@@ -110,9 +110,14 @@ module.exports = async function checkEditor(browser, scope) {
     await page.locator('#cancel-board').press('Space');
     await focus('remove_card-2');
     assert.equal(await page.locator('#personal-cards button').count(), 2);
+    await page.tap('#choice-personal-3');
     await page.tap('#remove_card-3');
     await page.tap('#save-board');
     await page.getByText(other.ui.board_saved).waitFor();
+    assert.equal(await page.innerText('#sentence'), phrase + ' 2');
+    await page.tap('#reset');
+    await page.locator('#choice-personal-3').waitFor({ state: 'detached' });
+    await focus('choice-no');
     assert.equal(await page.locator('#personal-cards button').count(), 1);
     await page.tap('#edit_card-2');
     await page.fill('#card-text', 'Discard');
