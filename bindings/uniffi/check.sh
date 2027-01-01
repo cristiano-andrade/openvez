@@ -5,7 +5,7 @@ cd "$(dirname "$0")/../.."
 language=${1:-}
 case "$language" in
     swift|kotlin|python|ruby) ;;
-    *) echo "Usage: $0 swift|kotlin|python|ruby" >&2; exit 2 ;;
+    *) echo "Usage: $0 swift|kotlin|python [new-venv]|ruby" >&2; exit 2 ;;
 esac
 
 if [[ $(uniffi-bindgen --version) != "uniffi-bindgen 0.33.0" ]]; then
@@ -49,8 +49,12 @@ elif [[ $language == kotlin ]]; then
     cd "$stage"
     java -Djna.library.path="$sdk" -cp "client.jar:$deps" MainKt "$traces"
 elif [[ $language == python ]]; then
-    python3 -m venv --without-pip "$stage/venv"
-    python="$stage/venv/bin/python"
+    # A caller can keep a fresh environment without modifying an existing one.
+    venv=${2:-"$stage/venv"}
+    mkdir -- "$venv"
+    venv=$(realpath "$venv")
+    python3 -m venv --without-pip "$venv"
+    python="$venv/bin/python"
     "$python" --version
     site=$("$python" -I -c 'import sysconfig; print(sysconfig.get_path("platlib"))')
     package="$site/openvez_talk"
