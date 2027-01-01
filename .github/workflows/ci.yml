@@ -38,12 +38,17 @@ jobs:
           trunk build --release --offline --skip-version-check
       - name: Check bilingual turns and board controls in Chrome
         run: |
-          npm install --prefix "$RUNNER_TEMP/controls" --ignore-scripts --no-save --no-package-lock playwright-core@1.62.1
+          npm install --prefix "$RUNNER_TEMP/controls" --ignore-scripts --no-save --no-package-lock playwright-core@1.62.1 typescript@5.9.3
           export NODE_PATH="$RUNNER_TEMP/controls/node_modules"
           node scripts/check-controls.cjs
           node scripts/check-offline.cjs
           cargo build -p openvez-session-host --locked
           node scripts/check-pair.cjs
+      - name: Install and test the local JavaScript SDK in Chrome
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/controls/node_modules"
+          export PATH="$NODE_PATH/.bin:$PATH"
+          bindings/wasm/check.sh
 
   rust:
     runs-on: ubuntu-latest
