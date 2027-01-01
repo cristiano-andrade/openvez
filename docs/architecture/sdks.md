@@ -38,14 +38,14 @@ Keep platform handles and lifetimes out of the public API. Map failures to stabl
 
 ## Optional HTTP API
 
-The proposed self-hosted service shares only the order of known cards. [ADR 0003](decisions/0003-board-sharing.md) covers access, consent, recovery and the decision to proceed. A private network alone grants no access.
+The [self-hosted service](../../apps/board-api/README.md) shares only the order of known cards. [ADR 0003](decisions/0003-board-sharing.md) covers access, consent and recovery. A private network alone grants no access.
 
 1. Authorize every request for the board and workspace.
 2. `GET /v1/boards/{board_id}` returns a validated board and a strong `ETag`.
 3. `PUT` requires `If-Match`. Check and update the revision in one transaction.
 4. On `412 Precondition Failed`, keep the local board and let the person compare revisions before retrying.
 
-The proposed stack is Axum, Tokio and PostgreSQL. Export the versioned OpenAPI contract with utoipa. Start with one generated client and test denied access and concurrent writes.
+The service uses Axum, Tokio and PostgreSQL. The [versioned OpenAPI contract and generated client](https://github.com/cristiano-andrade/openvez/issues/23) are planned.
 
 ## Releases
 

@@ -127,6 +127,22 @@ impl Board {
         &self.cards
     }
 
+    /// Reorder a copy only if every original card ID occurs exactly once.
+    /// Icons, quick replies and locale metadata stay attached to the template.
+    pub fn with_card_order(&self, ids: &[&str]) -> Option<Self> {
+        if ids.len() != self.cards.len() {
+            return None;
+        }
+        let mut board = self.clone();
+        for (index, id) in ids.iter().enumerate() {
+            let offset = board.cards[index..]
+                .iter()
+                .position(|card| card.id.as_str() == *id)?;
+            board.cards.swap(index, index + offset);
+        }
+        Some(board)
+    }
+
     pub fn quick_replies(&self) -> &[MessageId] {
         &self.quick_replies
     }

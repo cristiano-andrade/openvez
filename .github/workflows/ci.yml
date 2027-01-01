@@ -77,6 +77,19 @@ jobs:
           export CARGO_TARGET_WASM32_WASIP1_RUNNER="node $PWD/scripts/run-wasi.cjs"
           cargo test -p openvez-core -p openvez-talk --tests --target wasm32-wasip1 --locked
 
+  board-api:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check board permissions and concurrent updates in disposable PostgreSQL
+        run: |
+          export PATH="$(pg_config --bindir):$PATH"
+          postgres --version
+          python3 apps/board-api/tests/postgres.py
+
   sdk-targets:
     runs-on: ubuntu-24.04
     outputs:
