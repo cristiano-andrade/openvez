@@ -48,6 +48,16 @@ Keep core and Talk independent of the browser, clocks, network and storage. See 
 
 A `BoardError` gives the reason and a zero-based location such as `cards[1].icon`. It never includes the input. See the [round-trip and error tests](../../crates/openvez-core/tests/board.rs).
 
+### Personal cards on one device
+
+Read the [local v1 example](examples/editable-board.json) with [`EditableBoard::from_json(json, talk.board())`](../../crates/openvez-core/src/editable.rs). It uses the bundled icons and languages. Quick replies and conversation controls always come from Talk. Keep personal cards out of paired events and the board API.
+
+- Assign each category and card a unique positive 32-bit integer. Keep it when renaming or moving the item. Each card points to a category by ID. Array order determines display order.
+- Include the default language on every item. Use `pt-BR` and `en` at most once each. Lookup ignores case and falls back to the document default. Use the returned phrase's language for speech. For example, the second card stays in Portuguese even when English is requested.
+- Allow up to 32 categories and 256 cards in 1 MiB of UTF-8 JSON. Labels allow 64 Unicode scalar values and spoken text allows 280. Use nonempty, single-line text without control characters or surrounding whitespace.
+
+Serialize a validated document with `serde_json::to_string(&board)`. On error, keep the previous board. [Validation tests](../../crates/openvez-core/tests/editable.rs) cover the limits and check that errors omit personal content.
+
 ## My Turn
 
 [`MyTurn::load()`](../../products/talk/src/lib.rs) checks the bundled [board](examples/board.json), [Brazilian Portuguese](examples/pt-BR.json) and [English](examples/en.json) catalogs together. Edit those files to change the content. Run [the content tests](../../products/talk/src/tests.rs) with `cargo test -p openvez-talk --locked`.

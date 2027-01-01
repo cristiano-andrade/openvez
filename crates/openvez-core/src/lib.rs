@@ -1,6 +1,7 @@
 //! Board definitions and locale-independent message identifiers.
 
 mod board;
+pub mod editable;
 pub mod session;
 
 pub use board::{Board, BoardError, BoardErrorKind, BoardField, Card};
