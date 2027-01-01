@@ -1,14 +1,34 @@
 # SDKs and board sharing
 
-These interfaces are planned. The [Talk web app](../../apps/web/src/board.rs) calls Rust directly.
+## Use Talk from Rust
 
-## Local clients
+The [example](../../examples/rust/src/main.rs) depends on [two local crates](../../examples/rust/Cargo.toml). From the repository root, fetch the build dependencies once, then run offline.
 
-A client starts a session with a valid board, sends one event at a time and receives the new state and any requested effect. The host renders text and handles speech. Sessions share no choices and make no HTTP calls.
+```sh
+cargo fetch --manifest-path examples/rust/Cargo.toml --locked
+cargo run --manifest-path examples/rust/Cargo.toml --frozen
+```
+
+Expect `Local Talk checks passed (pt-BR, en).` The example checks both translations without playing audio.
+
+1. `MyTurn::load()?` validates the [board](examples/board.json) and both catalogs. Use `talk.cards()` and `talk.board().quick_replies()` for the available choices.
+2. Call `talk.start_session()` for each conversation. Sessions share the board and keep separate choices in memory.
+3. Send one [event](README.md#session-contract) at a time with `session.dispatch(event)`. Read the phase and pause flag from `session.state()`.
+
+| Outcome | Host action |
+| --- | --- |
+| `Silent` | Render the current state. Confirmation is silent. |
+| `Rejected(error)` | Keep the current state. Use `error.code()` to distinguish `unknown_message` from `invalid_transition`. |
+| `RequestLocalSpeech(id)` | On explicit Play, look up `talk.catalog(Some(locale)).message(&id)`. Speak its text once with a matching local voice if available. Keep the text visible if playback fails. |
+
+For IDs supplied as strings, handle `MessageId::new` errors before dispatch. Stop audio on a turn or language change. Send `Event::Reset` to clear a turn, including a paused one. Drop the session on exit and keep choices out of logs and storage.
+
+## Other local clients
+
+The [Talk web app](../../apps/web/src/board.rs) calls Rust directly. Separate language packages are planned.
 
 | Client | Integration |
 | --- | --- |
-| Rust | Cargo packages for core and Talk |
 | JavaScript | WebAssembly with wasm-bindgen |
 | Swift, Kotlin and Python | Native libraries with UniFFI |
 | Ruby | Experimental, pending a working consumer |

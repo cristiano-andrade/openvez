@@ -41,6 +41,15 @@ cargo test --workspace --all-features --locked
 cargo test --workspace --doc --locked
 ```
 
+The [Rust example](docs/architecture/sdks.md#use-talk-from-rust) has its own Cargo workspace. Check it separately when changing core or Talk.
+
+```sh
+cargo fmt --manifest-path examples/rust/Cargo.toml -- --check
+cargo fetch --manifest-path examples/rust/Cargo.toml --locked
+cargo clippy --manifest-path examples/rust/Cargo.toml --all-targets --frozen -- -D warnings
+cargo run --manifest-path examples/rust/Cargo.toml --frozen
+```
+
 <details>
 <summary>Check core coverage (80% minimum)</summary>
 

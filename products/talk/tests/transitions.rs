@@ -73,11 +73,14 @@ fn replay_every_step_in_the_canonical_conversations() {
     assert!(!traces.cases.is_empty());
 
     for case in traces.cases {
+        let mut session = talk.start_session();
         let mut state = State::default();
         assert!(!case.steps.is_empty());
         for (index, step) in case.steps.iter().enumerate() {
             let result = talk.transition(state, step.event());
             let at = format!("{} step {}", case.name, index + 1);
+            assert_eq!(session.dispatch(step.event()), result.outcome, "{at}");
+            assert_eq!(session.state(), &result.state, "{at}");
             assert_eq!(describe(&result.state), step.state, "{at}: state");
             let (effect, error) = match result.outcome {
                 Outcome::Silent => (None, None),
@@ -91,6 +94,36 @@ fn replay_every_step_in_the_canonical_conversations() {
             state = result.state;
         }
     }
+}
+
+#[test]
+fn resetting_one_paused_session_leaves_the_other_ready_to_resume() {
+    let talk = MyTurn::load().unwrap();
+    let mut first = talk.start_session();
+    let mut second = talk.start_session();
+
+    assert_eq!(first.dispatch(select("water")), Outcome::Silent);
+    assert_eq!(second.dispatch(select("no")), Outcome::Silent);
+    assert_eq!(second.dispatch(Event::Confirm), Outcome::Silent);
+    for session in [&mut first, &mut second] {
+        assert_eq!(session.dispatch(select("more_time")), Outcome::Silent);
+        assert!(session.state().is_paused());
+    }
+
+    assert_eq!(first.dispatch(Event::Reset), Outcome::Silent);
+    assert_eq!(first.state(), &State::default());
+    assert!(second.state().is_paused());
+    assert_eq!(second.state().phase(), &Phase::Showing(id("no")));
+    assert_eq!(second.dispatch(Event::Resume), Outcome::Silent);
+    assert_eq!(
+        second.dispatch(Event::Play),
+        Outcome::RequestLocalSpeech(id("no"))
+    );
+    assert_eq!(
+        first.dispatch(Event::Play),
+        Outcome::Rejected(InvalidTransition)
+    );
+    assert_eq!(first.state(), &State::default());
 }
 
 fn silent(talk: &MyTurn, state: State, event: Event) -> State {

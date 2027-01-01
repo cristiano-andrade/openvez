@@ -80,7 +80,55 @@ pub struct Transition {
     pub outcome: Outcome,
 }
 
+/// One in-memory conversation. Dropping the session releases its turn.
+pub struct Session {
+    talk: MyTurn,
+    state: State,
+}
+
+impl Session {
+    /// The current turn. Reading it never repeats a speech request.
+    pub fn state(&self) -> &State {
+        &self.state
+    }
+
+    /// Apply one event. A rejection leaves the turn unchanged.
+    /// Handle a speech request once, using a local voice if available.
+    /// Send [`Event::Reset`] to clear the turn, even during a pause.
+    #[must_use = "check for a rejected event or a local speech request"]
+    pub fn dispatch(&mut self, event: Event) -> Outcome {
+        let next = self.talk.transition(std::mem::take(&mut self.state), event);
+        self.state = next.state;
+        next.outcome
+    }
+}
+
 impl MyTurn {
+    /// Start an independent turn using the same validated board and catalogs.
+    ///
+    /// ```
+    /// use openvez_talk::{Event, MyTurn, Outcome, Phase, State, TransitionError};
+    ///
+    /// let talk = MyTurn::load()?;
+    /// let mut session = talk.start_session();
+    /// let id = talk.board().cards()[0].id().clone();
+    /// assert_eq!(session.dispatch(Event::Select(id.clone())), Outcome::Silent);
+    /// assert_eq!(
+    ///     session.dispatch(Event::Play),
+    ///     Outcome::Rejected(TransitionError::InvalidTransition)
+    /// );
+    /// assert_eq!(session.state().phase(), &Phase::Reviewing(id));
+    /// assert_eq!(session.dispatch(Event::Reset), Outcome::Silent);
+    /// assert_eq!(session.state(), &State::default());
+    /// # Ok::<(), openvez_talk::ContentError>(())
+    /// ```
+    pub fn start_session(&self) -> Session {
+        Session {
+            talk: self.clone(),
+            state: State::default(),
+        }
+    }
+
     /// Applies one event without reading a clock, playing audio or saving the turn.
     ///
     /// ```
