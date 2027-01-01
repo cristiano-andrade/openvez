@@ -9,6 +9,9 @@ extern "C" {
     pub fn speak(text: &str, from_partner: bool, language: &str);
     #[wasm_bindgen(js_name = stopReceived)]
     pub fn stop_received();
+    pub fn preview(text: &str, language: &str);
+    #[wasm_bindgen(js_name = stopPreview)]
+    pub fn stop_preview();
     pub fn stop();
 }
 

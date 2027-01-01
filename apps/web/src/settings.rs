@@ -204,7 +204,7 @@ pub fn toolbar(board: Board, library: crate::revisions::Library) -> impl IntoVie
                         </p>
                         <p id="build-revision">{move || build_label(board)}</p>
                     </div>
-                    {crate::revisions::panel(library)}
+                    {crate::revisions::panel(library, expanded)}
                 </Show>
             </div>
         </header>

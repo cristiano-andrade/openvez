@@ -68,9 +68,13 @@ Changes last for this visit unless you choose **Settings → Save on this device
 
 ## Save and recover a personal board
 
-1. Open **Settings → My cards**. Enter a label and a phrase in the language shown. The first card sets the board language.
-2. Choose **Review card**. Check the text, then choose **Save board** or **Cancel**. Anyone using this browser profile can read saved cards.
-3. Find **My cards** below the quick replies. If a turn is in progress, finish it to see the change. Personal cards work offline and have no Send button.
+1. Open **Settings → My cards**. Enter a label and a phrase in the language shown. Choose a symbol by tapping it or using the arrow keys.
+2. Choose **Review card**. Check the picture and phrase. Only **Play message** requests a local voice. Choose **Keep editing**, **Save board** or **Cancel**.
+3. Choose **Back to board** to resume the conversation. Personal cards appear below the quick replies when the current turn ends. They work offline and have no Send button.
+
+Under **Saved cards**, choose **Edit**, **Duplicate** or **Delete card**. A duplicate starts with the original card’s translations and symbol. Review the copy before saving. Deletion requires confirmation. **Cancel** keeps the saved card. After deletion, the recovery copy keeps the card until the next save or reset.
+
+The first card sets the board language. Changing the interface language while editing keeps the draft in its original language. Anyone using this browser profile can read saved cards.
 
 Reopen the same address in the same browser profile. Talk tries the latest save, then the previous valid copy, then the original board. Clearing site data can remove both copies.
 
