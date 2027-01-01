@@ -1,4 +1,4 @@
-use super::{Library, Review, focus, focus_later};
+use super::{Library, Review, focus, focus_later, organizer};
 use crate::{
     speech::{self, Audio},
     symbol,
@@ -16,7 +16,7 @@ impl Library {
         )
     }
 
-    fn change(self, update: impl FnOnce(&mut Draft)) {
+    pub(super) fn change(self, update: impl FnOnce(&mut Draft)) {
         self.notice.set(None);
         self.draft.update(|draft| {
             let draft = draft.get_or_insert_with(|| self.start(Action::Add).expect("new card"));
@@ -84,7 +84,7 @@ impl Library {
             .unwrap_or_else(|| self.board.locale.get())
     }
 
-    fn blocked(self) -> bool {
+    pub(super) fn blocked(self) -> bool {
         matches!(
             self.notice.get(),
             Some("board_conflict" | "board_unavailable")
@@ -133,6 +133,7 @@ fn form(library: Library) -> impl IntoView {
     let Library { board, draft, .. } = library;
     view! {
         <h3 id="card-heading">{move || board.ui(action_key(library.action()))}</h3>
+        {organizer::card_category(library)}
         <div class="card-fields" role="group" aria-labelledby="card-heading">
             <label>{move || format!("{} ({})", board.ui("card_label"), library.language())}
                 <input id="card-label" class="ov-focus" lang=move || library.language() autocomplete="off" spellcheck="false"
@@ -168,6 +169,7 @@ fn saved_cards(library: Library) -> impl IntoView {
         let rows = saved.cards().iter().enumerate().map(|(index, card)| {
             let id = card.id;
             let phrase = saved.phrase(id, &language).expect("validated card");
+            let category = saved.category_label(card.category_id, &language).expect("validated category");
             let actions = [Action::Edit(id), Action::Duplicate(id), Action::Remove(id)]
                 .into_iter().map(|action| {
                     let key = action_key(action);
@@ -183,6 +185,9 @@ fn saved_cards(library: Library) -> impl IntoView {
                     <div lang=phrase.locale.clone()>
                         <strong>{phrase.label.clone()}</strong>
                         <p>{phrase.text.clone()}</p>
+                        {(saved.categories().len() > 1).then(|| view! {
+                            <span lang=category.locale.clone()>{category.label.clone()}</span>
+                        })}
                     </div>
                     <div class="card-actions">{actions}</div>
                 </li>
@@ -221,7 +226,14 @@ fn review(library: Library) -> impl IntoView {
                         <span role="img" aria-label=board.ui(&format!("symbol_{}", card.icon))>
                             {symbol(&card.icon)}
                         </span>
-                        <div lang=card.phrase.locale><strong>{card.phrase.label}</strong><p>{card.phrase.text}</p></div>
+                        <div lang=card.phrase.locale>
+                            <strong>{card.phrase.label}</strong><p>{card.phrase.text}</p>
+                            {card.category_id.and_then(|id| library.saved.with(|saved| {
+                                let saved = saved.as_ref().filter(|b| b.categories().len() > 1)?;
+                                let name = saved.category_label(id, &board.locale.get())?;
+                                Some(view! { <span lang=name.locale.clone()>{name.label.clone()}</span> })
+                            }))}
+                        </div>
                     </div>
                 })}
                 <Show when=removing><p>{move || board.ui("remove_hint")}</p></Show>
@@ -290,14 +302,19 @@ pub fn panel(library: Library, expanded: RwSignal<bool>) -> impl IntoView {
                 </button>
             </div>
             <p>{move || board.ui("board_hint")}</p>
-            <Show when=move || library.review.with(Option::is_none) fallback=move || review(library)>
-                <Show when=move || revision.get().is_some() && !library.blocked()>
-                    {form(library)}
-                    <Show when=move || draft.with(Option::is_none)>
-                        {saved_cards(library)}
-                        <Show when=move || saved.with(Option::is_some) || notice.get()==Some("board_broken")>
-                            <button class="talk-control ov-focus" id="reset-board"
-                                on:click=move |_| library.review(Review::Reset)>{move || board.ui("reset_board")}</button>
+            <Show when=move || !library.organizing() fallback=move || organizer::panel(library)>
+                <Show when=move || library.review.with(Option::is_none) fallback=move || review(library)>
+                    <Show when=move || revision.get().is_some() && !library.blocked()>
+                        <Show when=move || draft.with(Option::is_none)>
+                            {organizer::entry(library)}
+                        </Show>
+                        {form(library)}
+                        <Show when=move || draft.with(Option::is_none)>
+                            {saved_cards(library)}
+                            <Show when=move || saved.with(Option::is_some) || notice.get()==Some("board_broken")>
+                                <button class="talk-control ov-focus" id="reset-board"
+                                    on:click=move |_| library.review(Review::Reset)>{move || board.ui("reset_board")}</button>
+                            </Show>
                         </Show>
                     </Show>
                 </Show>
