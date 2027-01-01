@@ -39,15 +39,20 @@ function show(name,content){
 }
 function detail(n){
   const [,description,example]=textFor(n);
-  show('detail '+id(n),'<div class="picture">'+art(n)+'</div>'+badge(n)+'<h2 class="prod-name" id="modal-title">'+title(n)+'</h2><p>'+description+'</p><div class="example"><strong>'+t.example+'</strong><p>'+example+'</p></div>'+(n?'<button class="btn secondary" id="back">'+t.back+'</button>':'<button class="btn primary" data-demo>'+icon('play')+t.try+'</button>'));
   const board=$('#open-talk');
-  if(n===0&&!board.hidden){
-    const link=board.cloneNode(true);
-    link.removeAttribute('id');
-    const example=body.querySelector('[data-demo]');
-    example.className='btn secondary';
-    example.before(link);
+  let actions='<button class="btn secondary" id="back">'+t.back+'</button>';
+  if(n===0){
+    const demoStyle=board.hidden?'primary':'secondary';
+    actions='<button class="btn '+demoStyle+'" data-demo>'+icon('play')+t.try+'</button>';
+    if(!board.hidden){
+      const link=board.cloneNode(true);
+      link.removeAttribute('id');
+      actions=link.outerHTML+actions;
+    }
   }
+  show('detail '+id(n),'<div class="picture">'+art(n)+'</div>'+badge(n)+
+    '<h2 class="prod-name" id="modal-title">'+title(n)+'</h2><p>'+description+'</p>'+
+    '<div class="example"><strong>'+t.example+'</strong><p>'+example+'</p></div>'+actions);
 }
 function demo(n=-1,confirmed=false){
   if(n===-1 && window.speechSynthesis)window.speechSynthesis.getVoices();
