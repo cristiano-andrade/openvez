@@ -2,12 +2,16 @@
 let socket, token, report;
 let opening, receipt, pending;
 
+function clearReceipt() {
+  clearTimeout(receipt);
+  pending = undefined;
+}
+
 function detach() {
   const previous = socket;
   socket = undefined;
   clearTimeout(opening);
-  clearTimeout(receipt);
-  pending = undefined;
+  clearReceipt();
   previous?.close();
 }
 
@@ -52,8 +56,7 @@ export function connect(command) {
         const message = JSON.parse(data);
         if (message.op === 'lost' ||
             (['ack', 'failed'].includes(message.op) && message.seq === pending)) {
-          clearTimeout(receipt);
-          pending = undefined;
+          clearReceipt();
         }
         if (message.token) {
           token = message.token;
@@ -81,7 +84,11 @@ export function send(command) {
     try {
       socket.send(command);
       const message = JSON.parse(command);
-      if (message.op === 'send') {
+      if (message.op === 'ack') {
+        // Rust only acknowledges accepted frames. A new turn or withdrawal
+        // supersedes any reply still waiting for its own receipt.
+        clearReceipt();
+      } else if (message.op === 'send') {
         // A missing receipt makes delivery uncertain. Never retry on a timer.
         pending = message.frame.seq;
         clearTimeout(receipt);
