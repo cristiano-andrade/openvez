@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "generators": {
+    "uniffi-bindgen": "0.33.0",
+    "wasm-bindgen": "0.2.132"
+  },
+  "targets": [
+    { "name": "swift", "generator": "uniffi-bindgen", "support": "supported" },
+    { "name": "kotlin", "generator": "uniffi-bindgen", "support": "supported" },
+    { "name": "python", "generator": "uniffi-bindgen", "support": "supported" },
+    { "name": "ruby", "generator": "uniffi-bindgen", "support": "experimental" },
+    { "name": "javascript", "generator": "wasm-bindgen", "support": "supported" }
+  ],
+  "unverified": ["iOS", "macOS", "Android", "Kotlin/Native"]
+}
