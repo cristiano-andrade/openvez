@@ -5,6 +5,7 @@ use wasm_bindgen::prelude::*;
 extern "C" {
     #[wasm_bindgen(js_name = watchSpeech)]
     fn watch_speech(report: JsValue);
+    pub fn refresh();
     pub fn speak(text: &str, from_partner: bool, language: &str);
     #[wasm_bindgen(js_name = stopReceived)]
     pub fn stop_received();

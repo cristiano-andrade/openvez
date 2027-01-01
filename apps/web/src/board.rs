@@ -54,6 +54,7 @@ impl Board {
             let locale = resolve_locale(talk, language, browser.as_deref());
             if locale != self.locale.get_untracked() {
                 speech::stop();
+                speech::refresh();
                 self.locale.set(locale.to_owned());
                 self.feedback.set(self.summary());
             }

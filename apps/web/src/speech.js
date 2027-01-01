@@ -17,7 +17,7 @@ function localVoice(requested) {
 }
 
 // A personal phrase may fall back to a different language than the controls.
-function refresh(failed) {
+export function refresh(failed) {
   report(failed !== 'en' && !!localVoice('en'),
     failed !== 'pt-BR' && !!localVoice('pt-BR'), !!active);
 }
