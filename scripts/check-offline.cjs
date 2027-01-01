@@ -12,7 +12,7 @@ const checkSession = require('./check-session.cjs');
 const pt = require('../docs/architecture/examples/pt-BR.json');
 const en = require('../docs/architecture/examples/en.json');
 
-const dir = join(__dirname, '../apps/web/dist');
+const dir = process.env.OPENVEZ_DIST || join(__dirname, '../apps/web/dist');
 const types = {
   '.html': 'text/html', '.js': 'text/javascript', '.wasm': 'application/wasm',
   '.css': 'text/css', '.svg': 'image/svg+xml', '.ttf': 'font/ttf',

@@ -2,6 +2,12 @@
 
 My Turn runs in the browser. [Leptos](src/main.rs) displays the board and [sends events](src/board.rs) to the same [Rust conversation](../../products/talk/src/transition.rs) used in the native tests. Choices stay in memory and clear when you leave.
 
+## Use a static download
+
+With the ZIP and its matching `.sha256` file in the same folder, verify the download before extracting it. Use the checksum from the trusted release. On Linux, run `sha256sum -c NAME.zip.sha256` with the actual file name. On macOS use `shasum -a 256 -c NAME.zip.sha256`. Stop if verification fails.
+
+Extract into an empty folder and follow [the included instructions](SERVE.md). Only `site/` needs a web server. No Rust installation is needed to run the download.
+
 ## Run locally
 
 Install [rustup](https://rustup.rs/), [Trunk 0.22.3](https://github.com/trunk-rs/trunk/releases/tag/v0.22.3) and Node.js 22 or newer. Run these commands from the repository root. The first build downloads dependencies, wasm-bindgen and wasm-opt.
@@ -15,6 +21,19 @@ python3 -m http.server 3001 --bind 127.0.0.1 --directory apps/web/dist
 Open [localhost:3001](http://127.0.0.1:3001/). Select English, then **Listen to music** and **That’s not it**. Choose **Drink water**, ask for **More time** and switch to Portuguese. Resume and confirm. The board should display “Quero beber água.”
 
 For [two devices](../session-host/README.md), run the session host in place of the static server. You can keep using the board if the connection drops.
+
+## Build and verify a download
+
+Start with a clean Git checkout, Python 3.9+ and the [local build tools](#run-locally). Use the same pinned tools as [CI](../../.github/workflows/ci.yml). Once the dependencies are cached, packaging works offline.
+
+```sh
+cargo fetch --locked
+python3 apps/web/package_talk.py
+```
+
+The ZIP and checksum appear in `target/talk/`. The default version is `0.5.0-dev`. Use `--version` to label an approved build. The name includes the commit prefix and `REVISION` contains the full commit ID. Packaging never creates a tag or publishes files.
+
+With the [browser test dependencies](#run-the-browser-checks) on `NODE_PATH`, run `python3 apps/web/test_package.py`. It rebuilds the default package, compares the ZIP bytes, tests a cold start under `/talk/` from the extracted site and checks rejection of missing and modified assets. Compare builds on the same platform with matching compiler, Trunk, wasm-bindgen, wasm-opt, Python and zlib versions.
 
 ## Install on a phone
 
