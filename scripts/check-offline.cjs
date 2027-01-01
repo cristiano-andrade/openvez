@@ -160,6 +160,7 @@ async function main() {
     const app = await profile.browser().newBrowserCDPSession();
     const manifestId = manifest.id;
     await app.send('PWA.install', { manifestId, installUrlOrBundleUrl: scope });
+    await app.send('PWA.changeAppUserSettings', { manifestId, displayMode: 'standalone' });
     await page.evaluate(() => fetch('./api').then(response => response.json()));
     assert.ok(requests.includes('/talk/api'));
     const original = await checkCache(page, scope);
@@ -174,6 +175,8 @@ async function main() {
     ]);
     await page.getByText(pt.ui.offline_ready).waitFor();
     assert.equal(page.url(), scope);
+    assert.ok(await page.evaluate(() =>
+      !navigator.onLine && matchMedia('(display-mode: standalone)').matches));
     await checkInstall(page, scope);
     await checkRevision(page, pt, revision);
     await page.selectOption('#language', 'en');
