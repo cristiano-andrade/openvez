@@ -20,7 +20,7 @@ cargo fetch --locked
 
 For Swift, put `swiftc` on your path. For Kotlin, install Java 21, curl and unzip, then run [`bindings/uniffi/fetch-kotlin.sh`](fetch-kotlin.sh) once while online. It verifies the compiler and JARs. Only the example uses Gson to read test data.
 
-[Each check](check.sh) generates bindings from `libopenvez_uniffi.so`, installs them in a temporary directory and runs a separate client. Expect four [conversations](../../docs/architecture/examples/transitions.json), 22 steps and session checks. The temporary installation is removed on exit. Regenerate the bindings whenever the Rust library changes.
+[Each check](check.sh) runs [the SDK task](../README.md) for one language. It builds a local package from `libopenvez_uniffi.so` and tests a separate client in a temporary directory. Expect four [conversations](../../docs/architecture/examples/transitions.json), 22 steps and session checks.
 
 These checks cover Linux. iOS, macOS, Android and Kotlin/Native packages remain unverified.
 

@@ -25,7 +25,7 @@ For IDs supplied as strings, handle `MessageId::new` errors before dispatch. Sto
 
 ## Other local clients
 
-The [Talk web app](../../apps/web/src/board.rs) calls Rust directly. The [UniFFI examples](../../bindings/uniffi/README.md) load the same Rust session from a local library.
+The [Talk web app](../../apps/web/src/board.rs) calls Rust directly. The [SDK checks](../../bindings/README.md) run the same conversations through installed UniFFI and WebAssembly packages.
 
 | Client | Integration |
 | --- | --- |
