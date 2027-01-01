@@ -42,6 +42,8 @@ jobs:
           export NODE_PATH="$RUNNER_TEMP/controls/node_modules"
           node scripts/check-controls.cjs
           node scripts/check-offline.cjs
+          cargo build -p openvez-session-host --locked
+          node scripts/check-pair.cjs
 
   rust:
     runs-on: ubuntu-latest

@@ -7,7 +7,9 @@ extern "C" {
     fn watch_speech(locale: &str, report: JsValue);
     #[wasm_bindgen(js_name = setLanguage)]
     pub fn set_language(locale: &str);
-    pub fn speak(text: &str);
+    pub fn speak(text: &str, from_partner: bool);
+    #[wasm_bindgen(js_name = stopReceived)]
+    pub fn stop_received();
     pub fn stop();
 }
 

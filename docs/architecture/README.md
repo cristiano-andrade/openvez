@@ -23,15 +23,16 @@ For example, changing how a board is validated belongs in Core. Enforcing an org
 
 - **Local use.** Opening a board, choosing a card and requesting speech work offline after setup. An expired subscription or service outage must leave the local board usable.
 - **Optional sharing.** A person explicitly chooses a destination and authorizes sharing a board configuration. Use the [board API](sdks.md#optional-http-api) for self-hosted or managed access. Never fall back to Cloud automatically. On a revision conflict, preserve the local copy for comparison.
-- **Conversation privacy.** A board describes available cards. Which card a person chose stays on the device. Exclude drafts, choices, confirmed messages and audio from synchronization, backups and telemetry. Follow the [local privacy decision](decisions/0002-local-first.md) before expanding the scope.
+- **Conversation privacy.** Selecting or confirming a card keeps the choice on the device. In a [paired session](decisions/0002-local-first.md#optional-exchange-with-one-partner), only an explicit send shares the confirmed phrase ID with the partner. Exclude drafts, choices, confirmed messages and audio from synchronization, backups and telemetry.
 
 ## Components
 
 | Component | Responsibility |
 | --- | --- |
-| [`openvez-core`](../../crates/openvez-core/src/lib.rs) | Validate IDs and board definitions. Return typed errors without the input. |
+| [`openvez-core`](../../crates/openvez-core/src/lib.rs) | Validate IDs and board definitions. Enforce roles and track consent and receipts in a paired session. |
 | [`openvez-talk`](../../products/talk/src/lib.rs) | Load My Turn, resolve icons and translations, and apply conversation events. |
 | [`openvez-web`](../../apps/web/README.md) | Render the Talk state with Leptos and WebAssembly. Handle language and focus in the browser. Build with Trunk. |
+| [`openvez-session-host`](../../apps/session-host/README.md) | Serve two clients and relay authorized events in memory. [Add a product](../../apps/session-host/README.md#add-a-product) with its own permissions. |
 
 Keep core and Talk independent of the browser, clocks, network and storage. See [why we share Rust code](decisions/0001-rust-workspace.md) and [what stays on the device](decisions/0002-local-first.md).
 
@@ -70,6 +71,8 @@ Give each choice one focus stop. Keep the bundled board available if a replaceme
 | Unknown ID or invalid event | Return `unknown_message` or `invalid_transition`. Keep the state and request no speech. |
 
 Stop playback on **Stop**, any state change or a hidden page. Keep choices in memory only. Clear the session on exit and when restoring a page from browser history. Exclude choices from URLs, logs, analytics, crash reports and sync.
+
+The [optional two-device exchange](decisions/0002-local-first.md#optional-exchange-with-one-partner) has its own state. Only the speaker can share a confirmed choice or withdraw a sent turn. A partner can reply to that turn. Neither side can change the other’s board.
 
 ## Offline use
 

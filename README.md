@@ -8,6 +8,8 @@ OpenVez builds open-source tools for communication, inclusive education and ever
 
 [Build the web app](apps/web/README.md#run-locally) and open it once with a connection. Wait for **The board is ready to use offline**, then close the tab, disconnect and reopen the same address. Messages stay in memory. Audio needs a compatible local voice.
 
+To [try two devices](apps/session-host/README.md), pair with someone you trust. You choose when to send a confirmed phrase. The other person sees it in their language and can reply.
+
 ## Community and Cloud
 
 You can build and run OpenVez without a Cloud account. This public repository includes the apps and shared Rust code. The planned self-hosted board API will stay here too. The optional managed service will live in a separate private repository. See [how Community and Cloud work together](docs/architecture/README.md#openvez-community-and-cloud).

@@ -170,7 +170,7 @@ async function checkKeyboard(page, catalog) {
   assert.equal(property(live[0], 'atomic'), true);
   assert.deepEqual(initial.filter(node => node.role.value === 'image').map(node => node.name.value), ['OpenVez']);
 
-  const order = ['language', 'large', 'contrast', 'settings', 'music', 'photos', 'water', 'rest',
+  const order = ['language', 'large', 'contrast', 'settings', 'pair', 'music', 'photos', 'water', 'rest',
     'yes', 'no', 'something_else', 'more_time'];
   const status = page.getByRole('status');
   async function at(id, heading) {
@@ -307,6 +307,7 @@ async function checkBoard(browser, catalog, forced) {
   await checkLayout(page, 320);
   await page.focus('#settings');
   await page.keyboard.press('Space');
+  await tabTo('#pair');
   await tabTo('#choice-music');
   await page.keyboard.press('Space');
   await page.locator('#turn:focus').waitFor();

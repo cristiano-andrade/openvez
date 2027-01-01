@@ -51,7 +51,7 @@ module.exports = async function checkSession(browser, scope, files, checkCache) 
     page.on('pageerror', error => logs.push(error.name));
 
     // Start at the first focus stop and use only Tab, Space and Enter.
-    for (let i = 0; i < 7; i++) await page.keyboard.press('Tab');
+    for (let i = 0; i < 8; i++) await page.keyboard.press('Tab');
     assert.equal(await page.getAttribute(':focus-visible', 'id'), 'choice-water');
     await page.keyboard.press('Space');
     await page.keyboard.press('Tab');
