@@ -84,7 +84,9 @@ Reopen the same address in the same browser profile. Talk tries the latest save,
 
 If a save fails, the previous board stays intact. Free up space if needed and retry. If another tab saved first, copy your draft before choosing **Discard draft and reload board**.
 
-To erase personal cards, choose **Restore original board → Delete personal cards**. This also erases the recovery copy. It keeps display settings and the current turn.
+To erase personal cards and the recovery copy, choose **Restore original board → Delete personal cards**. Display settings stay in place.
+
+Saving or restoring a board leaves the current message intact, even during a pause. When you correct or clear the message, focus follows the card to its new position. If the card is gone, focus moves to **No**. You still choose whether to select it.
 
 ## Check keyboard and screen reader access
 

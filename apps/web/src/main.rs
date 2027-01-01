@@ -30,9 +30,10 @@ fn main() {
 }
 
 fn app(talk: MyTurn) -> impl IntoView {
-    let board = Board::new(talk);
+    let saved = RwSignal::new(None);
+    let board = Board::new(talk, saved.read_only());
     let sharing = Sharing::new(board);
-    let library = revisions::Library::new(board);
+    let library = revisions::Library::new(board, saved);
     // Only the combined Pages build has a portal one directory above Talk.
     let portal = document()
         .document_element()

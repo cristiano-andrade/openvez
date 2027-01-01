@@ -7,7 +7,7 @@ use organizer::Mode;
 use crate::{Board, board::focus, speech};
 use leptos::prelude::*;
 use openvez_core::editable::EditableBoard;
-use openvez_talk::{State, editor::Draft, personal_key};
+use openvez_talk::{editor::Draft, personal_key};
 use std::sync::Arc;
 use wasm_bindgen::prelude::*;
 use wasm_bindgen_futures::spawn_local;
@@ -55,10 +55,10 @@ pub struct Library {
 }
 
 impl Library {
-    pub fn new(board: Board) -> Self {
+    pub fn new(board: Board, saved: RwSignal<Option<Content>>) -> Self {
         let library = Self {
             board,
-            saved: RwSignal::new(None),
+            saved,
             undo: RwSignal::new(None),
             mode: RwSignal::new(Mode::Cards),
             revision: RwSignal::new(None),
@@ -67,15 +67,6 @@ impl Library {
             draft: RwSignal::new(None),
             review: RwSignal::new(None),
         };
-        // A late load or commit cannot change the meaning of a choice in progress.
-        Effect::new(move |_| {
-            let saved = library.saved.get();
-            if board.state.with(|s| s == &State::default())
-                && board.personal.get_untracked() != saved
-            {
-                board.personal.set(saved);
-            }
-        });
         library.reload();
         let exit = window_event_listener_untyped("pagehide", move |_| library.discard());
         on_cleanup(move || exit.remove());
