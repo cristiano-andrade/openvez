@@ -93,6 +93,12 @@ async function exercise(browser, portal, catalog, blocked) {
   assert.equal(await link.evaluate(el => el.href), scope);
   await page.click('#catalog [data-product="0"]');
   assert.equal(await page.locator('dialog a').evaluate(el => el.href), scope);
+  // Both demo buttons need readable text from the first frame of the dialog.
+  assert.ok(await page.locator('dialog [data-demo]').evaluate(button => {
+    const hero = getComputedStyle(document.querySelector('.hero [data-demo]'));
+    const dialog = getComputedStyle(button);
+    return dialog.backgroundColor === hero.backgroundColor && dialog.color === hero.color;
+  }));
   await page.click('dialog [data-demo]');
   await page.locator('dialog [data-choice="0"]').waitFor();
   await page.keyboard.press('Escape');
