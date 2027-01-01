@@ -26,6 +26,9 @@ function build(dir) {
   const index = join(dir, 'index.html');
   // Keep the revision with the cached page, even while an update is waiting.
   const html = readFileSync(index, 'utf8')
+    // Trunk emits the Wasm snippets in arbitrary order. Sort only adjacent hints.
+    .replace(/(?:<link rel="modulepreload"[^>]*>){2,}/g,
+      group => group.match(/<link[^>]*>/g).sort().join(''))
     .replace('<html ', `<html data-ov-revision="${revision()}" `)
     .replace('</head>', '<link rel="manifest" href="./manifest.webmanifest"></head>');
   writeFileSync(index, html);
