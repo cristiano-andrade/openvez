@@ -16,6 +16,15 @@ Open [localhost:3001](http://127.0.0.1:3001/). Select English, then **Listen to 
 
 For [two devices](../session-host/README.md), run the session host in place of the static server. You can keep using the board if the connection drops.
 
+## Install on a phone
+
+Open the production board over HTTPS. Use the full board address, including its trailing slash. The portal demo runs separately.
+
+- **Android with Chrome** — Open the browser menu, choose **Add to Home screen**, then **Install** if offered.
+- **iPhone or iPad with Safari** — Open **Share**, choose **Add to Home Screen**, enable **Open as Web App** if shown, then select **Add**.
+
+Launch **OpenVez Talk** from its icon while connected. Wait for the [offline notice](#reopen-offline) in the installed app. Close it, turn off the connection and tap the icon again. Check that the board opens with an empty turn. A home screen shortcut alone does not guarantee offline access.
+
 ## Reopen offline
 
 1. Visit the production build over HTTPS or localhost with a connection. Wait for **The board is ready to use offline** below the choices.
@@ -84,10 +93,20 @@ The [test](../../scripts/check-controls.cjs) compares the board with the [Rust e
 
 The same command [checks IndexedDB](../../scripts/check-preferences.cjs) before and after a turn, reload and reset. It also [simulates speech](../../scripts/check-speech.cjs) to check cancellation, missing voices and playback errors.
 
-The [offline test](../../scripts/check-offline.cjs) starts a loopback server. It checks a fresh install, a cold start without a connection, a missing update file and recovery after cache eviction. The [session checks](../../scripts/check-session.cjs) inspect requests, console output, storage and browser history during keyboard and simulated touch input.
+The [offline test](../../scripts/check-offline.cjs) checks Chromium installability under a subdirectory, decodes the home screen icons offline and tests recovery after an incomplete update or cache eviction. The [session checks](../../scripts/check-session.cjs) inspect requests, console output, storage and browser history during keyboard and simulated touch input.
 
 The [two-client test](../../scripts/check-pair.cjs) starts the Rust host on loopback. It reads the generated QR through a simulated camera, retries with a manual code, and checks what each browser sends, displays and retains.
 
 ## Assets
 
 Load [tokens.css](../../docs/brand/tokens.css) before `controls.css`. It supplies the palette, focus ring and local [Nunito](../../docs/brand/fonts/LICENSE-Nunito.txt) and [DM Sans](../../docs/brand/fonts/LICENSE-DMSans.txt) fonts under the SIL Open Font License. The [OpenVez artwork](../../README.md#license) retains its separate terms.
+
+To refresh the checked-in icons, run this from the repository root with Inkscape 1.4. The 76-unit mark has 19 units of clear space on each side. Leave the corners square so the device can apply its own mask.
+
+```sh
+for size in 180 192 512; do
+  inkscape docs/brand/assets/mark.svg --export-area=-19:-19:95:95 \
+    --export-width="$size" --export-background=white --export-background-opacity=1 \
+    --export-png-color-mode=RGB_8 --export-filename="apps/web/icons/talk-$size.png"
+done
+```

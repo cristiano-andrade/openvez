@@ -15,6 +15,7 @@ async function complete() {
     if (url.endsWith('.html') && type !== 'text/html') return false;
     if (url.endsWith('.css') && type !== 'text/css') return false;
     if (url.endsWith('.wasm') && type !== 'application/wasm') return false;
+    if (url.endsWith('.png') && type !== 'image/png') return false;
     const digest = await crypto.subtle.digest('SHA-256', await response.arrayBuffer());
     if ('sha256-' + btoa(String.fromCharCode(...new Uint8Array(digest))) !== integrity) return false;
   }

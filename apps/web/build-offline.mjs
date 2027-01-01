@@ -34,6 +34,7 @@ function build(dir) {
   // The board, catalogs and symbols are compiled into Wasm and HTML.
   const files = new Set([
     'index.html', 'manifest.webmanifest', 'openvez.svg', 'mark.svg',
+    'icons/talk-180.png', 'icons/talk-192.png', 'icons/talk-512.png',
     'fonts/nunito-bold.ttf', 'fonts/DMSans_400Regular.ttf', 'fonts/DMSans_700Bold.ttf'
   ]);
   for (const [, path] of html.matchAll(/href="\.\/([^"]+)"/g)) {
