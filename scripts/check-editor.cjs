@@ -8,7 +8,7 @@ async function checkLayout(page) {
   const issues = await page.locator('.library').evaluate(section => {
     const problems = [];
     if (document.documentElement.scrollWidth > innerWidth) problems.push('horizontal scroll');
-    for (const el of section.querySelectorAll('button, .symbol-option, .card-fields input, .card-fields select')) {
+    for (const el of section.querySelectorAll('button, .symbol-option, .picture-picker, .card-fields input, .card-fields select')) {
       const box = el.getBoundingClientRect();
       if (box.width < 48 || box.height < 48 || box.right > innerWidth || box.left < 0 ||
           el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) {
@@ -54,6 +54,8 @@ module.exports = async function checkEditor(browser, scope) {
     const moon = page.getByRole('radio', { name: ui.symbol_moon, checked: true });
     await moon.waitFor();
     assert.ok(await moon.evaluate(el => el === document.activeElement));
+    await press('Tab');
+    await focus('card-picture');
     await press('Tab');
     await focus('review-board');
     await press('Enter');

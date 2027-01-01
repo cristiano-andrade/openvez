@@ -72,7 +72,7 @@ Changes last for this visit unless you choose **Settings → Save on this device
 2. Choose **Review card**. Check the picture and phrase. Only **Play message** requests a local voice. Choose **Keep editing**, **Save board** or **Cancel**.
 3. Choose **Back to board** to resume the conversation. Personal cards appear below the quick replies when the current turn ends. They work offline and have no Send button.
 
-Under **Saved cards**, choose **Edit**, **Duplicate** or **Delete card**. A duplicate starts with the original card’s translations and symbol. Review the copy before saving. Deletion requires confirmation. **Cancel** keeps the saved card.
+Under **Saved cards**, choose **Edit**, **Duplicate** or **Delete card**. A duplicate starts with the original translations, symbol and picture. Review the copy before saving. Deletion requires confirmation. **Cancel** keeps the saved card.
 
 Choose **Organize cards** to create or rename a category. To move a card, choose **Move**, select its destination and position, then choose **Review changes → Save board**. Empty categories stay in the editor.
 
@@ -87,6 +87,14 @@ If a save fails, the previous board stays intact. Free up space if needed and re
 To erase personal cards and the recovery copy, choose **Restore original board → Delete personal cards**. Display settings stay in place.
 
 Saving or restoring a board leaves the current message intact, even during a pause. When you correct or clear the message, focus follows the card to its new position. If the card is gone, focus moves to **No**. You still choose whether to select it.
+
+### Add a picture
+
+Select **Choose a picture** below the symbols. Pick a still JPEG or PNG from your device (up to 8 MiB, 16 megapixels and 8192 pixels per side). Review the card and save. The label stays visible. If the picture cannot load, the card shows its symbol.
+
+Talk saves a smaller copy in this browser. Anyone using the same profile can see it. Talk never uploads the picture or sends it to a paired device.
+
+To change it, choose **Edit → Replace picture** or **Remove picture**. After saving a removal, **Organize cards → Undo deletion** can restore the picture until you save again. Restoring the original board clears both copies.
 
 ## Check keyboard and screen reader access
 
@@ -137,6 +145,8 @@ NODE_PATH="$tools_dir/node_modules" node scripts/check-pair.cjs
 The [test](../../scripts/check-controls.cjs) compares the board with the [Rust examples](../../docs/architecture/examples/transitions.json) after disconnecting the network. It checks focus and names in Chrome’s accessibility tree, including one- and two-column layouts. It also covers contrast, target sizes, forced colors, reduced motion, 200% text, system fonts and a blocked WebAssembly download.
 
 The same command [checks display settings](../../scripts/check-preferences.cjs) and [simulates speech](../../scripts/check-speech.cjs). The [board revision tests](../../scripts/check-revisions.cjs) run with the offline test and cover conflicting tabs, interrupted writes, unavailable storage, quota errors and damaged data.
+
+The [picture tests](../../scripts/check-pictures.cjs) use synthetic photos to check orientation, metadata removal, cancellation and recovery offline.
 
 The [offline test](../../scripts/check-offline.cjs) installs Talk in a temporary Chromium profile, launches it with the server disconnected, decodes the home screen icons offline and tests recovery after an incomplete update or cache eviction. The [category checks](../../scripts/check-categories.cjs) cover reordering and undo after an offline reload at 200% text size. The [session checks](../../scripts/check-session.cjs) inspect requests, console output, storage and browser history during keyboard and simulated touch input.
 

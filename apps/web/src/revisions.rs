@@ -1,14 +1,16 @@
 //! Only a reviewed, validated document crosses the storage boundary.
+mod content;
 mod editor;
 mod organizer;
+mod pictures;
+pub(crate) use content::Content;
 pub use editor::panel;
 use organizer::Mode;
+pub(crate) use pictures::visual;
 
 use crate::{Board, board::focus, speech};
 use leptos::prelude::*;
-use openvez_core::editable::EditableBoard;
 use openvez_talk::{editor::Draft, personal_key};
-use std::sync::Arc;
 use wasm_bindgen::prelude::*;
 use wasm_bindgen_futures::spawn_local;
 
@@ -33,8 +35,6 @@ extern "C" {
     ) -> Result<f64, JsValue>;
 }
 
-type Content = Arc<EditableBoard>;
-
 #[derive(Clone)]
 enum Review {
     Change(Content),
@@ -51,6 +51,7 @@ pub struct Library {
     busy: RwSignal<bool>,
     notice: RwSignal<Option<&'static str>>,
     draft: RwSignal<Option<Draft>>,
+    attachment: pictures::Attachment,
     review: RwSignal<Option<Review>>,
 }
 
@@ -65,6 +66,7 @@ impl Library {
             busy: RwSignal::new(false),
             notice: RwSignal::new(None),
             draft: RwSignal::new(None),
+            attachment: pictures::Attachment::new(),
             review: RwSignal::new(None),
         };
         library.reload();
@@ -76,6 +78,7 @@ impl Library {
     fn discard(self) {
         self.review.set(None);
         self.draft.set(None);
+        self.attachment.set(None);
         self.mode.set(Mode::Cards);
         speech::stop_preview();
     }
@@ -86,6 +89,7 @@ impl Library {
             saved.as_ref().is_some_and(|current| {
                 old.categories().len() > current.categories().len()
                     || old.cards().len() > current.cards().len()
+                    || current.lost_picture(old)
             })
         });
         self.undo.set(undo);
@@ -105,11 +109,9 @@ impl Library {
                 return;
             };
             let parse = |json: &str| {
-                self.board.talk.with_value(|talk| {
-                    EditableBoard::from_json(json, talk.board())
-                        .ok()
-                        .map(Arc::new)
-                })
+                self.board
+                    .talk
+                    .with_value(|talk| Content::decode(json, talk.board()))
             };
             let previous = rows.previous().as_deref().and_then(parse);
             let (saved, status) = match rows.latest() {
@@ -149,13 +151,11 @@ impl Library {
             Review::Change(board) => Some(board),
             Review::Reset => None,
         };
-        let encode =
-            |content: &Content| serde_json::to_string(content).expect("validated document");
-        let previous = self.saved.get_untracked().as_ref().map(encode);
+        let previous = self.saved.get_untracked().as_ref().map(Content::encode);
         speech::stop_preview();
         self.busy.set(true);
         spawn_local(async move {
-            let result = save(expected, next.as_ref().map(encode), previous).await;
+            let result = save(expected, next.as_ref().map(Content::encode), previous).await;
             self.busy.set(false);
             let status = match result {
                 Ok(0.0) => "board_conflict",
@@ -218,7 +218,14 @@ pub fn cards(board: Board) -> impl IntoView {
                     .peekable();
                 cards.peek()?;
                 let tiles = cards
-                    .map(|card| crate::choice(board, &personal_key(card.id), &card.icon, false))
+                    .map(|card| {
+                        crate::choice(
+                            board,
+                            &personal_key(card.id),
+                            visual(&card.icon, content.picture(card.id)),
+                            false,
+                        )
+                    })
                     .collect_view();
                 let title = format!("category-{}", category.id);
                 Some(view! {
