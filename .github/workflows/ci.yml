@@ -103,3 +103,9 @@ jobs:
           export JAVA_HOME="$JAVA_HOME_21_X64"
           export PATH="$JAVA_HOME/bin:$PATH"
           bindings/uniffi/check.sh kotlin
+      - name: Run the Python client in a clean virtual environment
+        run: bindings/uniffi/check.sh python
+      - name: Run the experimental Ruby client with isolated gems
+        run: |
+          bindings/uniffi/fetch-ruby.sh
+          bindings/uniffi/check.sh ruby

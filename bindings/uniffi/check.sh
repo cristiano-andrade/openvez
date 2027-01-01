@@ -4,8 +4,8 @@ cd "$(dirname "$0")/../.."
 
 language=${1:-}
 case "$language" in
-    swift|kotlin) ;;
-    *) echo "Usage: $0 swift|kotlin" >&2; exit 2 ;;
+    swift|kotlin|python|ruby) ;;
+    *) echo "Usage: $0 swift|kotlin|python|ruby" >&2; exit 2 ;;
 esac
 
 if [[ $(uniffi-bindgen --version) != "uniffi-bindgen 0.33.0" ]]; then
@@ -18,6 +18,7 @@ trap 'rm -rf -- "$stage"' EXIT
 sdk="$stage/sdk"
 src="$stage/generated"
 traces="$PWD/docs/architecture/examples/transitions.json"
+examples="$PWD/examples"
 mkdir "$sdk" "$src"
 
 cargo build --frozen -p openvez-uniffi
@@ -36,7 +37,7 @@ if [[ $language == swift ]]; then
         examples/swift/main.swift -o "$stage/client"
     cd "$stage"
     LD_LIBRARY_PATH="$sdk" ./client "$traces"
-else
+elif [[ $language == kotlin ]]; then
     tools=$(realpath "${CARGO_TARGET_DIR:-target}/uniffi-tools")
     compiler="$tools/kotlinc/bin/kotlinc"
     "$compiler" -version
@@ -47,4 +48,24 @@ else
     "$compiler" -classpath "$deps" examples/kotlin/Main.kt -include-runtime -d "$stage/client.jar"
     cd "$stage"
     java -Djna.library.path="$sdk" -cp "client.jar:$deps" MainKt "$traces"
+elif [[ $language == python ]]; then
+    python3 -m venv --without-pip "$stage/venv"
+    python="$stage/venv/bin/python"
+    "$python" --version
+    site=$("$python" -I -c 'import sysconfig; print(sysconfig.get_path("platlib"))')
+    package="$site/openvez_talk"
+    mkdir "$package"
+    install -m 644 "$src/openvez_uniffi.py" "$package/__init__.py"
+    install -m 755 "$sdk/libopenvez_uniffi.so" "$package"
+    cd "$stage"
+    "$python" -I "$examples/python/main.py" "$traces"
+else
+    export GEM_HOME="$stage/gems" GEM_PATH="$stage/gems"
+    ruby --version
+    ruby -S gem install --norc --local --no-document \
+        "${CARGO_TARGET_DIR:-target}/uniffi-tools/ffi-1.17.4-x86_64-linux-gnu.gem"
+    install -m 644 "$src/openvez_uniffi.rb" "$sdk"
+    cd "$stage"
+    LD_LIBRARY_PATH="$sdk${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
+        ruby -I "$sdk" "$examples/ruby/main.rb" "$traces"
 fi
