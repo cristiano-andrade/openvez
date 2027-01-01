@@ -2,11 +2,13 @@
 
 OpenVez builds open-source tools for communication, inclusive education and everyday independence. **My Turn**, the first OpenVez Talk prototype, lets you pick a picture, check the sentence and show it to someone. You decide whether to play it aloud.
 
-[Try the portal demo](https://cristiano-andrade.github.io/openvez/) · [Run Talk offline](apps/web/README.md#run-locally) · [Contribute](CONTRIBUTING.md) · [Roadmap](https://github.com/cristiano-andrade/openvez/milestones)
+[Open Talk](https://cristiano-andrade.github.io/openvez/talk/) · [Download Talk](https://github.com/cristiano-andrade/openvez/releases) · [Try the portal demo](https://cristiano-andrade.github.io/openvez/) · [Contribute](CONTRIBUTING.md) · [Roadmap](https://github.com/cristiano-andrade/openvez/milestones)
 
 ## Use Talk offline
 
-[Build the web app](apps/web/README.md#run-locally) and open it once with a connection. Wait for **The board is ready to use offline**, then close the tab, disconnect and reopen the same address. Messages stay in memory. Audio needs a compatible local voice.
+[Open the board](https://cristiano-andrade.github.io/openvez/talk/) or [install it on your phone](apps/web/README.md#install-on-a-phone) while connected. Wait for **The board is ready to use offline**, then close the tab, disconnect and reopen the same address. Messages stay in memory. Audio needs a compatible local voice.
+
+To host the board yourself, [verify the ZIP](apps/web/README.md#use-a-static-download) or [build it from source](apps/web/README.md#run-locally).
 
 To [try two devices](apps/session-host/README.md), pair with someone you trust. You choose when to send a confirmed phrase. The other person sees it in their language and can reply.
 

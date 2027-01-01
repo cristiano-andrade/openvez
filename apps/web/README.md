@@ -4,9 +4,13 @@ My Turn runs in the browser. [Leptos](src/main.rs) displays the board and [sends
 
 ## Use a static download
 
-With the ZIP and its matching `.sha256` file in the same folder, verify the download before extracting it. Use the checksum from the trusted release. On Linux, run `sha256sum -c NAME.zip.sha256` with the actual file name. On macOS use `shasum -a 256 -c NAME.zip.sha256`. Stop if verification fails.
+Open [GitHub Releases](https://github.com/cristiano-andrade/openvez/releases). Under **Assets**, save the ZIP whose name starts with `openvez-talk-` and its matching `.sha256` file in the same folder. The automatic source archives require a build.
 
-Extract into an empty folder and follow [the included instructions](SERVE.md). Only `site/` needs a web server. No Rust installation is needed to run the download.
+Before extracting the ZIP, check the digest against the release notes. On Linux, run `sha256sum -c NAME.zip.sha256` with the actual file name. On macOS use `shasum -a 256 -c NAME.zip.sha256`. Stop if verification fails.
+
+Extract into an empty folder and follow [the included instructions](SERVE.md). Only `site/` needs a web server. No Rust installation is needed to run the download. Use a separate origin for each installation. Chromium resolves the app ID to the origin root even when the board runs in a subdirectory.
+
+To upgrade a hosted copy, keep the previous `site/` and replace the whole directory at once. If the update fails, restore the previous copy at the same address. Close all Talk windows, reopen online and compare **Settings → Talk build** with the start of `REVISION`. Check that the board reopens offline.
 
 ## Run locally
 
@@ -33,7 +37,7 @@ python3 apps/web/package_talk.py
 
 The ZIP and checksum appear in `target/talk/`. The default version is `0.5.0-dev`. Use `--version` to label an approved build. The name includes the commit prefix and `REVISION` contains the full commit ID. Packaging never creates a tag or publishes files.
 
-With the [browser test dependencies](#run-the-browser-checks) on `NODE_PATH`, run `python3 apps/web/test_package.py`. It rebuilds the default package, compares the ZIP bytes, tests a cold start under `/talk/` from the extracted site and checks rejection of missing and modified assets. Compare builds on the same platform with matching compiler, Trunk, wasm-bindgen, wasm-opt, Python and zlib versions.
+With the [browser test dependencies](#run-the-browser-checks) on `NODE_PATH`, run `python3 apps/web/test_package.py`. For a versioned build, pass the same `--version` to both scripts. The test rebuilds the package, compares the ZIP bytes, installs Talk from the extracted site under `/talk/`, launches it offline and checks rejection of missing and modified assets. Compare builds on the same platform with matching compiler, Trunk, wasm-bindgen, wasm-opt, Python and zlib versions.
 
 ## Install on a phone
 
@@ -112,7 +116,7 @@ The [test](../../scripts/check-controls.cjs) compares the board with the [Rust e
 
 The same command [checks IndexedDB](../../scripts/check-preferences.cjs) before and after a turn, reload and reset. It also [simulates speech](../../scripts/check-speech.cjs) to check cancellation, missing voices and playback errors.
 
-The [offline test](../../scripts/check-offline.cjs) checks Chromium installability under a subdirectory, decodes the home screen icons offline and tests recovery after an incomplete update or cache eviction. The [session checks](../../scripts/check-session.cjs) inspect requests, console output, storage and browser history during keyboard and simulated touch input.
+The [offline test](../../scripts/check-offline.cjs) installs Talk in a temporary Chromium profile, launches it with the server disconnected, decodes the home screen icons offline and tests recovery after an incomplete update or cache eviction. The [session checks](../../scripts/check-session.cjs) inspect requests, console output, storage and browser history during keyboard and simulated touch input.
 
 The [two-client test](../../scripts/check-pair.cjs) starts the Rust host on loopback. It reads the generated QR through a simulated camera, retries with a manual code, and checks what each browser sends, displays and retains.
 
