@@ -1,0 +1,111 @@
+/* OpenVez · v1. Serve together with fonts/. Values mirror tokens.json. */
+@font-face {
+  font-family: "Nunito";
+  src: url("./fonts/nunito-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("./fonts/DMSans_400Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("./fonts/DMSans_700Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --ov-ink: #0B2047;
+  --ov-body: #293E5E;
+  --ov-action: #0958EE;
+  --ov-focus: #094ED3;
+  --ov-surface: #FFFFFF;
+  --ov-soft: #EAF4FF;
+  --ov-line: #DBE6F4;
+  --ov-sky: #17ACFF;
+  --ov-sun: #FFCD23;
+  --ov-touch-target: 48px;
+  --ov-space-unit: 4px;
+  --ov-radius-control: 16px;
+  --ov-radius-card: 28px;
+  --ov-focus-width: 3px;
+  --ov-focus-offset: 5px;
+  --ov-body-size: 1.0625rem;
+  --ov-body-leading: 1.55;
+  --ov-font-display: "Nunito", system-ui, sans-serif;
+  --ov-font-body: "DM Sans", system-ui, sans-serif;
+}
+[data-ov-product="talk"] {
+  --ov-product-tone: #095BDF;
+  --ov-product-tint: #E9F5FF;
+  --ov-product-rim: #D2EAFF;
+}
+[data-ov-product="learn"] {
+  --ov-product-tone: #9E4800;
+  --ov-product-tint: #FFF3DD;
+  --ov-product-rim: #FFDFAC;
+}
+[data-ov-product="voice"] {
+  --ov-product-tone: #007C6D;
+  --ov-product-tint: #E4F9F3;
+  --ov-product-rim: #C6F0E7;
+}
+[data-ov-product="listen"] {
+  --ov-product-tone: #006579;
+  --ov-product-tint: #E1F8FE;
+  --ov-product-rim: #BDEBF5;
+}
+[data-ov-product="focus"] {
+  --ov-product-tone: #416A08;
+  --ov-product-tint: #F0F9DF;
+  --ov-product-rim: #DCECBF;
+}
+[data-ov-product="sight"] {
+  --ov-product-tone: #7044D1;
+  --ov-product-tint: #F1EDFF;
+  --ov-product-rim: #E6DDFF;
+}
+[data-ov-product="memory"] {
+  --ov-product-tone: #AF3C10;
+  --ov-product-tint: #FFEFE8;
+  --ov-product-rim: #FFDBCC;
+}
+[data-ov-product="care"] {
+  --ov-product-tone: #BA2859;
+  --ov-product-tint: #FFEEF2;
+  --ov-product-rim: #FFDCE6;
+}
+[data-ov-product="core"] {
+  --ov-product-tone: #354EC9;
+  --ov-product-tint: #E9F0FF;
+  --ov-product-rim: #D7E3FF;
+}
+[data-ov-contrast="high"] {
+  --ov-ink: #001333;
+  --ov-body: #001333;
+  --ov-action: #0039BB;
+  --ov-focus: #094ED3;
+  --ov-line: #112950;
+  --ov-soft: #EDF5FF;
+  --ov-surface: #FFFFFF;
+  --ov-product-tone: #002FA7;
+}
+[data-ov-contrast="high"] [data-ov-product],
+[data-ov-contrast="high"][data-ov-product] {
+  --ov-product-tone: #002FA7;
+  --ov-product-tint: #FFFFFF;
+  --ov-product-rim: #001333;
+}
+.ov-focus:focus-visible {
+  outline: var(--ov-focus-width) solid var(--ov-focus);
+  outline-offset: var(--ov-focus-offset);
+}
+@media (forced-colors: active) {
+  .ov-focus:focus-visible { outline-color: Highlight; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ov-motion { animation: none; transition: none; scroll-behavior: auto; }
+}

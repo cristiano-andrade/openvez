@@ -1,0 +1,15 @@
+{
+  "name": "OpenVez Talk",
+  "short_name": "OpenVez Talk",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eaf4ff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "./icons/talk-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/talk-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icons/talk-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
