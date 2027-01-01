@@ -1,0 +1,147 @@
+<!doctype html>
+<html data-ov-portal data-ov-revision="9e48fcec31a9" lang="pt-BR" data-ov-product="talk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OpenVez Talk</title>
+    
+<script type="module">
+import init, * as bindings from './openvez-web-b58891e63f2586ec.js';
+
+window.wasmBindings = bindings;
+
+let wasm;
+try {
+
+    wasm = await init({ module_or_path: './openvez-web-8b8d4460fbd57eb3_bg.wasm' });
+} catch (error) {
+    dispatchEvent(new CustomEvent("TrunkApplicationStartupFailed", {detail: {error}}));
+    throw error;
+}
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+    
+    
+    <link rel="icon" href="./mark.svg">
+    
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/talk-180.png">
+    
+    <link rel="stylesheet" href="./tokens-8a4a66b5d593d139.css" integrity="sha384-orbuWBOmd5R7pXvcmea61VtNFOZ6YUWSxz7rEO2y8HrFwj1+afBOUgwxBAiK1Cfx"/>
+    <link rel="stylesheet" href="./controls-06f312cd20245aa0.css" integrity="sha384-ZZoB7ZtkKAnP0can5zFmuEA1bgbGKoQe6suPnkDpa1/0h4lZLflh0L2bSk9vaiLU"/>
+    <link rel="stylesheet" href="./app-7dbe0890554f9c51.css" integrity="sha384-M1HAZFb1G78XHT6dqeKV6bGoQt4QyiVj9vtQCy1i3ppJ/N29EPxCCrxi2AMkAj/v"/>
+  <link rel="modulepreload" href="./openvez-web-b58891e63f2586ec.js" crossorigin="anonymous" integrity="sha384-FRguBKmCephc0wcqfIfitSWdz1SH0a3cJ33KVQfwfFk7ILaz3seL/J00fqfw/bve"><link rel="modulepreload" href="./snippets/openvez-web-8ec9f1c5f9947655/src/connection.js" crossorigin="anonymous" integrity="sha384-f+XeK4TxUa0+HDVmSVtNo84pF9lcBGvvYSqFBwVtSBLaRuqo9DSAYB4kHWXbCw/6"><link rel="modulepreload" href="./snippets/openvez-web-8ec9f1c5f9947655/src/offline.js" crossorigin="anonymous" integrity="sha384-BQuvrUkoY48UWy5MGlU1ZByNbTATfo1dPd5Sr2MHobY9ZDxtsY5vDfu8Yi1BIWju"><link rel="modulepreload" href="./snippets/openvez-web-8ec9f1c5f9947655/src/preferences.js" crossorigin="anonymous" integrity="sha384-xhXZWgwdTqEx3OX1mSrYxIGHR1xcJvDLH5IEK+I4vfh3PRQLaJIOxvaKWSFy/LfE"><link rel="modulepreload" href="./snippets/openvez-web-8ec9f1c5f9947655/src/speech.js" crossorigin="anonymous" integrity="sha384-yrq9+OLIcg+ghCerjSW0eD/xelXToHnwZg0tnuWauJLE9V2fVIaGeQKele8PDz8u"><link rel="preload" href="./openvez-web-8b8d4460fbd57eb3_bg.wasm" crossorigin="anonymous" integrity="sha384-u6ZzaMiMAAWFL1NI1BA88wzamuTRkamVLtoKxc2WSInLE6ZYh3pxahWVuFOEX0xf" as="fetch" type="application/wasm"><link rel="manifest" href="./manifest.webmanifest"></head>
+  <body>
+    <div hidden><svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="music_note" viewBox="0 0 112 96">
+    <g stroke="var(--ov-ink)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="var(--ov-sky)" d="M16 59V49a40 40 0 0 1 80 0v10h-9V49a31 31 0 0 0-62 0v10Z"/>
+      <path fill="var(--ov-action)" d="M24 49a16 16 0 0 0 0 32h6V49Zm64 0a16 16 0 0 1 0 32h-6V49Z"/>
+      <g fill="var(--ov-sky)">
+        <rect x="23" y="45" width="14" height="40" rx="7"/>
+        <rect x="75" y="45" width="14" height="40" rx="7"/>
+      </g>
+      <path fill="var(--ov-sun)" d="M56 62V36l12 5v9l-8-3v20a8 7 0 1 1-4-5Z"/>
+      <path stroke="var(--ov-surface)" fill="none" d="M34 21q9-7 21-7"/>
+      <path stroke="var(--ov-product-tone)" d="m8 30 4 3M14 20l3 4m87 6-4 3m-2-13-3 4"/>
+    </g>
+  </symbol>
+  <symbol id="photo" viewBox="0 0 112 96">
+    <g stroke="var(--ov-ink)" stroke-width="3.5" stroke-linejoin="round">
+      <rect x="13" y="17" width="78" height="66" rx="8" transform="rotate(-12 52 50)" fill="var(--ov-sky)"/>
+      <g transform="rotate(7 61 48)">
+        <rect x="21" y="12" width="80" height="71" rx="8" fill="var(--ov-surface)"/>
+        <rect x="29" y="20" width="64" height="49" rx="3" fill="var(--ov-product-tint)" stroke-width="2.5"/>
+        <circle cx="73" cy="34" r="8" fill="var(--ov-sun)" stroke-width="2.5"/>
+        <path fill="var(--ov-action)" d="m51 69 25-22q3-3 6 0l11 10v9q0 3-3 3Z"/>
+        <path fill="var(--ov-sky)" d="m29 55 16-17q3-3 6 0l28 31H32q-3 0-3-3Z"/>
+      </g>
+    </g>
+  </symbol>
+  <symbol id="water_drop" viewBox="0 0 112 96">
+    <g stroke="var(--ov-ink)" stroke-width="3.5" stroke-linejoin="round">
+      <path fill="var(--ov-sky)" d="M56 5C48 19 25 43 25 59a31 31 0 0 0 62 0C87 43 64 19 56 5Z"/>
+      <path fill="var(--ov-action)" stroke="none" d="M85 59a29 29 0 0 1-52 18c29 7 48-10 46-35q6 10 6 17"/>
+      <path fill="none" stroke="var(--ov-surface)" stroke-width="6" stroke-linecap="round" d="M37 60q-1-7 7-18"/>
+      <circle fill="var(--ov-surface)" stroke="none" cx="40" cy="69" r="3"/>
+      <path fill="var(--ov-sun)" stroke-width="2.5" d="m23 13 3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/>
+      <circle fill="var(--ov-product-rim)" cx="90" cy="27" r="6" stroke-width="2.5"/>
+      <circle fill="var(--ov-sky)" cx="99" cy="45" r="3.5" stroke-width="2.5"/>
+    </g>
+  </symbol>
+  <symbol id="moon" viewBox="0 0 112 96">
+    <g stroke="var(--ov-ink)" stroke-width="3.5" stroke-linejoin="round">
+      <path fill="var(--ov-sun)" d="M60 9a40 40 0 1 0 34 53A36 36 0 0 1 60 9Z"/>
+      <path fill="none" stroke="var(--ov-surface)" stroke-width="4" stroke-linecap="round" d="M24 46q2-14 15-23"/>
+      <path fill="var(--ov-sky)" stroke-width="3" d="m82 12 5 13 14 5-14 5-5 14-5-14-13-5 13-5Z"/>
+      <path fill="var(--ov-product-rim)" stroke-width="2.5" d="m40 50 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/>
+    </g>
+  </symbol>
+  <symbol id="yes" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="m4 12 5 5L20 6"/>
+  </symbol>
+  <symbol id="no" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="m5 5 14 14M5 19 19 5"/>
+  </symbol>
+  <symbol id="speech_bubble" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M8 4h8q6 0 6 6v2q0 6-6 6h-5l-6 4v-5q-3-1-3-5v-2q0-6 6-6Z"/>
+    <path stroke="currentColor" stroke-linecap="round" stroke-width="2.5" d="M8 11h0m4 0h0m4 0h0"/>
+  </symbol>
+  <symbol id="clock" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/>
+    </g>
+  </symbol>
+  <symbol id="return" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/>
+  </symbol>
+  <symbol id="muted" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 8h4l6-5v18l-6-5H3Zm14 2 5 5m-5 0 5-5"/>
+  </symbol>
+  <symbol id="speaker" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 8h4l6-5v18l-6-5H3Zm14 1q3 3 0 6m3-9q5 6 0 12"/>
+  </symbol>
+  <symbol id="stop" viewBox="0 0 24 24">
+    <rect x="4" y="4" width="16" height="16" rx="2" fill="currentColor"/>
+  </symbol>
+  <symbol id="contrast-icon" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/>
+  </symbol>
+  <symbol id="devices" viewBox="0 0 48 36">
+    <g stroke="currentColor" stroke-width="2.4" fill="var(--ov-surface)">
+      <rect x="2" y="2" width="34" height="26" rx="2"/>
+      <rect x="26" y="10" width="15" height="22" rx="2"/>
+      <path d="M31 14h5"/>
+    </g>
+  </symbol>
+  <symbol id="lock" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <rect x="4" y="10" width="16" height="12" rx="3"/>
+      <path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/>
+    </g>
+  </symbol>
+  <symbol id="plane" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" d="M2 10 22 2l-7 20-4-9-9-3Zm9 3L22 2"/>
+  </symbol>
+  <symbol id="again" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 10a9 9 0 0 1 16-4l2 3m0-6v6h-6m6 5a9 9 0 0 1-16 4l-2-3m0 6v-6h6"/>
+  </symbol>
+</svg>
+</div>
+    <main id="fallback" class="wrap">
+      <img src="openvez.svg" alt="OpenVez" width="148" height="36">
+      <h1>Minha Vez / <span lang="en">My Turn</span></h1>
+      <p>Se a prancha não abrir, aponte para uma frase.</p>
+      <p lang="en">If the board doesn’t open, point to a phrase.</p>
+      <ul>
+        <li>Sim. <span lang="en">Yes.</span></li>
+        <li>Não. <span lang="en">No.</span></li>
+        <li>Não foi isso. <span lang="en">That’s not it.</span></li>
+        <li>Preciso de mais tempo. <span lang="en">I need more time.</span></li>
+      </ul>
+    </main>
+  </body>
+</html>
