@@ -129,6 +129,35 @@ async function pair(a, b, camera) {
   assert.equal(await b.innerText('#pair-peer'), 'Connected to Bia');
 }
 
+async function checkPersonalCard(browser, address) {
+  const left = await client(browser, address, pt, 900);
+  const right = await client(browser, address, en, 390);
+  const a = left.page, b = right.page;
+  await pair(a, b, false);
+  const before = left.frames.length;
+  await a.tap('#settings');
+  await a.fill('#card-label', 'Papel');
+  await a.fill('#card-text', 'Quero papel.');
+  await a.tap('#review-board');
+  await a.tap('#save-board');
+  await a.getByText(pt.ui.board_saved).waitFor();
+  await a.tap('#settings');
+  await a.tap('#choice-personal-2');
+  await a.tap('#confirm');
+  assert.equal(await a.innerText('#sentence'), 'Quero papel.');
+  assert.equal(await a.locator('#send, #delivery').count(), 0);
+  assert.equal(left.frames.length, before);
+  assert.equal(await b.locator('#shared, #personal-cards').count(), 0);
+  await right.privacy();
+  await a.tap('#choice-no');
+  await a.tap('#confirm');
+  await a.tap('#send');
+  await b.locator('#shared-text').filter({ hasText: en.messages.no.text }).waitFor();
+  assert.deepEqual(left.sent().map(frame => frame.value), ['no']);
+  await left.context.close();
+  await right.context.close();
+}
+
 async function checkPendingReplies(browser, address) {
   const left = await client(browser, address, pt, 900);
   const right = await client(browser, address, en, 390);
@@ -367,6 +396,7 @@ async function exercise(browser, address) {
       { executablePath: process.env.CHROME_BIN } : { channel: 'chrome' });
     await exercise(browser, address);
     await checkPendingReplies(browser, address);
+    await checkPersonalCard(browser, address);
     console.log('Two clients passed manual and QR pairing, consent, exchange, recovery and privacy checks.');
   } finally {
     await browser?.close();

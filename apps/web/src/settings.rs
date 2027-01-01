@@ -3,7 +3,7 @@ use leptos::prelude::*;
 use wasm_bindgen::prelude::*;
 use wasm_bindgen_futures::spawn_local;
 
-#[wasm_bindgen(module = "/src/preferences.js")]
+#[wasm_bindgen(module = "/src/storage.js")]
 extern "C" {
     type Saved;
 
@@ -134,7 +134,7 @@ fn build_label(board: Board) -> String {
     }
 }
 
-pub fn toolbar(board: Board) -> impl IntoView {
+pub fn toolbar(board: Board, library: crate::revisions::Library) -> impl IntoView {
     let settings = Settings::new(board);
     let expanded = RwSignal::new(false);
     let Settings {
@@ -204,6 +204,7 @@ pub fn toolbar(board: Board) -> impl IntoView {
                         </p>
                         <p id="build-revision">{move || build_label(board)}</p>
                     </div>
+                    {crate::revisions::panel(library)}
                 </Show>
             </div>
         </header>

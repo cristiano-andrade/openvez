@@ -86,8 +86,12 @@ impl Sharing {
     }
 
     fn play(self, key: &str) {
-        match self.board.audio.get_untracked() {
-            Audio::Ready => speech::speak(&self.board.translate_id(key), true),
+        match untrack(|| self.board.partner_audio()) {
+            Audio::Ready => speech::speak(
+                &self.board.translate_id(key),
+                true,
+                &self.board.locale.get_untracked(),
+            ),
             Audio::Playing => speech::stop(),
             Audio::Unavailable => {}
         }
@@ -153,8 +157,8 @@ impl Sharing {
             link.shared
                 .with_untracked(|s| s.as_ref().is_some_and(|s| s.turn == turn && !s.withdrawn))
         };
-        let unavailable = move || board.audio.get() == Audio::Unavailable;
-        let playing = move || board.audio.get() == Audio::Playing;
+        let unavailable = move || board.partner_audio() == Audio::Unavailable;
+        let playing = move || board.partner_audio() == Audio::Playing;
         let controls = REPLIES
             .into_iter()
             .map(move |key| {

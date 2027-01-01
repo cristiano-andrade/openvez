@@ -4,10 +4,9 @@ use wasm_bindgen::prelude::*;
 #[wasm_bindgen(module = "/src/speech.js")]
 extern "C" {
     #[wasm_bindgen(js_name = watchSpeech)]
-    fn watch_speech(locale: &str, report: JsValue);
-    #[wasm_bindgen(js_name = setLanguage)]
-    pub fn set_language(locale: &str);
-    pub fn speak(text: &str, from_partner: bool);
+    fn watch_speech(report: JsValue);
+    pub fn refresh();
+    pub fn speak(text: &str, from_partner: bool, language: &str);
     #[wasm_bindgen(js_name = stopReceived)]
     pub fn stop_received();
     pub fn stop();
@@ -20,17 +19,34 @@ pub enum Audio {
     Playing,
 }
 
-pub fn watch(locale: &str) -> ReadSignal<Audio> {
-    let (audio, set_audio) = signal(Audio::Unavailable);
-    let report = Closure::<dyn Fn(bool, bool)>::new(move |available, playing| {
-        set_audio.set(if playing {
+#[derive(Clone, Copy, Default)]
+pub struct Voices {
+    english: bool,
+    portuguese: bool,
+    playing: bool,
+}
+
+impl Voices {
+    pub fn status(self, locale: &str) -> Audio {
+        if self.playing {
             Audio::Playing
-        } else if available {
+        } else if (locale == "en" && self.english) || (locale == "pt-BR" && self.portuguese) {
             Audio::Ready
         } else {
             Audio::Unavailable
+        }
+    }
+}
+
+pub fn watch() -> ReadSignal<Voices> {
+    let (voices, set_voices) = signal(Voices::default());
+    let report = Closure::<dyn Fn(bool, bool, bool)>::new(move |english, portuguese, playing| {
+        set_voices.set(Voices {
+            english,
+            portuguese,
+            playing,
         });
     });
-    watch_speech(locale, report.into_js_value());
-    audio
+    watch_speech(report.into_js_value());
+    voices
 }

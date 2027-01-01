@@ -1,6 +1,7 @@
 mod board;
 mod connection;
 mod pairing;
+mod revisions;
 mod settings;
 mod sharing;
 mod speech;
@@ -31,6 +32,7 @@ fn main() {
 fn app(talk: MyTurn) -> impl IntoView {
     let board = Board::new(talk);
     let sharing = Sharing::new(board);
+    let library = revisions::Library::new(board);
     // Only the combined Pages build has a portal one directory above Talk.
     let portal = document()
         .document_element()
@@ -88,7 +90,7 @@ fn app(talk: MyTurn) -> impl IntoView {
     });
 
     view! {
-        {settings::toolbar(board)}
+        {settings::toolbar(board, library)}
         <main class="wrap" on:keydown=prevent_repeat on:focusin=move |event| board.remember_focus(event)>
             <div class="intro">
                 <div>
@@ -110,6 +112,7 @@ fn app(talk: MyTurn) -> impl IntoView {
             <h2 id="quick">{move || board.ui("replies")}</h2>
             <div class="choices" id="replies" role="group" aria-labelledby="quick">{replies}</div>
             {turn(board,sharing)}
+            {revisions::cards(board)}
             <Show when=move || sharing.speaker()>{sharing.inbox()}</Show>
             <div class="feedback" role="status" aria-atomic="true">{board.feedback}</div>
         </main>
@@ -139,30 +142,34 @@ fn choice(board: Board, id: &MessageId, icon: &str, reply: bool) -> impl IntoVie
     let key = id.as_str().to_owned();
     let id = StoredValue::new(id.clone());
     let style = if reply { "talk-reply" } else { "talk-card" };
-    let view_box = if reply { "0 0 24 24" } else { "0 0 112 96" };
+    let view_box = if reply || matches!(icon, "clock" | "speech_bubble") {
+        "0 0 24 24"
+    } else {
+        "0 0 112 96"
+    };
     view! {
         <button id=format!("choice-{key}") data-id=key class=format!("talk-control ov-focus {style}")
             aria-pressed=move || id.with_value(|id| board.pressed(id)).to_string()
             on:click=move |_| board.dispatch(Event::Select(id.get_value()))>
             <svg aria-hidden="true" viewBox=view_box><use href=format!("#{icon}")/></svg>
-            <span>{move || id.with_value(|id| board.label(id))}</span>
+            <span lang=move || id.with_value(|id| board.language(id))>{move || id.with_value(|id| board.label(id))}</span>
         </button>
     }
 }
 
 fn audio(board: Board) -> impl IntoView {
-    let unavailable = move || board.audio.get() == Audio::Unavailable;
-    let playing = move || board.audio.get() == Audio::Playing;
+    let unavailable = move || board.audio() == Audio::Unavailable;
+    let playing = move || board.audio() == Audio::Playing;
     view! {
         <button id="audio" class="talk-control ov-focus"
             disabled=unavailable
             aria-describedby=move || unavailable().then_some("unavailable")
-            on:click=move |_| match board.audio.get_untracked() {
+            on:click=move |_| match untrack(|| board.audio()) {
                 Audio::Ready => board.dispatch(Event::Play),
                 Audio::Playing => speech::stop(),
                 Audio::Unavailable => {}
             }>
-            <svg aria-hidden="true"><use href=move || match board.audio.get() {
+            <svg aria-hidden="true"><use href=move || match board.audio() {
                 Audio::Unavailable => "#muted",
                 Audio::Ready => "#speaker",
                 Audio::Playing => "#stop",
@@ -180,7 +187,12 @@ fn turn(board: Board, sharing: Sharing) -> impl IntoView {
             .with(|s| matches!(s.phase(), Phase::Reviewing(_)))
     };
     let showing = move || board.state.with(|s| matches!(s.phase(), Phase::Showing(_)));
-    let paired = move || showing() && !paused() && sharing.speaker();
+    let paired = move || {
+        sharing.speaker()
+            && board
+                .state
+                .with(|s| openvez_talk::exchange::confirmed(s).is_some())
+    };
     let status = move || {
         if paused() {
             "paused"
@@ -196,7 +208,7 @@ fn turn(board: Board, sharing: Sharing) -> impl IntoView {
             <div class="turn" class:paired=paired>
                 <h2 id="turn" class="message ov-focus" tabindex="-1">
                     <strong id="status" class:talk-paused=paused>{move || board.ui(status())}</strong>
-                    <span id="sentence" class:confirmed=move || showing() && !paused()>
+                    <span id="sentence" lang=move || board.sentence_language() class:confirmed=move || showing() && !paused()>
                         {move || board.sentence()}
                     </span>
                 </h2>
@@ -234,7 +246,7 @@ fn turn(board: Board, sharing: Sharing) -> impl IntoView {
                     <div class="audio">
                         <Show when=move || !paired()>{audio(board)}</Show>
                         <span id="unavailable" aria-live="polite">
-                            {move || (board.audio.get()==Audio::Unavailable).then(||board.ui("audio_unavailable"))}
+                            {move || (board.audio()==Audio::Unavailable).then(||board.ui("audio_unavailable"))}
                         </span>
                     </div>
                 </Show>

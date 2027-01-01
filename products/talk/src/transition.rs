@@ -1,6 +1,16 @@
 use crate::MyTurn;
-use openvez_core::MessageId;
-use std::fmt;
+use openvez_core::{MessageId, editable::EditableBoard};
+use std::{fmt, num::NonZeroU32};
+
+/// Local keys are for the in-memory turn only. No label or sentence enters it.
+pub fn personal_key(id: NonZeroU32) -> MessageId {
+    MessageId::new(&format!("personal-{id}")).expect("nonempty numeric key")
+}
+
+pub fn personal_id(key: &MessageId) -> Option<NonZeroU32> {
+    let id = key.as_str().strip_prefix("personal-")?.parse().ok()?;
+    (personal_key(id) == *key).then_some(id)
+}
 
 /// The active phase, or the phase to restore when the person resumes.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -143,10 +153,25 @@ impl MyTurn {
     /// assert_eq!(play.outcome, Outcome::RequestLocalSpeech(id));
     /// # Ok::<(), openvez_talk::ContentError>(())
     /// ```
-    pub fn transition(&self, mut state: State, event: Event) -> Transition {
+    pub fn transition(&self, state: State, event: Event) -> Transition {
+        self.transition_local(state, event, None)
+    }
+
+    /// The host keeps the same validated board until the current turn ends.
+    pub fn transition_local(
+        &self,
+        mut state: State,
+        event: Event,
+        local: Option<&EditableBoard>,
+    ) -> Transition {
         let mut outcome = Outcome::Silent;
         match (event, state.paused, &state.phase) {
-            (Event::Select(id), ..) if !self.has_message(&id) => {
+            (Event::Select(id), ..)
+                if !self.has_message(&id)
+                    && !personal_id(&id)
+                        .zip(local)
+                        .is_some_and(|(key, board)| board.cards().iter().any(|c| c.id == key)) =>
+            {
                 outcome = Outcome::Rejected(TransitionError::UnknownMessage);
             }
             // Repeated requests keep the same phase and never stack pauses.

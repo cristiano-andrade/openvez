@@ -21,7 +21,9 @@ mod transition;
 
 pub use catalog::{Catalog, Message};
 pub use error::ContentError;
-pub use transition::{Event, Outcome, Phase, Session, State, Transition, TransitionError};
+pub use transition::{
+    Event, Outcome, Phase, Session, State, Transition, TransitionError, personal_id, personal_key,
+};
 
 use openvez_core::{Board, BoardField, Card};
 use std::sync::Arc;
