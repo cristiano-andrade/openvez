@@ -1,0 +1,20 @@
+{
+  "name": "@openvez/talk",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./openvez_talk.d.ts",
+      "default": "./openvez_talk.js"
+    },
+    "./openvez_talk_bg.wasm": "./openvez_talk_bg.wasm"
+  },
+  "files": [
+    "openvez_talk.js",
+    "openvez_talk.d.ts",
+    "openvez_talk_bg.wasm",
+    "openvez_talk_bg.wasm.d.ts"
+  ]
+}
