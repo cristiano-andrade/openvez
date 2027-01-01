@@ -1,6 +1,6 @@
 # ADR 0003 · Sharing a board layout
 
-**Proposed decision for [#21](https://github.com/cristiano-andrade/openvez/issues/21).** Limit an optional self-hosted service to repeated layout updates. Keep [#22](https://github.com/cristiano-andrade/openvez/issues/22) on hold until the maintainer accepts this scope. Talk always starts locally.
+**Accepted in [#21](https://github.com/cristiano-andrade/openvez/issues/21).** The maintainer approved an optional self-hosted service for repeated layout updates and a 30-day maximum for encrypted backups. Talk always starts locally.
 
 ## Why share a layout?
 
@@ -48,6 +48,4 @@ For the pilot, cap encrypted backup retention at 30 days, including copies. Excl
 
 ## Review evidence
 
-Run `python3 docs/architecture/examples/validate.py` to check the layout and log examples. The access walkthrough is a design review. [Service tests](https://github.com/cristiano-andrade/openvez/issues/22) and a [restore rehearsal](https://github.com/cristiano-andrade/openvez/issues/24) still need a working implementation.
-
-Before implementation, confirm the recurring need and backup limit. The operator must also identify the credential issuer and how to enforce backup expiry.
+Run `python3 docs/architecture/examples/validate.py` to check the layout and log examples. The [service tests](../../../apps/board-api/README.md#test-locally) exercise the access table and conflicting writes. Each operator must identify the credential issuer and enforce backup expiry. The [restore rehearsal](https://github.com/cristiano-andrade/openvez/issues/24) remains separate.

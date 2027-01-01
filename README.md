@@ -12,7 +12,7 @@ To [try two devices](apps/session-host/README.md), pair with someone you trust. 
 
 ## Community and Cloud
 
-You can build and run OpenVez without a Cloud account. This public repository includes the apps and shared Rust code. The planned self-hosted board API will stay here too. The optional managed service will live in a separate private repository. See [how Community and Cloud work together](docs/architecture/README.md#openvez-community-and-cloud).
+You can build and run OpenVez without a Cloud account. This public repository includes the apps, shared Rust code and an optional [self-hosted board API](apps/board-api/README.md). The managed service will live in a separate private repository. See [how Community and Cloud work together](docs/architecture/README.md#openvez-community-and-cloud).
 
 ## Explore the nine products
 

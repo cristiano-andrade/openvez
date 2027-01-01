@@ -4,7 +4,7 @@ The [Rust workspace](../../Cargo.toml) shares board data across clients. The [po
 
 ## OpenVez Community and Cloud
 
-This decision applies across OpenVez products. Talk and its [local clients](sdks.md) work offline. The self-hosted API and managed Cloud services are planned. Contributors can build, test and run the public project without private repository access, Cloud credentials or a subscription.
+This decision applies across OpenVez products. Talk and its [local clients](sdks.md) work offline. The self-hosted board API is optional. Managed Cloud services are planned. Contributors can build, test and run the public project without private repository access, Cloud credentials or a subscription.
 
 | Repository | Scope |
 | --- | --- |
@@ -22,7 +22,7 @@ For example, changing how a board is validated belongs in Core. Enforcing an org
 ### What can leave a device
 
 - **Local use.** Opening a board, choosing a card and requesting speech work offline after setup. An expired subscription or service outage must leave the local board usable.
-- **Optional sharing.** A person chooses the destination and reviews each layout change. The [board sharing proposal](decisions/0003-board-sharing.md) defines permissions and what can leave the device. Never fall back to Cloud automatically. On a revision conflict, preserve the local copy for comparison.
+- **Optional sharing.** A person chooses the destination and reviews each layout change. The [board sharing decision](decisions/0003-board-sharing.md) defines permissions and what can leave the device. Never fall back to Cloud automatically. On a revision conflict, preserve the local copy for comparison.
 - **Conversation privacy.** Selecting or confirming a card keeps the choice on the device. In a [paired session](decisions/0002-local-first.md#optional-exchange-with-one-partner), only an explicit send shares the confirmed phrase ID with the partner. Exclude drafts, choices, confirmed messages and audio from synchronization, backups and telemetry.
 
 ## Components
@@ -33,6 +33,7 @@ For example, changing how a board is validated belongs in Core. Enforcing an org
 | [`openvez-talk`](../../products/talk/src/lib.rs) | Load My Turn, resolve icons and translations, and apply conversation events. |
 | [`openvez-web`](../../apps/web/README.md) | Render the Talk state with Leptos and WebAssembly. Handle language and focus in the browser. Build with Trunk. |
 | [`openvez-session-host`](../../apps/session-host/README.md) | Serve two clients and relay authorized events in memory. [Add a product](../../apps/session-host/README.md#add-a-product) with its own permissions. |
+| [`openvez-board-api`](../../apps/board-api/README.md) | Authorize reads and conditional changes to card order in PostgreSQL. |
 
 Keep core and Talk independent of the browser, clocks, network and storage. See [why we share Rust code](decisions/0001-rust-workspace.md) and [what stays on the device](decisions/0002-local-first.md).
 
