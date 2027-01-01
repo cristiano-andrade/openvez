@@ -2,7 +2,9 @@
 
 ## Start with an issue
 
-[Search open and closed issues](https://github.com/cristiano-andrade/openvez/issues?q=is%3Aissue). If the problem is new, [report a bug](https://github.com/cristiano-andrade/openvez/issues/new?template=bug_report.yml) or [suggest a feature](https://github.com/cristiano-andrade/openvez/issues/new?template=feature_request.yml).
+[Search open and closed issues](https://github.com/cristiano-andrade/openvez/issues?q=is%3Aissue), or [browse open good first issues](https://github.com/cristiano-andrade/openvez/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) to find a beginner-friendly task. If the problem is new, [report a bug](https://github.com/cristiano-andrade/openvez/issues/new?template=bug_report.yml) or [suggest a feature](https://github.com/cristiano-andrade/openvez/issues/new?template=feature_request.yml).
+
+You can also contribute without writing code by checking a demo walkthrough and reporting unclear or incorrect steps.
 
 Use fictional examples. Keep private conversations, photos, voice recordings, medical information and credentials out of public reports.
 
