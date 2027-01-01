@@ -78,3 +78,26 @@ jobs:
           cargo build -p openvez-talk --target wasm32-unknown-unknown --locked
           export CARGO_TARGET_WASM32_WASIP1_RUNNER="node $PWD/scripts/run-wasi.cjs"
           cargo test -p openvez-core -p openvez-talk --tests --target wasm32-wasip1 --locked
+
+  native-clients:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the matching UniFFI generator
+        run: |
+          uname -sm
+          rustc -Vv
+          cargo install uniffi --version 0.33.0 --locked --features cli --bin uniffi-bindgen --debug
+          cargo fetch --locked
+      - name: Run the Swift client
+        run: bindings/uniffi/check.sh swift
+      - name: Download and verify Kotlin, JNA and Gson
+        run: bindings/uniffi/fetch-kotlin.sh
+      - name: Run the Kotlin client on Java 21
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          bindings/uniffi/check.sh kotlin

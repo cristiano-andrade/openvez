@@ -25,12 +25,13 @@ For IDs supplied as strings, handle `MessageId::new` errors before dispatch. Sto
 
 ## Other local clients
 
-The [Talk web app](../../apps/web/src/board.rs) calls Rust directly. Separate language packages are planned.
+The [Talk web app](../../apps/web/src/board.rs) calls Rust directly. The [Swift and Kotlin examples](../../bindings/uniffi/README.md) load the same Rust session through UniFFI.
 
 | Client | Integration |
 | --- | --- |
-| JavaScript | WebAssembly with wasm-bindgen |
-| Swift, Kotlin and Python | Native libraries with UniFFI |
+| Swift and Kotlin/JVM | Tested on x86-64 Linux. Mobile builds remain unverified. |
+| JavaScript | Planned WebAssembly package with wasm-bindgen |
+| Python | Planned UniFFI package |
 | Ruby | Experimental, pending a working consumer |
 
 Keep platform handles and lifetimes out of the public API. Map failures to stable codes such as `unknown_message`. Prevent panics from crossing language boundaries. Test each installed package against the [same traces](examples/transitions.json), including invalid input and isolated concurrent sessions.
