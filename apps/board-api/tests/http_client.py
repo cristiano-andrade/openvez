@@ -11,20 +11,25 @@ from pathlib import Path
 from postgres import APP, BOARD, FIRST, ROOT, SECOND, TOKENS, database, service
 
 
-def check(package):
+def install(package, folder):
     archive, = package.glob("*.tgz")
+    project = folder / "consumer"
+    project.mkdir()
+    (project / "package.json").write_text('{"private":true}')
+    env = dict(os.environ, NODE_PATH="", npm_config_cache=str(folder / "npm"))
+    subprocess.run(["npm", "install", "--offline", "--ignore-scripts", "--no-save",
+                    "--no-package-lock", "--no-fund", "--no-audit", archive],
+                   cwd=project, env=env, check=True)
+    return project, env
+
+
+def check(package):
     subprocess.run(["cargo", "build", "--frozen", "-p", "openvez-board-api"], cwd=ROOT, check=True)
     with tempfile.TemporaryDirectory(prefix="openvez-client-") as tmp:
         folder = Path(tmp)
-        project = folder / "consumer"
-        project.mkdir()
-        (project / "package.json").write_text('{"private":true}')
+        project, env = install(package, folder)
         shutil.copy(ROOT / "examples/http-typescript/main.ts", project)
         shutil.copy(APP / "tests/client.cjs", project)
-        env = dict(os.environ, NODE_PATH="", npm_config_cache=str(folder / "npm"))
-        subprocess.run(["npm", "install", "--offline", "--ignore-scripts", "--no-save",
-                        "--no-package-lock", "--no-fund", "--no-audit", archive],
-                       cwd=project, env=env, check=True)
         subprocess.run(["tsc", "--strict", "--target", "ES2022", "--module", "Node16", "main.ts"],
                        cwd=project, env=env, check=True)
 

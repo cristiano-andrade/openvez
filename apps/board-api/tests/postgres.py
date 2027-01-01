@@ -23,8 +23,26 @@ SECOND = dict(BOARD, cards=list(reversed(BOARD["cards"])))
 TOKENS = {name: secrets.token_hex(32) for name in ("owner", "editor", "reader", "other", "unknown")}
 
 
+def seed(sql):
+    for name in ("owner", "reader", "editor", "other"):
+        digest = hashlib.sha256(TOKENS[name].encode()).hexdigest()
+        sql(f"INSERT INTO board_api.principals VALUES ('{name}', decode('{digest}', 'hex'))")
+    sql("""
+        INSERT INTO board_api.workspaces VALUES ('harbor'), ('island');
+        INSERT INTO board_api.memberships VALUES ('harbor','owner'), ('harbor','reader'),
+            ('harbor','editor'), ('island','other');
+        INSERT INTO board_api.boards (id, workspace_id, card_ids)
+            SELECT id, workspace, ARRAY['music','photos','water','rest','something_else','more_time']
+            FROM (VALUES ('B17','harbor'), ('B18','harbor'), ('B19','island')) AS b(id,workspace);
+        INSERT INTO board_api.grants VALUES
+            ('harbor','B17','owner','owner'), ('harbor','B17','editor','editor'),
+            ('harbor','B17','reader','reader'), ('harbor','B18','owner','owner'),
+            ('island','B19','other','owner');
+    """)
+
+
 @contextmanager
-def database(folder):
+def database(folder, *, empty=False):
     # Ignore any existing PGHOST, PGDATABASE, credentials and service files.
     env = {"PATH": os.environ["PATH"], "LC_ALL": "C", "HOME": str(folder)}
     data = folder / "data"
@@ -42,30 +60,22 @@ def database(folder):
 
         sql("CREATE ROLE board_admin NOLOGIN; GRANT CREATE ON DATABASE postgres TO board_admin")
         sql("SET ROLE board_admin;\n" + (APP / "migrations/0001_board_layouts.sql").read_text())
-        for name in ("owner", "reader", "editor", "other"):
-            digest = hashlib.sha256(TOKENS[name].encode()).hexdigest()
-            sql(f"INSERT INTO board_api.principals VALUES ('{name}', decode('{digest}', 'hex'))")
         sql("""
-            INSERT INTO board_api.workspaces VALUES ('harbor'), ('island');
-            INSERT INTO board_api.memberships VALUES ('harbor','owner'), ('harbor','reader'),
-                ('harbor','editor'), ('island','other');
-            INSERT INTO board_api.boards (id, workspace_id, card_ids)
-                SELECT id, workspace, ARRAY['music','photos','water','rest','something_else','more_time']
-                FROM (VALUES ('B17','harbor'), ('B18','harbor'), ('B19','island')) AS b(id,workspace);
-            INSERT INTO board_api.grants VALUES
-                ('harbor','B17','owner','owner'), ('harbor','B17','editor','editor'),
-                ('harbor','B17','reader','reader'), ('harbor','B18','owner','owner'),
-                ('island','B19','other','owner');
             CREATE ROLE board_service LOGIN;
             GRANT USAGE ON SCHEMA board_api TO board_service;
             GRANT EXECUTE ON FUNCTION board_api.lock_access(bytea, text) TO board_service;
             GRANT SELECT, UPDATE (card_ids, revision) ON board_api.boards TO board_service;
         """)
-        assert sql("""SELECT has_table_privilege('board_service','board_api.principals','SELECT')
-                       OR has_any_column_privilege('board_service','board_api.grants','UPDATE')""") == "f"
+        assert check_role(sql) == "t"
+        if not empty:
+            seed(sql)
         yield sql, psql, env
     finally:
         subprocess.run([*ctl, "-m", "immediate", "stop"], env=env, check=True)
+
+
+def check_role(sql):
+    return sql("SET ROLE board_service;\n" + (APP / "check-role.sql").read_text())
 
 
 @contextmanager
@@ -212,6 +222,7 @@ def check(port, sql, psql, env):
     assert request("other", board="B19")[2] == BOARD
     print("Concurrent role change, board, membership and credential revocation passed.")
     sql("REVOKE SELECT ON board_api.boards FROM board_service")
+    assert check_role(sql) == "f"
     denied(request("other", board="B19"), 503, "unavailable")
     print("Database access failure returned the stable unavailable error.")
 

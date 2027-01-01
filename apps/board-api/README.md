@@ -13,6 +13,8 @@ python3 apps/board-api/tests/postgres.py
 
 The [test](tests/postgres.py) creates a private temporary cluster over a Unix socket and starts the API on loopback. It checks two workspaces, revocation, invalid requests and two overlapping writes. Expect one `204` and one `412`. It removes the cluster on exit. No existing database or credentials are required.
 
+Before sharing a layout, [rehearse backup and recovery](RECOVERY.md) with the installed SDK. The guide includes a [service role check](RECOVERY.md#check-the-service-role) and steps for revocation and teardown.
+
 ## Run the service
 
 1. In a dedicated database, apply [0001_board_layouts.sql](migrations/0001_board_layouts.sql) once with `psql -X -v ON_ERROR_STOP=1 -f apps/board-api/migrations/0001_board_layouts.sql`. Use a non-superuser migration role with permission to create the schema.

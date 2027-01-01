@@ -48,4 +48,4 @@ For the pilot, cap encrypted backup retention at 30 days, including copies. Excl
 
 ## Review evidence
 
-Run `python3 docs/architecture/examples/validate.py` to check the layout and log examples. The [service tests](../../../apps/board-api/README.md#test-locally) exercise the access table and conflicting writes. Each operator must identify the credential issuer and enforce backup expiry. The [restore rehearsal](https://github.com/cristiano-andrade/openvez/issues/24) remains separate.
+Run `python3 docs/architecture/examples/validate.py` to check the layout and log examples. The [service tests](../../../apps/board-api/README.md#test-locally) exercise the access table and conflicting writes. The [restore rehearsal](../../../apps/board-api/RECOVERY.md) checks revocation, deletion and local use after disconnection. Each operator must identify the credential issuer and enforce backup expiry.
