@@ -22,14 +22,10 @@ jobs:
           curl -fsSL --retry 3 https://github.com/trunk-rs/trunk/releases/download/v0.22.3/trunk-x86_64-unknown-linux-musl.tar.gz -o trunk.tar.gz
           echo "8c2ace46d7aac385096fee7e6905047a6b449b7917031f2b91e9a1caf437b827  trunk.tar.gz" | sha256sum -c -
           tar -xzf trunk.tar.gz trunk
-          archive=wasm-bindgen-0.2.132-x86_64-unknown-linux-musl
-          curl -fsSL --retry 3 "https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.132/$archive.tar.gz" -o bindgen.tar.gz
-          echo "b541dbefbab6f8aa68dd86bc0f52a3877bd5ef042bc851639616536ead9bc630  bindgen.tar.gz" | sha256sum -c -
-          tar -xzf bindgen.tar.gz --strip-components=1 "$archive/wasm-bindgen"
+          "$GITHUB_WORKSPACE/bindings/wasm/fetch-bindgen.sh"
           curl -fsSL --retry 3 https://github.com/WebAssembly/binaryen/releases/download/version_134.a/binaryen-version_134.a-x86_64-linux.tar.gz -o binaryen.tar.gz
           echo "1d36402f83ccef82f7d53ed5cc4a1f55b73b4e9e141e469397cdcdc33d46f6dd  binaryen.tar.gz" | sha256sum -c -
           tar -xzf binaryen.tar.gz --strip-components=2 binaryen-version_134.a/bin/wasm-opt
-          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - name: Build My Turn
         working-directory: apps/web
         run: |
@@ -38,17 +34,12 @@ jobs:
           trunk build --release --offline --skip-version-check
       - name: Check bilingual turns and board controls in Chrome
         run: |
-          npm install --prefix "$RUNNER_TEMP/controls" --ignore-scripts --no-save --no-package-lock playwright-core@1.62.1 typescript@5.9.3
+          npm install --prefix "$RUNNER_TEMP/controls" --ignore-scripts --no-save --no-package-lock playwright-core@1.62.1
           export NODE_PATH="$RUNNER_TEMP/controls/node_modules"
           node scripts/check-controls.cjs
           node scripts/check-offline.cjs
           cargo build -p openvez-session-host --locked
           node scripts/check-pair.cjs
-      - name: Install and test the local JavaScript SDK in Chrome
-        run: |
-          export NODE_PATH="$RUNNER_TEMP/controls/node_modules"
-          export PATH="$NODE_PATH/.bin:$PATH"
-          bindings/wasm/check.sh
 
   rust:
     runs-on: ubuntu-latest
@@ -86,31 +77,67 @@ jobs:
           export CARGO_TARGET_WASM32_WASIP1_RUNNER="node $PWD/scripts/run-wasi.cjs"
           cargo test -p openvez-core -p openvez-talk --tests --target wasm32-wasip1 --locked
 
-  native-clients:
+  sdk-targets:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    outputs:
+      matrix: ${{ steps.manifest.outputs.matrix }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Install the matching UniFFI generator
+      - id: manifest
+        run: |
+          matrix=$(jq -ce '{include: .targets}' bindings/targets.json)
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  sdk:
+    needs: sdk-targets
+    name: SDK / ${{ matrix.name }} (${{ matrix.support }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.sdk-targets.outputs.matrix) }}
+    env:
+      CLIENT: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned UniFFI generator
+        if: matrix.generator == 'uniffi-bindgen'
+        run: |
+          version=$(jq -er '.generators["uniffi-bindgen"]' bindings/targets.json)
+          cargo install uniffi --version "=$version" --locked --features cli --bin uniffi-bindgen --debug
+      - name: Install the browser tools
+        if: matrix.name == 'javascript'
+        run: |
+          rustup target add wasm32-unknown-unknown
+          bindings/wasm/fetch-bindgen.sh
+          npm install --prefix "$RUNNER_TEMP/js" --ignore-scripts --no-save --no-package-lock playwright-core@1.62.1 typescript@5.9.3
+          echo "NODE_PATH=$RUNNER_TEMP/js/node_modules" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/js/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Set up Kotlin and Java 21
+        if: matrix.name == 'kotlin'
+        run: |
+          bindings/uniffi/fetch-kotlin.sh
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+      - name: Fetch the verified Ruby FFI gem
+        if: matrix.name == 'ruby'
+        run: bindings/uniffi/fetch-ruby.sh
+      - name: Generate twice and test the installed package
         run: |
           uname -sm
           rustc -Vv
-          cargo install uniffi --version 0.33.0 --locked --features cli --bin uniffi-bindgen --debug
           cargo fetch --locked
-      - name: Run the Swift client
-        run: bindings/uniffi/check.sh swift
-      - name: Download and verify Kotlin, JNA and Gson
-        run: bindings/uniffi/fetch-kotlin.sh
-      - name: Run the Kotlin client on Java 21
+          cargo xtask sdk generate "$CLIENT"
+          cargo xtask sdk test "$CLIENT"
+      - name: Verify rejection of an incorrect transition
         run: |
-          export JAVA_HOME="$JAVA_HOME_21_X64"
-          export PATH="$JAVA_HOME/bin:$PATH"
-          bindings/uniffi/check.sh kotlin
-      - name: Run the Python client in a clean virtual environment
-        run: bindings/uniffi/check.sh python
-      - name: Run the experimental Ruby client with isolated gems
-        run: |
-          bindings/uniffi/fetch-ruby.sh
-          bindings/uniffi/check.sh ruby
+          jq '.cases[0].steps[0].state = "choosing"' docs/architecture/examples/transitions.json > "$RUNNER_TEMP/wrong.json"
+          if cargo xtask sdk test "$CLIENT" --traces "$RUNNER_TEMP/wrong.json" > "$RUNNER_TEMP/check.log" 2>&1; then
+            echo "::error::The client accepted an incorrect transition"
+            exit 1
+          fi
+          grep -F 'Unexpected state' "$RUNNER_TEMP/check.log" || { cat "$RUNNER_TEMP/check.log"; exit 1; }

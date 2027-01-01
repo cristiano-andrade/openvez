@@ -56,7 +56,10 @@ func replay(_ step: Step, on session: TalkSession) throws {
         }
         check(try session.state() == previous && step.effect == nil)
     }
-    check(try describe(session.state()) == step.state)
+    guard try describe(session.state()) == step.state else {
+        print("Unexpected state")
+        exit(1)
+    }
 }
 
 func checkIsolation(_ talk: Talk) throws {
