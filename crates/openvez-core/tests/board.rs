@@ -43,6 +43,27 @@ fn round_trip_preserves_the_order_and_shared_choices() {
 }
 
 #[test]
+fn reordering_requires_a_permutation_and_preserves_the_template() {
+    let board = Board::from_json(EXAMPLE).unwrap();
+    let layout = Board::from_json(include_str!(
+        "../../../docs/architecture/examples/shared-board.json"
+    ))
+    .unwrap();
+    let mut ids: Vec<_> = layout
+        .cards()
+        .iter()
+        .map(|card| card.id().as_str())
+        .collect();
+    assert_eq!(board.with_card_order(&ids).as_ref(), Some(&layout));
+    assert!(board.with_card_order(&ids[1..]).is_none());
+    ids[0] = ids[1];
+    assert!(board.with_card_order(&ids).is_none());
+    ids[0] = "unknown";
+    assert!(board.with_card_order(&ids).is_none());
+    assert_eq!(serde_json::to_value(board).unwrap(), example());
+}
+
+#[test]
 fn accepts_an_independent_board_without_a_product_catalog() {
     let mut input = example();
     input["id"] = json!("second_board");
