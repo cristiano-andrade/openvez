@@ -4,7 +4,7 @@ The [Rust workspace](../../Cargo.toml) shares board data across clients. The [po
 
 ## OpenVez Community and Cloud
 
-This decision applies across OpenVez products. Talk runs locally today. The SDKs, self-hosted API and managed Cloud services below are planned. Contributors can build, test and run the public project without private repository access, Cloud credentials or a subscription.
+This decision applies across OpenVez products. Talk and its [local clients](sdks.md) work offline. The self-hosted API and managed Cloud services are planned. Contributors can build, test and run the public project without private repository access, Cloud credentials or a subscription.
 
 | Repository | Scope |
 | --- | --- |

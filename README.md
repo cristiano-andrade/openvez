@@ -40,7 +40,7 @@ Open [localhost:3000](http://127.0.0.1:3000/). In English, select **Try My Turn*
 
 ## Test the Rust workspace
 
-[Run the Rust example](docs/architecture/sdks.md#use-talk-from-rust) to try a bilingual conversation without a browser or server.
+Try a bilingual conversation without a browser or server in [Rust](docs/architecture/sdks.md#use-talk-from-rust) or [Swift and Kotlin](bindings/uniffi/README.md).
 
 [`openvez-core`](crates/openvez-core/src/lib.rs) validates message IDs and [board definitions](docs/architecture/README.md#board-format). [`openvez-talk`](products/talk/src/lib.rs) handles [choices, corrections and pauses](docs/architecture/README.md#session-contract). [Run the Leptos app](apps/web/README.md) to try the Rust conversation in your browser. The portal runs separately.
 
