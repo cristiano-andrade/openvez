@@ -1,0 +1,426 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OpenVez Board API",
+    "description": "Share the order of the six My Turn cards on a self-hosted installation.",
+    "license": {
+      "name": "Apache-2.0",
+      "identifier": "Apache-2.0"
+    },
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/v1/boards/{board_id}": {
+      "get": {
+        "tags": [
+          "Boards"
+        ],
+        "summary": "Read the layout and its revision.",
+        "operationId": "getBoard",
+        "parameters": [
+          {
+            "name": "board_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current layout",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "$ref": "#/components/schemas/Revision"
+                },
+                "description": "Strong revision tag. Keep the quotes for If-Match."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Board"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credential",
+            "headers": {
+              "WWW-Authenticate": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Bearer"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardError"
+                },
+                "example": {
+                  "code": "unauthorized"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Missing or inaccessible board",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardError"
+                },
+                "example": {
+                  "code": "board_not_found"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Cannot verify layout or access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardError"
+                },
+                "example": {
+                  "code": "unavailable"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Boards"
+        ],
+        "summary": "Replace the layout after review.",
+        "operationId": "replaceBoard",
+        "parameters": [
+          {
+            "name": "board_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "One strong ETag from the reviewed layout.",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Revision"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Complete layout, at most 8192 bytes.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Board"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Saved. Read again before another edit."
+          },
+          "400": {
+            "description": "Wildcard, list or malformed tag",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardError"
+                },
+                "example": {
+                  "code": "invalid_if_match"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credential",
+            "headers": {
+              "WWW-Authenticate": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Bearer"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardError"
+                },
+                "example": {
+                  "code": "unauthorized"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Read-only grant",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardError"
+                },
+                "example": {
+                  "code": "read_only"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Missing or inaccessible board",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardError"
+                },
+                "example": {
+                  "code": "board_not_found"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "Stale or weak tag. Keep local edits, compare and ask before retrying.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardError"
+                },
+                "example": {
+                  "code": "revision_conflict"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Layout exceeds 8192 bytes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardError"
+                },
+                "example": {
+                  "code": "payload_too_large"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Expected application/json",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardError"
+                },
+                "example": {
+                  "code": "unsupported_media_type"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid layout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardError"
+                },
+                "example": {
+                  "code": "invalid_board"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Missing If-Match",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardError"
+                },
+                "example": {
+                  "code": "if_match_required"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Cannot verify layout or access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoardError"
+                },
+                "example": {
+                  "code": "unavailable"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Board": {
+        "type": "object",
+        "description": "Only card order can change. Include each of the six pairs exactly once.\nKeep the locale list and quick replies in their original order.",
+        "required": [
+          "schema_version",
+          "id",
+          "default_locale",
+          "locales",
+          "cards",
+          "quick_replies"
+        ],
+        "properties": {
+          "cards": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Card"
+            },
+            "maxItems": 6,
+            "minItems": 6
+          },
+          "default_locale": {
+            "type": "string",
+            "pattern": "^pt-BR$"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^my_turn$"
+          },
+          "locales": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 2,
+            "minItems": 2
+          },
+          "quick_replies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 4,
+            "minItems": 4
+          },
+          "schema_version": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 1,
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false,
+        "example": {
+          "cards": [
+            {
+              "icon": "music_note",
+              "id": "music"
+            },
+            {
+              "icon": "photo",
+              "id": "photos"
+            },
+            {
+              "icon": "water_drop",
+              "id": "water"
+            },
+            {
+              "icon": "moon",
+              "id": "rest"
+            },
+            {
+              "icon": "speech_bubble",
+              "id": "something_else"
+            },
+            {
+              "icon": "clock",
+              "id": "more_time"
+            }
+          ],
+          "default_locale": "pt-BR",
+          "id": "my_turn",
+          "locales": [
+            "pt-BR",
+            "en"
+          ],
+          "quick_replies": [
+            "yes",
+            "no",
+            "something_else",
+            "more_time"
+          ],
+          "schema_version": 1
+        }
+      },
+      "BoardError": {
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Card": {
+        "type": "object",
+        "description": "Each bundled ID must keep its original icon.",
+        "required": [
+          "id",
+          "icon"
+        ],
+        "properties": {
+          "icon": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Revision": {
+        "type": "string",
+        "pattern": "^\"[0-9a-f]{64}\"$"
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "64 case-sensitive hexadecimal characters",
+        "description": "Use the operator-issued credential over HTTPS."
+      }
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ]
+}
