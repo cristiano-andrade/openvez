@@ -44,6 +44,8 @@ Use Tab and Shift+Tab to move, and Enter or Space to activate a button. Try this
 
 The message heading announces itself on focus. A polite status update covers changes while focus is on a control.
 
+If the original button disappears or becomes disabled during a pause, focus returns to the message heading. To try this, focus **Send** and pause. Disconnect the other device, then resume. Listen for the sentence once and press Tab to reach **That’s not it**.
+
 ## Check on a phone
 
 Use TalkBack or VoiceOver with message playback off. Test both English and Brazilian Portuguese. Wait for [offline readiness](#reopen-offline), close the tab, disconnect and reopen the same address. Turn on **Larger text**.

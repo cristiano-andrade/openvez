@@ -41,12 +41,26 @@ module.exports = async function checkSpeech(browser, loadApp) {
     await confirm();
     assert.ok(await audio.isDisabled());
     assert.equal(await page.innerText('#unavailable'), ui.audio_unavailable);
-    await page.evaluate(() => {
+    const addVoices = () => page.evaluate(() => {
       speechSynthesis.voices.push(
         { lang: 'en-GB', localService: true }, { lang: 'pt-BR', localService: true });
       speechSynthesis.dispatchEvent(new Event('voiceschanged'));
     });
+    await addVoices();
     assert.ok(await audio.isEnabled());
+    // Play still exists after Resume, but can no longer take focus without a voice.
+    await audio.focus();
+    await page.click('#choice-more_time');
+    await page.evaluate(() => {
+      speechSynthesis.voices = [];
+      speechSynthesis.dispatchEvent(new Event('voiceschanged'));
+    });
+    await page.locator('#resume').press('Enter');
+    assert.ok(await audio.isDisabled());
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'turn');
+    assert.equal(await page.innerText('#sentence'), messages.water.text);
+    assert.equal(await page.getByRole('status').textContent(), '');
+    await addVoices();
     assert.deepEqual(await counts(), [0, 0]);
     await page.focus('#reset');
     await page.keyboard.press('Tab');
@@ -66,6 +80,7 @@ module.exports = async function checkSpeech(browser, loadApp) {
     await page.click('#choice-more_time');
     assert.equal(await audio.count(), 0);
     await page.click('#resume');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'audio');
     assert.deepEqual(await counts(), [2, 2]);
     await audio.click();
     await page.selectOption('#language', other.locale);

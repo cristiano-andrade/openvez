@@ -156,12 +156,13 @@ impl Board {
         // Let Leptos mount the controls before the next key event. A focused
         // heading reads its own name, so only announce returns to a control.
         queue_microtask(move || {
-            if let Some(element) = document().get_element_by_id(&target)
-                && let Some(control) = element.dyn_ref::<web_sys::HtmlElement>()
-            {
-                let _ = control.focus();
-            }
-            if target != "turn" {
+            // Send can disappear and Play can become disabled during a pause.
+            let on_heading = if focus(&target) {
+                target == "turn"
+            } else {
+                focus("turn")
+            };
+            if !on_heading {
                 let message = if cleared {
                     untrack(|| self.ui("cleared"))
                 } else {
@@ -171,6 +172,18 @@ impl Board {
             }
         });
     }
+}
+
+fn focus(id: &str) -> bool {
+    let doc = document();
+    let Some(element) = doc.get_element_by_id(id) else {
+        return false;
+    };
+    if let Some(control) = element.dyn_ref::<web_sys::HtmlElement>() {
+        let _ = control.focus();
+    }
+    // Calling focus() on a disabled button can succeed without moving focus.
+    doc.active_element().as_ref() == Some(&element)
 }
 
 fn selected(state: &State) -> Option<&MessageId> {
