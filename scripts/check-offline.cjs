@@ -75,7 +75,7 @@ async function checkInstall(page, scope) {
   const link = await page.locator('link[rel="manifest"]').evaluate(el => el.href);
   assert.equal(link, scope + 'manifest.webmanifest');
   const manifest = await page.evaluate(async url => (await fetch(url)).json(), link);
-  for (const key of ['id', 'start_url', 'scope']) {
+  for (const key of ['start_url', 'scope']) {
     assert.equal(new URL(manifest[key], link).href, scope, key);
   }
   assert.equal(manifest.display, 'standalone');
@@ -150,7 +150,16 @@ async function main() {
     assert.ok(await page.evaluate(() => !!navigator.serviceWorker.controller));
     const cdp = await profile.newCDPSession(page);
     assert.deepEqual((await cdp.send('Page.getInstallabilityErrors')).installabilityErrors, []);
+    // The browser resolves an explicit manifest ID against the origin, even
+    // when the start URL and the service worker live in a subdirectory.
+    const { manifest } = await cdp.send('Page.getAppManifest');
+    assert.equal(manifest.startUrl, scope);
+    assert.equal(manifest.scope, scope);
+    assert.equal(new URL(manifest.id).origin, new URL(scope).origin);
     await cdp.detach();
+    const app = await profile.browser().newBrowserCDPSession();
+    const manifestId = manifest.id;
+    await app.send('PWA.install', { manifestId, installUrlOrBundleUrl: scope });
     await page.evaluate(() => fetch('./api').then(response => response.json()));
     assert.ok(requests.includes('/talk/api'));
     const original = await checkCache(page, scope);
@@ -158,8 +167,13 @@ async function main() {
 
     disconnected = true;
     await profile.setOffline(true);
-    page = await visit();
+    // Launch the installed app with the server unavailable, without a manual goto.
+    [page] = await Promise.all([
+      profile.waitForEvent('page'),
+      app.send('PWA.launch', { manifestId })
+    ]);
     await page.getByText(pt.ui.offline_ready).waitFor();
+    assert.equal(page.url(), scope);
     await checkInstall(page, scope);
     await checkRevision(page, pt, revision);
     await page.selectOption('#language', 'en');
@@ -230,7 +244,10 @@ async function main() {
     await page.reload();
     await page.getByText(pt.ui.offline_ready).waitFor();
     await checkCache(page, scope);
-    console.log('Nested launch path and offline home screen icons passed.');
+    await page.close();
+    await app.send('PWA.uninstall', { manifestId });
+    await app.detach();
+    console.log('Installed Talk and launched it offline from a nested path with cached icons.');
     console.log('Cold offline start, bilingual board, failed install, partial update and activation passed.');
   } finally {
     await profile?.close();

@@ -1,5 +1,6 @@
-"""Check the default Talk ZIP and run the browser suite on its extracted site."""
+"""Check a versioned Talk ZIP and run the browser suite on its extracted site."""
 
+import argparse
 import hashlib
 import os
 from pathlib import Path
@@ -12,10 +13,12 @@ from package_talk import ROOT, clean_revision, package, site_files
 
 
 class StaticPackage(unittest.TestCase):
+    version = "0.5.0-dev"
+
     def test_release(self):
         revision = clean_revision()
         with tempfile.TemporaryDirectory() as tmp:
-            second = package("0.5.0-dev", Path(tmp))
+            second = package(self.version, Path(tmp))
             first = ROOT / "target/talk" / second.name
             self.assertTrue(first.is_file(), "Run python3 apps/web/package_talk.py first")
             digest = hashlib.sha256(first.read_bytes()).hexdigest()
@@ -50,4 +53,8 @@ class StaticPackage(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", default=StaticPackage.version)
+    args, remaining = parser.parse_known_args()
+    StaticPackage.version = args.version
+    unittest.main(argv=[__file__, *remaining])
