@@ -40,3 +40,43 @@ fn loading_local_content_preserves_the_turn_and_bundled_controls() {
         );
     }
 }
+
+#[test]
+fn only_a_local_turn_can_select_a_personal_key_and_it_cannot_be_sent() {
+    use openvez_talk::{State, exchange::confirmed, personal_key};
+    let talk = MyTurn::load().unwrap();
+    let board = EditableBoard::from_json(LOCAL, talk.board()).unwrap();
+    let key = personal_key(board.cards()[0].id);
+    let select = Event::Select(key.clone());
+    assert_eq!(
+        talk.transition(State::default(), select.clone()).outcome,
+        Outcome::Rejected(TransitionError::UnknownMessage)
+    );
+    let mut state = State::default();
+    for event in [
+        select,
+        Event::Confirm,
+        Event::Select(MessageId::new("more_time").unwrap()),
+        Event::Resume,
+    ] {
+        let next = talk.transition_local(state, event, Some(&board));
+        assert_eq!(next.outcome, Outcome::Silent);
+        state = next.state;
+        assert_eq!(confirmed(&state), None);
+    }
+    assert_eq!(state.phase(), &Phase::Showing(key.clone()));
+    assert_eq!(
+        talk.transition_local(state.clone(), Event::Play, Some(&board))
+            .outcome,
+        Outcome::RequestLocalSpeech(key)
+    );
+    let next = talk.transition_local(
+        state,
+        Event::Select(MessageId::new("no").unwrap()),
+        Some(&board),
+    );
+    assert_eq!(
+        next.state.phase(),
+        &Phase::Reviewing(MessageId::new("no").unwrap())
+    );
+}

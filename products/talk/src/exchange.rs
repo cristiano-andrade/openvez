@@ -30,7 +30,9 @@ impl Adapter for Talk {
 /// The send button must recheck the current state when activated.
 pub fn confirmed(state: &State) -> Option<&str> {
     match state.phase() {
-        Phase::Showing(id) if !state.is_paused() => Some(id.as_str()),
+        Phase::Showing(id) if !state.is_paused() => {
+            Talk::authorize(Role::Initiator, "phrase", Some(id.as_str())).map(|_| id.as_str())
+        }
         _ => None,
     }
 }
