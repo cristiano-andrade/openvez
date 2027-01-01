@@ -30,7 +30,7 @@ The [Talk web app](../../apps/web/src/board.rs) calls Rust directly. The [UniFFI
 | Client | Integration |
 | --- | --- |
 | Swift and Kotlin/JVM | Tested on x86-64 Linux. Mobile builds remain unverified. |
-| JavaScript | Planned WebAssembly package with wasm-bindgen |
+| [JavaScript](../../bindings/wasm/README.md) | Local ES module and Wasm asset with generated TypeScript declarations. Tested in Chromium on x86-64 Linux. |
 | [Python](../../bindings/uniffi/README.md#python) | Local package tested in a clean virtual environment on x86-64 Linux. |
 | [Ruby](../../bindings/uniffi/README.md#experimental-ruby) | Experimental. Tested with MRI 3.3.8 and FFI 1.17.4 on x86-64 Linux. |
 

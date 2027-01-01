@@ -44,6 +44,8 @@ Open [localhost:3000](http://127.0.0.1:3000/). In English, select **Try My Turn*
 
 Try a bilingual conversation without a browser or server in [Rust](docs/architecture/sdks.md#use-talk-from-rust), [Swift, Kotlin or Python](bindings/uniffi/README.md). The [Ruby example](bindings/uniffi/README.md#experimental-ruby) is experimental.
 
+To embed the same conversation in your own browser app, [build the JavaScript package](bindings/wasm/README.md). It includes WebAssembly and TypeScript declarations.
+
 [`openvez-core`](crates/openvez-core/src/lib.rs) validates message IDs and [board definitions](docs/architecture/README.md#board-format). [`openvez-talk`](products/talk/src/lib.rs) handles [choices, corrections and pauses](docs/architecture/README.md#session-contract). [Run the Leptos app](apps/web/README.md) to try the Rust conversation in your browser. The portal runs separately.
 
 With [rustup](https://rustup.rs/) installed, run this from the repository root.
