@@ -32,16 +32,28 @@ fn app(talk: MyTurn) -> impl IntoView {
     let board = Board::new(talk);
     let sharing = Sharing::new(board);
     let ui = move |key: &str| sharing.named(key);
-    // Language changes redraw visible labels without replaying a previous alert.
-    let announcement = RwSignal::new(String::new());
+    // Alternate live regions so two accepted turns with identical text
+    // each populate an empty region. Only the latest notice stays on the page.
+    let first = RwSignal::new(String::new());
+    let second = RwSignal::new(String::new());
+    let announce = move |text| {
+        let (previous, next) = if first.with_untracked(String::is_empty) {
+            (second, first)
+        } else {
+            (first, second)
+        };
+        previous.set(String::new());
+        next.set(text);
+    };
     Effect::watch(
         move || sharing.link.status.get(),
-        move |_, _, _| announcement.set(sharing.notice()),
+        move |_, _, _| announce(sharing.notice()),
         false,
     );
+    // Language changes redraw visible labels without replaying a previous alert.
     Effect::watch(
         move || board.locale.get(),
-        move |_, _, _| announcement.set(String::new()),
+        move |_, _, _| announce(String::new()),
         false,
     );
     let offline = RwSignal::new(None);
@@ -83,8 +95,9 @@ fn app(talk: MyTurn) -> impl IntoView {
             </div>
             {pairing::panel(sharing.link,ui)}
             <Show when=move || !sharing.speaker()>{sharing.inbox()}</Show>
-            <div id="pair-live" class="feedback" aria-live="polite" aria-atomic="true">
-                {announcement}
+            <div id="pair-live" class="feedback">
+                <div aria-live="polite">{first}</div>
+                <div aria-live="polite">{second}</div>
             </div>
             <div class="choices" id="cards" role="group" aria-labelledby="question">{cards}</div>
             <h2 id="quick">{move || board.ui("replies")}</h2>
