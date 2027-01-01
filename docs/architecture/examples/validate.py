@@ -6,13 +6,19 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 
-def read(name):
-    return json.loads((HERE / name).read_text(encoding="utf-8"))
-
-
 def check(valid, reason):
     if not valid:
         raise ValueError(reason)
+
+
+def unique_fields(pairs):
+    fields = dict(pairs)
+    check(len(fields) == len(pairs), "duplicate JSON field")
+    return fields
+
+
+def read(name):
+    return json.loads((HERE / name).read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
 
 
 board = read("board.json")
@@ -52,3 +58,23 @@ for case in vectors["cases"]:
             check(step["effect"] in {"request_local_speech:" + key for key in messages}, case["name"])
 
 print(f"OK: {len(cards)} cards, {len(messages)} messages, 2 locales, {len(vectors['cases'])} traces")
+
+# ADR 0003 permits only a permutation of the bundled card/icon pairs.
+shared = read("shared-board.json")
+fixed = {"schema_version", "id", "default_locale", "locales", "quick_replies"}
+check(isinstance(shared, dict) and set(shared) == fixed | {"cards"}, "unexpected shared board fields")
+check(type(shared["schema_version"]) is int, "shared board version must be an integer")
+check(all(shared[key] == board[key] for key in fixed), "only card order can change")
+check(isinstance(shared["cards"], list), "expected a list of shared cards")
+check(all(isinstance(card, dict) and set(card) == {"id", "icon"} for card in shared["cards"]),
+      "unexpected shared card fields")
+check(len(shared["cards"]) == len(cards) and all(card in shared["cards"] for card in board["cards"]),
+      "shared cards must match the bundled pairs exactly")
+
+logs = read("sharing-logs.json")
+expected = [{"operation": op, "result": result}
+            for op in ("read", "replace") for result in ("ok", "denied")]
+expected.extend({"operation": "replace", "result": result} for result in ("conflict", "invalid"))
+check(isinstance(logs, list) and len(logs) == len(expected) and all(entry in logs for entry in expected),
+      "log examples must cover only the allowed operation and result pairs")
+print(f"OK: shared layout and {len(logs)} operational log examples")
