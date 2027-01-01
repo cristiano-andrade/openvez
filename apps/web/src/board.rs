@@ -1,16 +1,21 @@
 use super::speech::{self, Audio};
 use leptos::{ev, prelude::*, wasm_bindgen::JsCast};
-use openvez_core::MessageId;
-use openvez_talk::{Catalog, Event, MyTurn, Outcome, Phase, State};
+use openvez_core::{
+    MessageId,
+    editable::{EditableBoard, Phrase},
+};
+use openvez_talk::{Catalog, Event, MyTurn, Outcome, Phase, State, personal_id};
+use std::sync::Arc;
 
 #[derive(Clone, Copy)]
 pub struct Board {
     pub talk: StoredValue<MyTurn>,
     pub state: RwSignal<State>,
+    pub personal: RwSignal<Option<Arc<EditableBoard>>>,
     pub locale: RwSignal<String>,
     pub feedback: RwSignal<String>,
     pub local_id: RwSignal<u32>,
-    pub audio: ReadSignal<Audio>,
+    voices: ReadSignal<speech::Voices>,
     resume_focus: StoredValue<Option<String>>,
 }
 
@@ -19,10 +24,11 @@ impl Board {
         let locale = resolve_locale(&talk, None, window().navigator().language().as_deref());
         let board = Self {
             local_id: RwSignal::new(0),
-            audio: speech::watch(locale),
+            voices: speech::watch(),
             locale: RwSignal::new(locale.to_owned()),
             talk: StoredValue::new(talk),
             state: RwSignal::new(State::default()),
+            personal: RwSignal::new(None),
             feedback: RwSignal::new(String::new()),
             resume_focus: StoredValue::new(None),
         };
@@ -47,7 +53,7 @@ impl Board {
             let browser = window().navigator().language();
             let locale = resolve_locale(talk, language, browser.as_deref());
             if locale != self.locale.get_untracked() {
-                speech::set_language(locale);
+                speech::stop();
                 self.locale.set(locale.to_owned());
                 self.feedback.set(self.summary());
             }
@@ -63,8 +69,42 @@ impl Board {
         self.translate(|catalog| catalog.ui(key).expect("validated control").to_owned())
     }
 
+    fn personal_phrase(self, id: &MessageId) -> Option<Phrase> {
+        let key = personal_id(id)?;
+        self.personal
+            .with(|board| board.as_ref()?.phrase(key, &self.locale.get()).cloned())
+    }
+
     pub fn label(self, id: &MessageId) -> String {
+        if personal_id(id).is_some() {
+            return self
+                .personal_phrase(id)
+                .map(|p| p.label)
+                .unwrap_or_default();
+        }
         self.translate(|catalog| catalog.message(id).expect("validated choice").label.clone())
+    }
+
+    pub fn language(self, id: &MessageId) -> String {
+        self.personal_phrase(id)
+            .map(|p| p.locale)
+            .unwrap_or_else(|| self.locale.get())
+    }
+
+    pub fn sentence_language(self) -> String {
+        let state = self.state.get();
+        match selected(&state) {
+            Some(id) if !state.is_paused() => self.language(id),
+            _ => self.locale.get(),
+        }
+    }
+
+    pub fn audio(self) -> Audio {
+        self.voices.get().status(&self.sentence_language())
+    }
+
+    pub fn partner_audio(self) -> Audio {
+        self.voices.get().status(&self.locale.get())
     }
 
     pub fn sentence(self) -> String {
@@ -76,7 +116,10 @@ impl Board {
         } else {
             return String::new();
         };
-        self.translate(|catalog| catalog.message(&id).expect("validated choice").text.clone())
+        if let Some(phrase) = self.personal_phrase(&id) {
+            return phrase.text;
+        }
+        self.translate_id(id.as_str())
     }
 
     pub fn translate_id(self, key: &str) -> String {
@@ -137,11 +180,12 @@ impl Board {
         };
         let cleared = matches!(event, Event::Correct | Event::Reset);
         let confirming = matches!(event, Event::Confirm);
-        let next = self.talk.with_value(|talk| talk.transition(state, event));
-        if let Outcome::RequestLocalSpeech(id) = next.outcome {
-            let text = self
-                .translate(|catalog| catalog.message(&id).expect("validated choice").text.clone());
-            speech::speak(&text, false);
+        let next = self.talk.with_value(|talk| {
+            self.personal
+                .with_untracked(|board| talk.transition_local(state, event, board.as_deref()))
+        });
+        if let Outcome::RequestLocalSpeech(_) = next.outcome {
+            untrack(|| speech::speak(&self.sentence(), false, &self.sentence_language()));
             return;
         }
         if self.state.with_untracked(|current| *current == next.state) {
@@ -159,6 +203,9 @@ impl Board {
             // Send can disappear and Play can become disabled during a pause.
             let on_heading = if focus(&target) {
                 target == "turn"
+            } else if cleared {
+                focus("choice-no");
+                false
             } else {
                 focus("turn")
             };
@@ -174,7 +221,7 @@ impl Board {
     }
 }
 
-fn focus(id: &str) -> bool {
+pub fn focus(id: &str) -> bool {
     let doc = document();
     let Some(element) = doc.get_element_by_id(id) else {
         return false;

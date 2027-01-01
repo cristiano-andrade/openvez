@@ -116,6 +116,33 @@ module.exports = async function checkSpeech(browser, loadApp) {
     assert.equal(await page.innerText('#unavailable'), ui.audio_unavailable);
     await page.click('#correct');
 
+    // Changing the interface language must not change the voice for a fallback phrase.
+    await page.selectOption('#language', locale);
+    await page.click('#settings');
+    await page.fill('#card-label', 'A');
+    await page.fill('#card-text', 'A.');
+    await page.click('#review-board');
+    await page.click('#save-board');
+    await page.getByText(ui.board_saved).waitFor();
+    await page.click('#settings');
+    await page.selectOption('#language', other.locale);
+    await addVoices();
+    await page.click('#choice-personal-2');
+    await page.click('#confirm');
+    assert.equal(await page.getAttribute('#sentence', 'lang'), locale);
+    assert.equal((await counts())[0], 8);
+    await page.evaluate(tag => {
+      speechSynthesis.voices = speechSynthesis.voices.filter(v => !v.lang.startsWith(tag));
+      speechSynthesis.dispatchEvent(new Event('voiceschanged'));
+    }, locale);
+    assert.ok(await audio.isDisabled(), 'Only the interface language has a local voice');
+    await page.evaluate(() => { speechSynthesis.voices = []; });
+    await addVoices();
+    await audio.click();
+    assert.equal(await page.evaluate(() => speechSynthesis.calls.at(-1).lang), locale === 'en' ? 'en-GB' : 'pt-BR');
+    await page.click('#correct');
+    await page.selectOption('#language', locale);
+
     await page.evaluate(() => {
       speechSynthesis.speak = () => { throw new DOMException('Playback failed'); };
       speechSynthesis.dispatchEvent(new Event('voiceschanged'));

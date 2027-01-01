@@ -303,3 +303,27 @@ html[data-large] { font-size: 200%; }
   #pair-peer { flex-wrap: wrap; }
   #pair-peer::after { top: 20px; }
 }
+
+.library { align-items: end; }
+.library h2, #board-preview { width: 100%; margin: 0; }
+.library label { flex: 1 1 16rem; min-width: 0; font-weight: 700; }
+.library input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--ov-touch-target);
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: var(--ov-surface);
+  color: var(--ov-ink);
+  border: 2px solid var(--ov-product-tone);
+  border-radius: var(--ov-radius-control);
+  font: inherit;
+}
+#board-preview {
+  box-sizing: border-box;
+  padding: 16px;
+  border-radius: var(--ov-radius-control);
+  background: var(--ov-soft);
+}
+#board-notice:empty { margin-top: -16px; }

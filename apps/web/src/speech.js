@@ -1,13 +1,12 @@
 // Only the current utterance belongs to Talk. Never queue a second request.
 let active;
 let received;
-let locale;
 let report;
 
-function localVoice() {
+function localVoice(requested) {
   try {
     if (typeof window.SpeechSynthesisUtterance !== 'function') return;
-    const language = locale.toLowerCase();
+    const language = requested.toLowerCase();
     const voices = window.speechSynthesis.getVoices().filter(voice =>
       voice.localService === true && typeof voice.lang === 'string');
     return voices.find(voice => voice.lang.toLowerCase() === language) ||
@@ -17,27 +16,22 @@ function localVoice() {
   }
 }
 
-function refresh() {
-  if (!active) report(!!localVoice(), false);
+// A personal phrase may fall back to a different language than the controls.
+function refresh(failed) {
+  report(failed !== 'en' && !!localVoice('en'),
+    failed !== 'pt-BR' && !!localVoice('pt-BR'), !!active);
 }
 
-export function watchSpeech(language, callback) {
+export function watchSpeech(callback) {
   report = callback;
-  locale = language;
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stop();
   });
   try {
-    window.speechSynthesis?.addEventListener('voiceschanged', refresh);
+    window.speechSynthesis?.addEventListener('voiceschanged', () => refresh());
   } catch {
     // Some browsers deny access to speech or provide no voice notifications.
   }
-  refresh();
-}
-
-export function setLanguage(language) {
-  stop();
-  locale = language;
   refresh();
 }
 
@@ -49,7 +43,7 @@ export function stop() {
     window.speechSynthesis.cancel();
     refresh();
   } catch {
-    report(false, false);
+    report(false, false, false);
   }
 }
 
@@ -57,10 +51,10 @@ export function stopReceived() {
   if (received) stop();
 }
 
-export function speak(text, fromPartner) {
+export function speak(text, fromPartner, language) {
   if (active || document.hidden) return;
-  const voice = localVoice();
-  if (!voice) return report(false, false);
+  const voice = localVoice(language);
+  if (!voice) return refresh(language);
   try {
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.voice = voice;
@@ -73,14 +67,14 @@ export function speak(text, fromPartner) {
     utterance.onerror = () => {
       if (active !== utterance) return;
       active = undefined;
-      report(false, false);
+      refresh(language);
     };
     received = fromPartner;
     active = utterance;
-    report(true, true);
+    refresh();
     window.speechSynthesis.speak(utterance);
   } catch {
     active = undefined;
-    report(false, false);
+    refresh(language);
   }
 }

@@ -62,9 +62,21 @@ Confirm a message, then choose **Play message**. Talk uses a matching voice only
 
 ## Remember display settings
 
-Changes last for this visit unless you choose **Settings → Save on this device**. Talk saves only language, text size, contrast and reduced motion in this browser. If storage is unavailable, you can still use the board.
+Changes last for this visit unless you choose **Settings → Save on this device**. This saves language, text size, contrast and reduced motion separately from your cards. If storage is unavailable, you can still use the original board.
 
 **Clear saved settings** restores the browser language or, if unsupported, Brazilian Portuguese. It keeps the current message on screen. Reload to start an empty turn.
+
+## Save and recover a personal board
+
+1. Open **Settings → My cards**. Enter a label and a phrase in the language shown. The first card sets the board language.
+2. Choose **Review card**. Check the text, then choose **Save board** or **Cancel**. Anyone using this browser profile can read saved cards.
+3. Find **My cards** below the quick replies. If a turn is in progress, finish it to see the change. Personal cards work offline and have no Send button.
+
+Reopen the same address in the same browser profile. Talk tries the latest save, then the previous valid copy, then the original board. Clearing site data can remove both copies.
+
+If a save fails, the previous board stays intact. Free up space if needed and retry. If another tab saved first, copy your draft before choosing **Discard draft and reload board**.
+
+To erase personal cards, choose **Restore original board → Delete personal cards**. This also erases the recovery copy. It keeps display settings and the current turn.
 
 ## Check keyboard and screen reader access
 
@@ -114,7 +126,7 @@ NODE_PATH="$tools_dir/node_modules" node scripts/check-pair.cjs
 
 The [test](../../scripts/check-controls.cjs) compares the board with the [Rust examples](../../docs/architecture/examples/transitions.json) after disconnecting the network. It checks focus and names in Chrome’s accessibility tree, including one- and two-column layouts. It also covers contrast, target sizes, forced colors, reduced motion, 200% text, system fonts and a blocked WebAssembly download.
 
-The same command [checks IndexedDB](../../scripts/check-preferences.cjs) before and after a turn, reload and reset. It also [simulates speech](../../scripts/check-speech.cjs) to check cancellation, missing voices and playback errors.
+The same command [checks display settings](../../scripts/check-preferences.cjs) and [simulates speech](../../scripts/check-speech.cjs). The [board revision tests](../../scripts/check-revisions.cjs) run with the offline test and cover conflicting tabs, interrupted writes, unavailable storage, quota errors and damaged data.
 
 The [offline test](../../scripts/check-offline.cjs) installs Talk in a temporary Chromium profile, launches it with the server disconnected, decodes the home screen icons offline and tests recovery after an incomplete update or cache eviction. The [session checks](../../scripts/check-session.cjs) inspect requests, console output, storage and browser history during keyboard and simulated touch input.
 
