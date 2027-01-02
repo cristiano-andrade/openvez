@@ -51,6 +51,8 @@ async function checkExamples(page, activate, messages) {
   const captions = await page.locator('dialog dl').first().locator('dt').evaluateAll(terms =>
     Object.fromEntries(terms.map(term => [term.textContent, term.nextElementSibling.textContent])));
   assert.deepEqual(captions, Object.fromEntries(cards.map(card => [card.name, card.caption])));
+  await page.keyboard.press('Escape');
+  await page.locator('dialog').waitFor({ state: 'hidden' });
 }
 
 async function portalChecks(page, catalog, tap) {
