@@ -16,19 +16,19 @@ For [two-device sessions](docs/architecture/decisions/0002-local-first.md), chec
 2. Write code, docs, issues and pull requests in English. Keep portal text and messages in sync in English and Brazilian Portuguese.
 3. Check the part you changed. Include a regression test for a bug when possible.
 
-| Change | Where to start | What to check |
-| --- | --- | --- |
-| Documentation | [README](README.md) | Follow the steps and open the links. |
-| Portal | [Run the demo](README.md#run-the-demo) | Follow the [portal checks](docs/portal.md) in both languages. |
-| Talk web app | [Build My Turn](apps/web/README.md#run-locally) | Run the [browser checks](apps/web/README.md#run-the-browser-checks) after rebuilding. |
-| Board messages | [Example catalogs](docs/architecture/examples/) | Keep IDs stable. Run the Python checks below and `cargo test -p openvez-talk --locked`. |
-| Board API | [Local PostgreSQL setup](apps/board-api/README.md#test-locally) | Run `python3 apps/board-api/tests/postgres.py` for permissions and concurrent writes. |
-| Board recovery | [Operator guide](apps/board-api/RECOVERY.md) | Restore a synthetic snapshot and check disconnected use. |
-| HTTP contract or client | [Node.js setup](bindings/http/README.md#test-the-package) | Review the OpenAPI diff and run `cargo xtask sdk test http-typescript`. |
-| Rust | [Architecture](docs/architecture/README.md) | Run the Rust checks below. |
-| Shared SDK changes | [SDK checks](bindings/README.md) | Run `cargo xtask sdk test --all` or replace `--all` with a client name. |
-| Native bindings | [UniFFI examples](bindings/uniffi/README.md) | Run Swift, Kotlin, Python and experimental Ruby against the shared conversations. |
-| JavaScript bindings | [Browser example](bindings/wasm/README.md#test-the-package) | Run `bindings/wasm/check.sh` to test the installed package offline in Chrome. |
+| Change                  | Where to start                                                  | What to check                                                                           |
+| ----------------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Documentation           | [README](README.md)                                             | Follow the steps and open the links.                                                    |
+| Portal                  | [Run the demo](README.md#run-the-demo)                          | Follow the [portal checks](docs/portal.md) in both languages.                           |
+| Talk web app            | [Build My Turn](apps/web/README.md#run-locally)                 | Run the [browser checks](apps/web/README.md#run-the-browser-checks) after rebuilding.   |
+| Board messages          | [Example catalogs](docs/architecture/examples/)                 | Keep IDs stable. Run the Python checks below and `cargo test -p openvez-talk --locked`. |
+| Board API               | [Local PostgreSQL setup](apps/board-api/README.md#test-locally) | Run `python3 apps/board-api/tests/postgres.py` for permissions and concurrent writes.   |
+| Board recovery          | [Operator guide](apps/board-api/RECOVERY.md)                    | Restore a synthetic snapshot and check disconnected use.                                |
+| HTTP contract or client | [Node.js setup](bindings/http/README.md#test-the-package)       | Review the OpenAPI diff and run `cargo xtask sdk test http-typescript`.                 |
+| Rust                    | [Architecture](docs/architecture/README.md)                     | Run the Rust checks below.                                                              |
+| Shared SDK changes      | [SDK checks](bindings/README.md)                                | Run `cargo xtask sdk test --all` or replace `--all` with a client name.                 |
+| Native bindings         | [UniFFI examples](bindings/uniffi/README.md)                    | Run Swift, Kotlin, Python and experimental Ruby against the shared conversations.       |
+| JavaScript bindings     | [Browser example](bindings/wasm/README.md#test-the-package)     | Run `bindings/wasm/check.sh` to test the installed package offline in Chrome.           |
 
 ### Example data and roadmap
 

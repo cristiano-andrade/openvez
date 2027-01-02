@@ -11,12 +11,12 @@ cargo install uniffi --version 0.33.0 --locked --features cli --bin uniffi-bindg
 cargo fetch --locked
 ```
 
-| Client | Tested locally on Debian 13 with Rust 1.101.0 | Run offline |
-| --- | --- | --- |
-| Swift | Swift 6.1.3, `OpenVezTalk` module and shared library | `bindings/uniffi/check.sh swift` |
-| Kotlin/JVM | Kotlin 2.2.21, OpenJDK 21, JNA 5.17.0 and `OpenVezTalk.jar` | `bindings/uniffi/check.sh kotlin` |
-| Python | CPython 3.12.14 and 3.13.5 with `venv` | `bindings/uniffi/check.sh python` |
-| Ruby (experimental) | MRI 3.3.8 and FFI 1.17.4 | `bindings/uniffi/check.sh ruby` |
+| Client              | Tested locally on Debian 13 with Rust 1.101.0               | Run offline                       |
+| ------------------- | ----------------------------------------------------------- | --------------------------------- |
+| Swift               | Swift 6.1.3, `OpenVezTalk` module and shared library        | `bindings/uniffi/check.sh swift`  |
+| Kotlin/JVM          | Kotlin 2.2.21, OpenJDK 21, JNA 5.17.0 and `OpenVezTalk.jar` | `bindings/uniffi/check.sh kotlin` |
+| Python              | CPython 3.12.14 and 3.13.5 with `venv`                      | `bindings/uniffi/check.sh python` |
+| Ruby (experimental) | MRI 3.3.8 and FFI 1.17.4                                    | `bindings/uniffi/check.sh ruby`   |
 
 For Swift, put `swiftc` on your path. For Kotlin, install Java 21, curl and unzip, then run [`bindings/uniffi/fetch-kotlin.sh`](fetch-kotlin.sh) once while online. It verifies the compiler and JARs. Only the example uses Gson to read test data.
 
@@ -65,10 +65,10 @@ Python and Ruby use `start_session` and `local_speech_id`. Their generated objec
 
 Match the Swift `TalkError` case or Kotlin `TalkException` subclass. For an invalid ID, catch `TalkError.InvalidId` in Python or rescue `OpenvezUniffi::TalkError::InvalidId` in Ruby. The first three errors leave the session unchanged and request no speech.
 
-| Case | Code | Recovery |
-| --- | --- | --- |
-| `InvalidId` | `invalid_id` | Use a nonblank ID without surrounding whitespace. |
-| `UnknownMessage` | `unknown_message` | Choose an ID from the current board. |
-| `InvalidTransition` | `invalid_transition` | Read the state and offer a [valid action](../../docs/architecture/README.md#session-contract). |
-| `InvalidContent` | `invalid_content` | Check the bundled board and catalogs. |
-| `SessionUnavailable` | `session_unavailable` | Release the affected handle and start a fresh turn. |
+| Case                 | Code                  | Recovery                                                                                       |
+| -------------------- | --------------------- | ---------------------------------------------------------------------------------------------- |
+| `InvalidId`          | `invalid_id`          | Use a nonblank ID without surrounding whitespace.                                              |
+| `UnknownMessage`     | `unknown_message`     | Choose an ID from the current board.                                                           |
+| `InvalidTransition`  | `invalid_transition`  | Read the state and offer a [valid action](../../docs/architecture/README.md#session-contract). |
+| `InvalidContent`     | `invalid_content`     | Check the bundled board and catalogs.                                                          |
+| `SessionUnavailable` | `session_unavailable` | Release the affected handle and start a fresh turn.                                            |

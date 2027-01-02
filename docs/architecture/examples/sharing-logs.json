@@ -1,8 +1,8 @@
 [
-  {"operation": "read", "result": "ok"},
-  {"operation": "read", "result": "denied"},
-  {"operation": "replace", "result": "ok"},
-  {"operation": "replace", "result": "denied"},
-  {"operation": "replace", "result": "conflict"},
-  {"operation": "replace", "result": "invalid"}
+  { "operation": "read", "result": "ok" },
+  { "operation": "read", "result": "denied" },
+  { "operation": "replace", "result": "ok" },
+  { "operation": "replace", "result": "denied" },
+  { "operation": "replace", "result": "conflict" },
+  { "operation": "replace", "result": "invalid" }
 ]

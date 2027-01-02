@@ -6,9 +6,9 @@ The [Rust workspace](../../Cargo.toml) shares board data across clients. The [po
 
 This decision applies across OpenVez products. Talk and its [local clients](sdks.md) work offline. The self-hosted board API is optional. Managed Cloud services are planned. Contributors can build, test and run the public project without private repository access, Cloud credentials or a subscription.
 
-| Repository | Scope |
-| --- | --- |
-| `openvez` (public) | Rust core, product logic, accessible clients, offline operation, local integrations, SDKs, versioned contracts, examples and the optional self-hosted board service. |
+| Repository                | Scope                                                                                                                                                                               |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `openvez` (public)        | Rust core, product logic, accessible clients, offline operation, local integrations, SDKs, versioned contracts, examples and the optional self-hosted board service.                |
 | `openvez-cloud` (private) | Managed hosting, account and organization management, tenant isolation, subscriptions, billing, opt-in board synchronization and backup, AWS deployment and operational monitoring. |
 
 The public code and documentation remain under [Apache 2.0](../../LICENSE). Others may offer commercial services using that code under the license terms. The [brand exclusions](../../README.md#license) still apply. The private implementation and commercial service terms are maintained separately.
@@ -27,13 +27,13 @@ For example, changing how a board is validated belongs in Core. Enforcing an org
 
 ## Components
 
-| Component | Responsibility |
-| --- | --- |
-| [`openvez-core`](../../crates/openvez-core/src/lib.rs) | Validate IDs and board definitions. Enforce roles and track consent and receipts in a paired session. |
-| [`openvez-talk`](../../products/talk/src/lib.rs) | Load My Turn, resolve icons and translations, and apply conversation events. |
-| [`openvez-web`](../../apps/web/README.md) | Render the Talk state with Leptos and WebAssembly. Handle language and focus in the browser. Build with Trunk. |
+| Component                                                   | Responsibility                                                                                                                                      |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`openvez-core`](../../crates/openvez-core/src/lib.rs)      | Validate IDs and board definitions. Enforce roles and track consent and receipts in a paired session.                                               |
+| [`openvez-talk`](../../products/talk/src/lib.rs)            | Load My Turn, resolve icons and translations, and apply conversation events.                                                                        |
+| [`openvez-web`](../../apps/web/README.md)                   | Render the Talk state with Leptos and WebAssembly. Handle language and focus in the browser. Build with Trunk.                                      |
 | [`openvez-session-host`](../../apps/session-host/README.md) | Serve two clients and relay authorized events in memory. [Add a product](../../apps/session-host/README.md#add-a-product) with its own permissions. |
-| [`openvez-board-api`](../../apps/board-api/README.md) | Authorize reads and conditional changes to card order in PostgreSQL. |
+| [`openvez-board-api`](../../apps/board-api/README.md)       | Authorize reads and conditional changes to card order in PostgreSQL.                                                                                |
 
 OpenVez Core is the shared Rust library. Its [illustration](../brand/assets/core.webp) and design tokens are retained for developers. A broader accessible control library is a proposal. For example, keyboard support could let a student turn the pages of a story while reading it aloud to the class.
 
@@ -72,16 +72,16 @@ Start with `State::default()`. Pass the current state and one event to [`talk.tr
 
 Give each choice one focus stop. Keep the bundled board available if a replacement fails validation. Prefer the person's explicit language, then a supported browser language. `talk.catalog(None)` uses the board default (`pt-BR`). A language change keeps the selected ID, updates the document language and stops audio.
 
-| Action | Result |
-| --- | --- |
-| Choose a message | Preview its sentence in `reviewing`. A new choice replaces the previous one. |
-| Confirm | Move a preview to `showing`. Keep correction available. |
-| Correct | Clear a preview or confirmed message and return to `choosing`. Restore focus to the original card when possible. **No** is a message. **That’s not it** corrects a choice. |
-| Reset | Clear the turn from any state, including a pause. Restore focus to the original card when possible. |
-| Ask for more time | Pause without a timer. Preserve the previous phase and focus. Repeated requests keep the same pause. Confirm, Correct and Play are unavailable until the person resumes or starts a new choice. |
-| Resume | Restore the saved phase and focus. A different choice during a pause starts a new preview instead. |
-| Play | Request speech once for a confirmed message outside a pause. Use a matching voice only when the browser identifies it as local. Keep text visible on failure. |
-| Unknown ID or invalid event | Return `unknown_message` or `invalid_transition`. Keep the state and request no speech. |
+| Action                      | Result                                                                                                                                                                                          |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Choose a message            | Preview its sentence in `reviewing`. A new choice replaces the previous one.                                                                                                                    |
+| Confirm                     | Move a preview to `showing`. Keep correction available.                                                                                                                                         |
+| Correct                     | Clear a preview or confirmed message and return to `choosing`. Restore focus to the original card when possible. **No** is a message. **That’s not it** corrects a choice.                      |
+| Reset                       | Clear the turn from any state, including a pause. Restore focus to the original card when possible.                                                                                             |
+| Ask for more time           | Pause without a timer. Preserve the previous phase and focus. Repeated requests keep the same pause. Confirm, Correct and Play are unavailable until the person resumes or starts a new choice. |
+| Resume                      | Restore the saved phase and focus. A different choice during a pause starts a new preview instead.                                                                                              |
+| Play                        | Request speech once for a confirmed message outside a pause. Use a matching voice only when the browser identifies it as local. Keep text visible on failure.                                   |
+| Unknown ID or invalid event | Return `unknown_message` or `invalid_transition`. Keep the state and request no speech.                                                                                                         |
 
 Stop playback on **Stop**, any state change or a hidden page. Keep choices in memory only. Clear the session on exit and when restoring a page from browser history. Exclude choices from URLs, logs, analytics, crash reports and sync.
 

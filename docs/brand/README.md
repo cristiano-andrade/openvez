@@ -24,13 +24,13 @@ Use the product identifiers in [tokens.json](tokens.json) for the eight public p
 
 Use the [design tokens](tokens.json) and [CSS](tokens.css) with the local fonts. Select a product with `data-ov-product="talk"` and high contrast with `data-ov-contrast="high"`. Keep a visible text label for each choice.
 
-| Element | Guidance |
-| --- | --- |
-| Headings and cards | Nunito 700. Start headings at 2.125 rem. |
-| Body and controls | DM Sans 400 or 700, 1.0625 rem, 1.55 line height. Fall back to system fonts. |
-| Targets | At least 48 × 48 CSS px. Use 4 px spacing increments. |
-| Focus | Use `.ov-focus` on light surfaces and a light outline on dark ones. Keep a 3 px outline with a 5 px offset. |
-| Contrast | Use at least 4.5:1 for text and 3:1 for essential controls. Navy on yellow gives 10.68:1. White on yellow gives only 1.50:1. |
+| Element            | Guidance                                                                                                                     |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| Headings and cards | Nunito 700. Start headings at 2.125 rem.                                                                                     |
+| Body and controls  | DM Sans 400 or 700, 1.0625 rem, 1.55 line height. Fall back to system fonts.                                                 |
+| Targets            | At least 48 × 48 CSS px. Use 4 px spacing increments.                                                                        |
+| Focus              | Use `.ov-focus` on light surfaces and a light outline on dark ones. Keep a 3 px outline with a 5 px offset.                  |
+| Contrast           | Use at least 4.5:1 for text and 3:1 for essential controls. Navy on yellow gives 10.68:1. White on yellow gives only 1.50:1. |
 
 Try the [board controls locally](../../apps/web/README.md). Check keyboard focus, screen readers, forced colors, reduced motion and text enlarged to 200%. Pair colors with text or shape.
 
