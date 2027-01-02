@@ -35,6 +35,8 @@ For example, changing how a board is validated belongs in Core. Enforcing an org
 | [`openvez-session-host`](../../apps/session-host/README.md) | Serve two clients and relay authorized events in memory. [Add a product](../../apps/session-host/README.md#add-a-product) with its own permissions. |
 | [`openvez-board-api`](../../apps/board-api/README.md) | Authorize reads and conditional changes to card order in PostgreSQL. |
 
+OpenVez Core is the shared Rust library. Its [illustration](../brand/assets/core.webp) and design tokens are retained for developers. A broader accessible control library is a proposal. For example, keyboard support could let a student turn the pages of a story while reading it aloud to the class.
+
 Keep core and Talk independent of the browser, clocks, network and storage. See [why we share Rust code](decisions/0001-rust-workspace.md) and [what stays on the device](decisions/0002-local-first.md).
 
 ## Board format

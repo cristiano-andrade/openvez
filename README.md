@@ -1,6 +1,6 @@
 # <img src="docs/brand/assets/mark.svg" alt="" width="40" height="40"> OpenVez
 
-OpenVez exists so everyone can take part in family conversations, in the classroom and in decisions about their own life. **My Turn**, the first OpenVez Talk prototype, helps people who cannot rely on speech to communicate. At a party, a child can choose a picture to tell his mother “I want to rest.” They can find a quiet spot together.
+OpenVez exists so the people we love can express how they feel, learn and make their own choices. **My Turn**, the first OpenVez Talk prototype, helps people who cannot rely on speech to communicate. As you reach for your keys to leave, your dad might choose a [personal card](apps/web/README.md#save-and-recover-a-personal-board) that says “Stay a little longer?” You put your keys away and sit down beside him.
 
 [Open Talk](https://cristiano-andrade.github.io/openvez/talk/) · [Download Talk](https://github.com/cristiano-andrade/openvez/releases) · [Try the portal demo](https://cristiano-andrade.github.io/openvez/) · [Contribute](CONTRIBUTING.md) · [Roadmap](https://github.com/cristiano-andrade/openvez/milestones)
 
@@ -16,19 +16,18 @@ To [try two devices](apps/session-host/README.md), pair with someone you trust. 
 
 You can build and run OpenVez without a Cloud account. This public repository includes the apps, shared Rust code and an optional [self-hosted board API](apps/board-api/README.md). The managed service will live in a separate private repository. See [how Community and Cloud work together](docs/architecture/README.md#openvez-community-and-cloud).
 
-## Explore the nine products
+## Explore OpenVez
 
-The [product guide](docs/brand/institutional.md) explains our mission, vision and values. OpenVez Talk has a working prototype. The other eight products are in planning.
+The [product guide](docs/brand/institutional.md) explains our mission, vision and values. OpenVez Talk has a working prototype. The other seven are proposals.
 
-| What would you like to do? | Products |
+| Everyday needs | Products |
 | --- | --- |
-| Express a need without speech, wish a daughter a happy birthday or follow a conversation at dinner | OpenVez Talk, OpenVez Voice, OpenVez Listen |
+| Express affection without speaking, wish a daughter a happy birthday or share a joke at dinner | OpenVez Talk, OpenVez Voice, OpenVez Listen |
 | Learn to read and write or follow a task step by step | OpenVez Learn, OpenVez Focus |
 | Navigate a screen with your eyes | OpenVez Sight |
 | Remember appointments or coordinate care | OpenVez Memory, OpenVez Care |
-| Build accessible applications | OpenVez Core |
 
-[English infographic](apps/portal/assets/OpenVez-9-EN.png) · [Brazilian Portuguese infographic](apps/portal/assets/OpenVez-9-PT-BR.png) · [Text version](docs/brand/institutional.md#products)
+[English infographic](apps/portal/assets/OpenVez-EN.png) · [Brazilian Portuguese infographic](apps/portal/assets/OpenVez-PT-BR.png) · [Text version](docs/brand/institutional.md#products)
 
 ## Run the demo
 

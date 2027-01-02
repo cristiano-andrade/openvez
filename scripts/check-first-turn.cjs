@@ -22,11 +22,12 @@ async function layout(page) {
   assert.deepEqual(failures, []);
 }
 
-async function checkExamples(page, activate, messages) {
+async function checkExamples(page, activate, { ui, messages, locale }) {
+  const personal = locale === 'pt-BR' ? 'Eu te amo.' : 'I love you.';
   const cards = await page.locator('main .product').evaluateAll(nodes => nodes.map(node => ({
     id: node.dataset.product,
     name: node.querySelector('.prod-name').textContent,
-    caption: (node.querySelector('.prod-copy strong') || node.querySelector('.prod-copy')).textContent
+    caption: node.querySelector('.prod-copy').textContent
   })));
   const examples = new Set();
   for (const { id, name } of cards) {
@@ -37,10 +38,14 @@ async function checkExamples(page, activate, messages) {
     assert.ok(example.trim() && !examples.has(example), name);
     examples.add(example);
     const talk = name === 'OpenVez Talk';
+    const description = await page.innerText('dialog .example + p');
+    assert.ok(description.trim() && description !== example, name);
     assert.equal(await page.locator('dialog [data-demo]').count(), talk ? 1 : 0);
     if (talk) {
-      assert.equal(await page.innerText('#catalog .request'), messages.rest.text);
-      assert.ok(example.includes(messages.water.label) && example.includes(messages.water.text));
+      assert.equal(await page.innerText('#catalog .personal-message'), personal);
+      assert.ok(description.includes(ui.settings) && description.includes(ui.personal));
+      assert.ok((await page.innerText('#catalog .prod-copy strong')).trim());
+      assert.ok(!Object.values(messages).some(message => message.text === personal));
     }
     await layout(page);
     await page.keyboard.press('Escape');
@@ -50,7 +55,12 @@ async function checkExamples(page, activate, messages) {
   await activate('dialog summary');
   const captions = await page.locator('dialog dl').first().locator('dt').evaluateAll(terms =>
     Object.fromEntries(terms.map(term => [term.textContent, term.nextElementSibling.textContent])));
-  assert.deepEqual(captions, Object.fromEntries(cards.map(card => [card.name, card.caption])));
+  // Talk has a shorter print caption with the same example of a personal card.
+  assert.deepEqual(Object.keys(captions), cards.map(card => card.name));
+  assert.ok(captions['OpenVez Talk'].includes(personal.slice(0, -1)));
+  for (const card of cards) {
+    if (card.name !== 'OpenVez Talk') assert.equal(captions[card.name], card.caption);
+  }
   await page.keyboard.press('Escape');
   await page.locator('dialog').waitFor({ state: 'hidden' });
 }
@@ -93,9 +103,15 @@ async function portalChecks(page, catalog, tap) {
     sections.map(s => Array.from(s.querySelectorAll('.prod-name span'), el => el.textContent)));
   assert.deepEqual(groups, [['Voice', 'Listen'], ['Learn', 'Focus'], ['Sight'], ['Memory', 'Care']]);
   assert.equal(await page.innerText('#catalog .prod-name'), 'OpenVez Talk');
-  assert.equal(await page.innerText('#toolkit .prod-name'), 'OpenVez Core');
-  assert.equal(await page.locator('main .product[aria-haspopup="dialog"]').count(), 9);
-  await checkExamples(page, activate, messages);
+  const names = ['Talk', ...groups.flat()].map(name => 'OpenVez ' + name);
+  assert.deepEqual(await page.locator('main .product[aria-haspopup="dialog"] .prod-name').allTextContents(), names);
+  assert.deepEqual(await page.locator('#product-menu button').allTextContents(), names);
+  assert.deepEqual(await page.locator('.contribute a').evaluateAll(links => links.map(a => a.href)), [
+    'https://github.com/cristiano-andrade/openvez',
+    'https://github.com/cristiano-andrade/openvez/blob/main/docs/architecture/README.md'
+  ]);
+  assert.doesNotMatch(await page.textContent('main'), /\bcore\b/i);
+  await checkExamples(page, activate, catalog);
   assert.equal(await page.getAttribute('footer .repository', 'href'), 'https://github.com/cristiano-andrade/openvez');
   for (const selector of ['#access', '.hero [data-demo]', '#privacy', '.footer-access']) {
     assert.equal(await page.getAttribute(selector, 'aria-haspopup'), 'dialog');
@@ -168,6 +184,7 @@ async function checkFirstTurn(browser, portal, catalog, width) {
     await page.click('#lang-toggle');
     await page.click('[data-locale="' + locale.slice(0, 2) + '"]');
     await portalChecks(page, catalog, mobile);
+    const personal = await page.innerText('#catalog .personal-message');
     assert.equal(await page.evaluate(() => window.spoke), undefined);
     assert.deepEqual(await page.evaluate(() => Object.keys(localStorage)), ['ov-lang']);
 
@@ -240,6 +257,25 @@ async function checkFirstTurn(browser, portal, catalog, width) {
     await choose('#confirm');
     assert.equal(await page.innerText('#sentence'), messages.water.text);
     assert.equal(await page.innerText('#status'), ui.showing);
+    assert.equal(await page.evaluate(() => window.spoke), undefined);
+    await layout(page);
+
+    // Create the featured personal message locally and verify that it requires confirmation.
+    await choose('#reset');
+    await choose('#settings');
+    await page.fill('#card-label', personal);
+    await page.fill('#card-text', personal);
+    await choose('#review-board');
+    assert.equal(await page.innerText('#board-preview p'), personal);
+    await choose('#save-board');
+    await page.getByText(ui.board_saved).waitFor();
+    await choose('#back-board');
+    await choose('#personal-cards button');
+    assert.equal(await page.innerText('#sentence'), personal);
+    assert.equal(await page.innerText('#status'), ui.review);
+    await choose('#confirm');
+    assert.equal(await page.innerText('#status'), ui.showing);
+    assert.equal(await page.innerText('#sentence'), personal);
     assert.equal(await page.evaluate(() => window.spoke), undefined);
     await layout(page);
     assert.deepEqual(errors, []);
