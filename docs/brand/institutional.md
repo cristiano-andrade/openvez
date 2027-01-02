@@ -27,17 +27,17 @@ A family member, friend or teacher may be the first person to find OpenVez. [Try
 
 | Product | Purpose | Availability |
 | --- | --- | --- |
-| OpenVez Talk | For people who can’t rely on speech to communicate. A child uses a picture to tell his mother he wants to rest. Together they find a quiet place. | My Turn prototype |
-| OpenVez Learn | Learn to read with familiar words from home. A child and parent make a shopping list. Adults learning to read again could practise with messages from relatives. | Planned |
-| OpenVez Voice | Wish a daughter a happy birthday in a familiar voice. A father could write the message and choose when to play it. Creating a digital version of his voice would require his permission. | Planned |
-| OpenVez Listen | Follow the dinner conversation with captions. A granddaughter could follow her grandmother’s story and type a reply. Visual or vibration alerts could signal the doorbell. | Planned |
-| OpenVez Focus | Pick up a task after a break. A child and parent check what still needs to go in the school bag. | Planned |
-| OpenVez Sight | Make a choice by looking at the screen. The person showing photos to a friend could decide when to move to the next picture. | Planned |
-| OpenVez Memory | Remember who’s visiting and when. A grandmother could see a reminder with her granddaughter’s photo before a visit. | Planned |
-| OpenVez Care | Agree on who will come to an appointment. A mother could decide who accompanies her and plan the trip with her family. | Planned |
-| OpenVez Core | Build apps people can use without a mouse. A student could enlarge the text and turn the pages of a story with the keyboard. | Planned |
+| OpenVez Talk | Say “I love you” without having to speak. A parent with aphasia uses a personal card to ask someone to stay a little longer. The keys go back in a pocket. | My Turn prototype |
+| OpenVez Learn | Read to the person who always read to you. At bedtime, a child could read the first line to a parent. An adult could practise reading a familiar note again. | Planned |
+| OpenVez Voice | Hear Dad say “Happy birthday” in his own voice. A father could write a message with a nickname only he uses. Creating a digital version of his voice would require his permission. | Planned |
+| OpenVez Listen | Laugh at Grandma’s joke together. A deaf granddaughter could follow the punchline in live captions while everyone is still at the table. | Planned |
+| OpenVez Focus | Surprise someone with breakfast in bed. A daughter could use pictures to pick up where she left off after an interruption. | Planned |
+| OpenVez Sight | Go back to a favourite photo with a glance. A husband could use his eyes to linger on a wedding photo that makes them both laugh. | Planned |
+| OpenVez Memory | Have a grandchild’s favourite cake ready. A photo and a reminder could help a grandmother get ready for a visit. | Planned |
+| OpenVez Care | Choose whose hand to hold. A mother could choose who joins her at the doctor’s office and arrange a ride home with her family. | Planned |
+| OpenVez Core | Read to the class without needing a mouse. Keyboard support could let a student turn the pages of a story he wrote. | Planned |
 
-Talk can read a confirmed message aloud on request using a compatible voice on the device. It does not create a digital version of anyone’s voice. The examples above illustrate intended uses. They are fictional and do not report user research.
+Create the personal messages together under **Settings → My cards** if the person wants to use them. Neither message is a preset. Talk can read a confirmed message aloud on request using a compatible voice on the device. It does not create a digital version of anyone’s voice. The examples above illustrate intended uses. They are fictional and do not report user research.
 
 The [Rust library](../../crates/openvez-core/src/lib.rs) already validates message identifiers and board definitions. The broader OpenVez Core toolkit is still planned. See the [Talk architecture](../architecture/README.md) for the current engineering scope.
 
