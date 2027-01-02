@@ -5,13 +5,21 @@ const pt = require('../docs/architecture/examples/pt-BR.json');
 const en = require('../docs/architecture/examples/en.json');
 
 async function checkLayout(page) {
-  const issues = await page.locator('.library').evaluate(section => {
+  const issues = await page.locator('.library').evaluate((section) => {
     const problems = [];
     if (document.documentElement.scrollWidth > innerWidth) problems.push('horizontal scroll');
-    for (const el of section.querySelectorAll('button, .symbol-option, .card-fields input, .card-fields select')) {
+    for (const el of section.querySelectorAll(
+      'button, .symbol-option, .picture-picker, .card-fields input, .card-fields select'
+    )) {
       const box = el.getBoundingClientRect();
-      if (box.width < 48 || box.height < 48 || box.right > innerWidth || box.left < 0 ||
-          el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) {
+      if (
+        box.width < 48 ||
+        box.height < 48 ||
+        box.right > innerWidth ||
+        box.left < 0 ||
+        el.scrollWidth > el.clientWidth + 1 ||
+        el.scrollHeight > el.clientHeight + 1
+      ) {
         problems.push(el.id || el.className);
       }
     }
@@ -29,20 +37,20 @@ module.exports = async function checkEditor(browser, scope) {
     const context = await browser.newContext({ locale, hasTouch: true, viewport: { width: 320, height: 740 } });
     context.setDefaultTimeout(8000);
     const errors = [];
-    context.on('weberror', event => errors.push(event.error().name));
+    context.on('weberror', (event) => errors.push(event.error().name));
     await context.addInitScript(() => Object.defineProperty(window, 'speechSynthesis', { value: undefined }));
     const page = await context.newPage();
     await page.goto(scope);
     await page.getByText(ui.offline_ready).waitFor();
     await context.setOffline(true);
-    page.on('request', req => errors.push(req.resourceType()));
+    page.on('request', (req) => errors.push(req.resourceType()));
     await page.tap('#settings');
     await page.tap('#large');
     await page.tap('#contrast');
     await page.locator('#card-label').waitFor();
     await checkLayout(page);
-    const focus = id => page.locator('#' + id + ':focus').waitFor();
-    const press = key => page.keyboard.press(key);
+    const focus = (id) => page.locator('#' + id + ':focus').waitFor();
+    const press = (key) => page.keyboard.press(key);
 
     const label = catalog === pt ? 'Noite' : 'Night';
     const phrase = catalog === pt ? 'Já é noite.' : 'It is night.';
@@ -53,7 +61,9 @@ module.exports = async function checkEditor(browser, scope) {
     await press('ArrowLeft');
     const moon = page.getByRole('radio', { name: ui.symbol_moon, checked: true });
     await moon.waitFor();
-    assert.ok(await moon.evaluate(el => el === document.activeElement));
+    assert.ok(await moon.evaluate((el) => el === document.activeElement));
+    await press('Tab');
+    await focus('card-picture');
     await press('Tab');
     await focus('review-board');
     await press('Enter');

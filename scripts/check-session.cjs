@@ -7,20 +7,26 @@ const en = require('../docs/architecture/examples/en.json');
 async function checkEmpty(page, scope) {
   assert.equal(page.url(), scope);
   assert.equal(await page.locator('#turn, [data-id][aria-pressed="true"]').count(), 0);
-  assert.deepEqual(await page.evaluate(async () => [
-    history.state, document.cookie, localStorage.length, sessionStorage.length,
-    await indexedDB.databases()
-  ]), [null, '', 0, 0, []]);
+  assert.deepEqual(
+    await page.evaluate(async () => [
+      history.state,
+      document.cookie,
+      localStorage.length,
+      sessionStorage.length,
+      await indexedDB.databases(),
+    ]),
+    [null, '', 0, 0, []]
+  );
 }
 
 // Exercise direct touch without first moving keyboard focus to Confirm.
 // Actual screen reader gestures and speech need a separate phone check.
 async function checkTouch(page, { messages, ui }) {
-  const button = name => page.getByRole('button', { name, exact: true });
+  const button = (name) => page.getByRole('button', { name, exact: true });
   const feedback = page.getByRole('status');
   async function heading(state, message) {
     const turn = page.getByRole('heading', { name: state + ' ' + message, exact: true });
-    assert.ok(await turn.evaluate(el => el === document.activeElement));
+    assert.ok(await turn.evaluate((el) => el === document.activeElement));
     assert.equal(await feedback.textContent(), '');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
@@ -36,7 +42,7 @@ async function checkTouch(page, { messages, ui }) {
   await button(ui.confirm).tap();
   await heading(ui.showing, messages.water.text);
   await button(ui.correct).tap();
-  assert.ok(await button(messages.water.label).evaluate(el => el === document.activeElement));
+  assert.ok(await button(messages.water.label).evaluate((el) => el === document.activeElement));
   assert.equal(await feedback.textContent(), ui.cleared);
 }
 
@@ -45,20 +51,24 @@ module.exports = async function checkSession(browser, scope, files, checkCache) 
   for (const catalog of [pt, en]) {
     const { locale, messages, ui } = catalog;
     const profile = await browser.newContext({
-      locale, hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 }
+      locale,
+      hasTouch: true,
+      isMobile: true,
+      viewport: { width: 390, height: 844 },
     });
     profile.setDefaultTimeout(10000);
     const unexpected = [];
-    profile.on('request', request => {
+    profile.on('request', (request) => {
       const url = request.url();
-      if (url !== scope && url !== outside &&
-          !(url.startsWith(scope) && files.has(url.slice(scope.length)))) {
+      if (url !== scope && url !== outside && !(url.startsWith(scope) && files.has(url.slice(scope.length)))) {
         unexpected.push(request.resourceType());
       }
     });
     await profile.addInitScript(() => {
       Object.defineProperty(window, 'speechSynthesis', { value: undefined, configurable: true });
-      window.addEventListener('pageshow', event => { window.restored = event.persisted; });
+      window.addEventListener('pageshow', (event) => {
+        window.restored = event.persisted;
+      });
     });
     let page = await profile.newPage();
     await page.goto(scope);
@@ -71,11 +81,12 @@ module.exports = async function checkSession(browser, scope, files, checkCache) 
     await page.evaluate(() => document.fonts.ready);
     const cache = await checkCache(page, scope);
     await checkEmpty(page, scope);
-    const traffic = [], logs = [];
-    const request = event => traffic.push(event.resourceType());
+    const traffic = [],
+      logs = [];
+    const request = (event) => traffic.push(event.resourceType());
     profile.on('request', request);
-    page.on('console', event => logs.push(event.type()));
-    page.on('pageerror', error => logs.push(error.name));
+    page.on('console', (event) => logs.push(event.type()));
+    page.on('pageerror', (error) => logs.push(error.name));
 
     // Start at the first focus stop and use only Tab, Space and Enter.
     for (let i = 0; i < 8; i++) await page.keyboard.press('Tab');
@@ -109,14 +120,16 @@ module.exports = async function checkSession(browser, scope, files, checkCache) 
     profile.off('request', request);
 
     // Keep an explicit, synthetic speech request active while leaving the page.
-    await page.evaluate(locale => {
+    await page.evaluate((locale) => {
       window.audioCounts = [0, 0];
       window.SpeechSynthesisUtterance = class {};
-      Object.defineProperty(window, 'speechSynthesis', { value: {
-        getVoices: () => [{ lang: locale, localService: true }],
-        speak: () => audioCounts[0]++,
-        cancel: () => audioCounts[1]++
-      } });
+      Object.defineProperty(window, 'speechSynthesis', {
+        value: {
+          getVoices: () => [{ lang: locale, localService: true }],
+          speak: () => audioCounts[0]++,
+          cancel: () => audioCounts[1]++,
+        },
+      });
     }, locale);
     await page.selectOption('#language', catalog === pt ? 'en' : 'pt-BR');
     await page.selectOption('#language', locale);

@@ -1,17 +1,16 @@
-use super::speech::{self, Audio};
-use leptos::{ev, prelude::*, wasm_bindgen::JsCast};
-use openvez_core::{
-    MessageId,
-    editable::{EditableBoard, Phrase},
+use super::{
+    revisions::Content,
+    speech::{self, Audio},
 };
+use leptos::{ev, prelude::*, wasm_bindgen::JsCast};
+use openvez_core::{MessageId, editable::Phrase};
 use openvez_talk::{Catalog, Event, MyTurn, Outcome, Phase, State, personal_id};
-use std::sync::Arc;
 
 #[derive(Clone, Copy)]
 pub struct Board {
     pub talk: StoredValue<MyTurn>,
     pub state: RwSignal<State>,
-    pub personal: Memo<Option<Arc<EditableBoard>>>,
+    pub personal: Memo<Option<Content>>,
     pub locale: RwSignal<String>,
     pub feedback: RwSignal<String>,
     pub local_id: RwSignal<u32>,
@@ -20,7 +19,7 @@ pub struct Board {
 }
 
 impl Board {
-    pub fn new(talk: MyTurn, saved: ReadSignal<Option<Arc<EditableBoard>>>) -> Self {
+    pub fn new(talk: MyTurn, saved: ReadSignal<Option<Content>>) -> Self {
         let locale = resolve_locale(&talk, None, window().navigator().language().as_deref());
         let state = RwSignal::new(State::default());
         // Freeze the layout for the turn. When it ends, render the latest save

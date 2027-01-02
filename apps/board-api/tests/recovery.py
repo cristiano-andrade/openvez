@@ -81,15 +81,20 @@ def authorize(sql, expected):
     commands = ["BEGIN", "UPDATE board_api.boards SET revision=gen_random_uuid()"]
     for name, token in fresh.items():
         digest = hashlib.sha256(token.encode()).hexdigest()
-        commands.append(f"UPDATE board_api.principals SET token_digest=decode('{digest}','hex') "
-                        f"WHERE id='{name}'")
+        commands.append(
+            f"UPDATE board_api.principals SET token_digest=decode('{digest}','hex') "
+            f"WHERE id='{name}'"
+        )
     sql(";\n".join([*commands, "COMMIT;"]))
     return fresh
 
 
 def local_turn():
-    subprocess.run(["cargo", "run", "--quiet", "--frozen", "--manifest-path",
-                    "examples/rust/Cargo.toml"], cwd=ROOT, check=True)
+    subprocess.run(
+        ["cargo", "run", "--quiet", "--frozen", "--manifest-path", "examples/rust/Cargo.toml"],
+        cwd=ROOT,
+        check=True,
+    )
 
 
 def rehearse(folder, cipher):
@@ -100,11 +105,25 @@ def rehearse(folder, cipher):
     tags = []
 
     def client(phase, port, fresh=None):
-        data = dict(phase=phase, url=f"http://127.0.0.1:{port}", tokens=TOKENS,
-                    first=FIRST, second=SECOND, tags=tags, fresh=fresh)
-        result = subprocess.run(["node", "recovery.cjs"], cwd=project, env=env,
-                                input=json.dumps(data), text=True, stdout=subprocess.PIPE,
-                                check=True, timeout=30)
+        data = dict(
+            phase=phase,
+            url=f"http://127.0.0.1:{port}",
+            tokens=TOKENS,
+            first=FIRST,
+            second=SECOND,
+            tags=tags,
+            fresh=fresh,
+        )
+        result = subprocess.run(
+            ["node", "recovery.cjs"],
+            cwd=project,
+            env=env,
+            input=json.dumps(data),
+            text=True,
+            stdout=subprocess.PIPE,
+            check=True,
+            timeout=30,
+        )
         if result.stdout:
             tags.append(result.stdout)
 

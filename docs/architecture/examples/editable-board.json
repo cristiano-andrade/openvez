@@ -5,13 +5,13 @@
     {
       "id": 10,
       "labels": [
-        {"locale": "pt-BR", "label": "Na escola"},
-        {"locale": "en", "label": "At school"}
+        { "locale": "pt-BR", "label": "Na escola" },
+        { "locale": "en", "label": "At school" }
       ]
     },
     {
       "id": 20,
-      "labels": [{"locale": "pt-BR", "label": "No parque"}]
+      "labels": [{ "locale": "pt-BR", "label": "No parque" }]
     }
   ],
   "cards": [
@@ -20,17 +20,15 @@
       "category_id": 10,
       "icon": "speech_bubble",
       "translations": [
-        {"locale": "pt-BR", "label": "Ajuda", "text": "Pode me ajudar?"},
-        {"locale": "en", "label": "Help", "text": "Can you help me?"}
+        { "locale": "pt-BR", "label": "Ajuda", "text": "Pode me ajudar?" },
+        { "locale": "en", "label": "Help", "text": "Can you help me?" }
       ]
     },
     {
       "id": 42,
       "category_id": 20,
       "icon": "photo",
-      "translations": [
-        {"locale": "pt-BR", "label": "Pássaros", "text": "Quero ver os pássaros."}
-      ]
+      "translations": [{ "locale": "pt-BR", "label": "Pássaros", "text": "Quero ver os pássaros." }]
     }
   ]
 }

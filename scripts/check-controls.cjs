@@ -14,14 +14,15 @@ const en = require('../docs/architecture/examples/en.json');
 // Compare the rendered colors, including overrides in high contrast mode.
 function measureContrast() {
   function luminance(color) {
-    const [r, g, b] = color.match(/[\d.]+/g).map(channel => {
+    const [r, g, b] = color.match(/[\d.]+/g).map((channel) => {
       const c = Number(channel) / 255;
       return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
     });
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
   }
   function ratio(a, b) {
-    const x = luminance(a), y = luminance(b);
+    const x = luminance(a),
+      y = luminance(b);
     return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
   }
   function background(el) {
@@ -29,10 +30,15 @@ function measureContrast() {
     return color === 'rgba(0, 0, 0, 0)' ? background(el.parentElement) : color;
   }
 
-  const text = [], edges = [], focus = [];
-  for (const el of document.querySelectorAll('button, select, h1, h2, .eyebrow, #status, #sentence, #unavailable, .preferences p')) {
+  const text = [],
+    edges = [],
+    focus = [];
+  for (const el of document.querySelectorAll(
+    'button, select, h1, h2, .eyebrow, #status, #sentence, #unavailable, .preferences p'
+  )) {
     const style = getComputedStyle(el);
-    const inside = background(el), outside = background(el.parentElement);
+    const inside = background(el),
+      outside = background(el.parentElement);
     text.push(ratio(style.color, inside));
     if (parseFloat(style.borderWidth) && style.borderColor !== 'rgba(0, 0, 0, 0)') {
       edges.push(ratio(style.borderColor, outside));
@@ -41,8 +47,10 @@ function measureContrast() {
     if (el.matches(':focus-visible')) focus.push(ratio(style.outlineColor, outside));
     if (el.matches('.talk-card[aria-pressed="true"]')) {
       const disc = getComputedStyle(el, '::after');
-      edges.push(ratio(disc.borderColor, inside),
-        ratio(getComputedStyle(el, '::before').borderBottomColor, disc.backgroundColor));
+      edges.push(
+        ratio(disc.borderColor, inside),
+        ratio(getComputedStyle(el, '::before').borderBottomColor, disc.backgroundColor)
+      );
     }
   }
   return [Math.min(...text), Math.min(...edges), Math.min(...focus)];
@@ -78,7 +86,7 @@ async function loadApp(page, { systemFonts, blockWasm } = {}) {
   if (page.url() !== address) {
     await page.addInitScript(() => Object.defineProperty(navigator, 'serviceWorker', { value: undefined }));
   }
-  await page.route('**/*', route => {
+  await page.route('**/*', (route) => {
     const request = route.request();
     assert.ok(request.url().startsWith(root));
     const path = request.url().slice(root.length);
@@ -112,8 +120,9 @@ async function checkLanguage(page, { locale, messages, ui }) {
 async function checkTurn(page, { ui, messages }, expected) {
   const paused = expected.startsWith('paused:');
   const [phase, id] = expected.replace(/^paused:/, '').split(':');
-  const pressed = await page.locator('[data-id][aria-pressed="true"]').evaluateAll(
-    options => options.map(option => option.dataset.id));
+  const pressed = await page
+    .locator('[data-id][aria-pressed="true"]')
+    .evaluateAll((options) => options.map((option) => option.dataset.id));
   assert.deepEqual(pressed, [id, paused && 'more_time'].filter(Boolean));
   if (expected === 'choosing') {
     assert.equal(await page.locator('#turn').count(), 0);
@@ -123,11 +132,14 @@ async function checkTurn(page, { ui, messages }, expected) {
   assert.equal(await page.innerText('#status'), status);
   assert.equal(await page.innerText('#sentence'), messages[paused ? 'more_time' : id].text);
   const actions = paused ? [ui.resume] : phase === 'reviewing' ? [ui.confirm, ui.correct] : [ui.correct];
-  assert.deepEqual(await page.locator('.actions button').allInnerTexts(), [...actions, ui.reset]);
+  assert.deepEqual(await page.locator('.actions button').allInnerTexts(), [
+    ...actions,
+    paused && id ? ui.correct : ui.reset,
+  ]);
   if (!paused && phase === 'showing') {
     const play = page.getByRole('button', { name: ui.play });
     assert.ok(await play.isDisabled());
-    assert.equal(await play.evaluate(el => getComputedStyle(el).borderStyle), 'dashed');
+    assert.equal(await play.evaluate((el) => getComputedStyle(el).borderStyle), 'dashed');
     assert.equal(await page.innerText('#unavailable'), ui.audio_unavailable);
   }
 }
@@ -156,30 +168,49 @@ async function replay(page, catalog) {
 async function checkKeyboard(page, catalog) {
   const { ui, messages } = catalog;
   const session = await page.context().newCDPSession(page);
-  const property = (node, key) => node.properties?.find(p => p.name === key)?.value.value;
+  const property = (node, key) => node.properties?.find((p) => p.name === key)?.value.value;
   async function tree() {
     const { nodes } = await session.send('Accessibility.getFullAXTree');
-    return nodes.filter(node => !node.ignored);
+    return nodes.filter((node) => !node.ignored);
   }
 
   const initial = await tree();
-  const live = initial.filter(node => property(node, 'live') && node.role.value === 'status');
+  const live = initial.filter((node) => property(node, 'live') && node.role.value === 'status');
   assert.equal(live.length, 1);
   assert.equal(live[0].role.value, 'status');
   assert.equal(property(live[0], 'live'), 'polite');
   assert.equal(property(live[0], 'atomic'), true);
-  assert.deepEqual(initial.filter(node => node.role.value === 'image').map(node => node.name.value), ['OpenVez']);
+  assert.deepEqual(
+    initial.filter((node) => node.role.value === 'image').map((node) => node.name.value),
+    ['OpenVez']
+  );
 
-  const order = ['language', 'large', 'contrast', 'settings', 'pair', 'music', 'photos', 'water', 'rest',
-    'yes', 'no', 'something_else', 'more_time'];
+  const order = [
+    'language',
+    'large',
+    'contrast',
+    'settings',
+    'pair',
+    'music',
+    'photos',
+    'water',
+    'rest',
+    'yes',
+    'no',
+    'something_else',
+    'more_time',
+  ];
   const status = page.getByRole('status');
   async function at(id, heading) {
     const expected = messages[id] ? 'choice-' + id : id;
     const role = heading ? 'heading' : id === 'language' ? 'combobox' : 'button';
     const name = heading ?? messages[id]?.label ?? ui[id];
     assert.equal(await page.locator(':focus-visible').getAttribute('id'), expected);
-    const focused = (await tree()).filter(node => node.role.value !== 'RootWebArea' && property(node, 'focused'));
-    assert.deepEqual(focused.map(node => [node.role.value, node.name.value]), [[role, name]]);
+    const focused = (await tree()).filter((node) => node.role.value !== 'RootWebArea' && property(node, 'focused'));
+    assert.deepEqual(
+      focused.map((node) => [node.role.value, node.name.value]),
+      [[role, name]]
+    );
   }
   async function key(input, id, heading) {
     await page.keyboard.press(input);
@@ -189,9 +220,12 @@ async function checkKeyboard(page, catalog) {
   }
 
   // Walk the wrapped layout in both directions, without moving the pointer.
-  for (const [width, columns] of [[390, 2], [320, 1]]) {
+  for (const [width, columns] of [
+    [390, 2],
+    [320, 1],
+  ]) {
     await checkLayout(page, width);
-    const rows = await page.locator('#cards button').evaluateAll(cards => cards.map(card => card.offsetTop));
+    const rows = await page.locator('#cards button').evaluateAll((cards) => cards.map((card) => card.offsetTop));
     assert.equal(new Set(rows).size, rows.length / columns);
     if (width === 390) await key('Tab', 'language');
     for (const id of order.slice(1)) await key('Tab', id);
@@ -237,7 +271,7 @@ async function checkKeyboard(page, catalog) {
   await key('Tab', 'confirm');
   await key('Tab', 'correct');
   await key('Tab', 'reset');
-  await page.locator('#choice-more_time').evaluate(button => button.click());
+  await page.locator('#choice-more_time').evaluate((button) => button.click());
   await at('turn', pause);
   await key('Tab', 'resume');
   await key('Enter', 'reset');
@@ -253,28 +287,41 @@ async function checkBoard(browser, catalog, forced) {
   const other = catalog === pt ? en : pt;
   const page = await browser.newPage({
     locale: catalog === pt ? 'es-ES' : 'en-GB',
-    forcedColors: forced ? 'active' : 'none', reducedMotion: 'reduce'
+    forcedColors: forced ? 'active' : 'none',
+    reducedMotion: 'reduce',
   });
   const errors = [];
-  page.on('pageerror', error => errors.push(error.name));
-  await page.addInitScript(missing => {
+  page.on('pageerror', (error) => errors.push(error.name));
+  await page.addInitScript((missing) => {
     Object.defineProperty(window, 'speechSynthesis', {
-      value: missing ? undefined : { speak() { throw new Error('Unexpected speech'); } }
+      value: missing
+        ? undefined
+        : {
+            speak() {
+              throw new Error('Unexpected speech');
+            },
+          },
     });
   }, forced);
   await loadApp(page, { systemFonts: forced });
-  const fonts = await page.evaluate(() =>
-    document.fonts.check('700 24px Nunito') && document.fonts.check('700 17px "DM Sans"'));
+  const fonts = await page.evaluate(
+    () => document.fonts.check('700 24px Nunito') && document.fonts.check('700 17px "DM Sans"')
+  );
   assert.equal(fonts, !forced);
   assert.equal(await page.locator('#fallback').count(), 0);
   assert.deepEqual(errors, []);
   page.on('request', () => errors.push('request during interaction'));
   await checkLanguage(page, catalog);
-  const ids = [...new Set([...board.cards.map(card => card.id), ...board.quick_replies])];
-  assert.deepEqual(await page.locator('[data-id]').evaluateAll(
-    buttons => buttons.map(button => button.dataset.id).sort()), ids.sort());
-  assert.ok(await page.locator('button svg').evaluateAll(icons =>
-    icons.every(icon => icon.ariaHidden === 'true' && icon.getBBox().width > 0)));
+  const ids = [...new Set([...board.cards.map((card) => card.id), ...board.quick_replies])];
+  assert.deepEqual(
+    await page.locator('[data-id]').evaluateAll((buttons) => buttons.map((button) => button.dataset.id).sort()),
+    ids.sort()
+  );
+  assert.ok(
+    await page
+      .locator('button svg')
+      .evaluateAll((icons) => icons.every((icon) => icon.ariaHidden === 'true' && icon.getBBox().width > 0))
+  );
   for (const width of [320, 390, 768, 1280]) await checkLayout(page, width);
 
   if (!forced) await checkKeyboard(page, catalog);
@@ -284,15 +331,24 @@ async function checkBoard(browser, catalog, forced) {
     await page.keyboard.press('Tab');
     const active = page.locator(':focus-visible');
     assert.equal(await active.count(), 1);
-    assert.ok(await active.evaluate((el, selector) => {
-      const css = getComputedStyle(el);
-      return el.matches(selector) && css.outlineStyle === 'solid' &&
-        css.outlineColor !== 'rgba(0, 0, 0, 0)' &&
-        parseFloat(css.outlineWidth) >= 3 && parseFloat(css.outlineOffset) >= 5;
-    }, selector), 'Visible keyboard focus on ' + selector);
+    assert.ok(
+      await active.evaluate((el, selector) => {
+        const css = getComputedStyle(el);
+        return (
+          el.matches(selector) &&
+          css.outlineStyle === 'solid' &&
+          css.outlineColor !== 'rgba(0, 0, 0, 0)' &&
+          parseFloat(css.outlineWidth) >= 3 &&
+          parseFloat(css.outlineOffset) >= 5
+        );
+      }, selector),
+      'Visible keyboard focus on ' + selector
+    );
     if (!forced) {
       const ratios = await page.evaluate(measureContrast);
-      ratios.forEach((value, i) => { minimum[i] = Math.min(minimum[i], value); });
+      ratios.forEach((value, i) => {
+        minimum[i] = Math.min(minimum[i], value);
+      });
     }
   }
 
@@ -312,8 +368,9 @@ async function checkBoard(browser, catalog, forced) {
   await page.keyboard.press('Space');
   await page.locator('#turn:focus').waitFor();
   await checkTurn(page, catalog, 'reviewing:music');
-  assert.ok(await page.locator('#choice-music').evaluate(el =>
-    getComputedStyle(el, '::before').borderBottomWidth !== '0px'));
+  assert.ok(
+    await page.locator('#choice-music').evaluate((el) => getComputedStyle(el, '::before').borderBottomWidth !== '0px')
+  );
   await tabTo('#confirm');
   await tabTo('#correct');
   await page.keyboard.press('Enter');
@@ -332,12 +389,15 @@ async function checkBoard(browser, catalog, forced) {
   await page.keyboard.press('Space');
   await page.locator('#turn:focus').waitFor();
   await checkTurn(page, other, 'paused:reviewing:no');
-  assert.equal(await page.locator('#choice-more_time').evaluate(el => getComputedStyle(el).textDecorationStyle), 'double');
+  assert.equal(
+    await page.locator('#choice-more_time').evaluate((el) => getComputedStyle(el).textDecorationStyle),
+    'double'
+  );
   await page.selectOption('#language', locale);
   await checkLanguage(page, catalog);
   await checkTurn(page, catalog, 'paused:reviewing:no');
   assert.equal(await page.getByRole('status').textContent(), catalog.messages.more_time.text);
-  const resumeSize = () => page.locator('#resume').evaluate(el => parseFloat(getComputedStyle(el).fontSize));
+  const resumeSize = () => page.locator('#resume').evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
   const size = await resumeSize();
   await page.click('#contrast');
   await page.click('#large');
@@ -366,7 +426,11 @@ async function checkBoard(browser, catalog, forced) {
   await page.locator('#choice-no:focus').waitFor();
   await checkTurn(page, catalog, 'choosing');
   if (!forced) {
-    console.log(locale, 'minimum contrast (text, indicator, focus)', minimum.map(n => n.toFixed(2)));
+    console.log(
+      locale,
+      'minimum contrast (text, indicator, focus)',
+      minimum.map((n) => n.toFixed(2))
+    );
     assert.ok(minimum.every(Number.isFinite) && minimum[0] >= 4.5 && minimum[1] >= 3 && minimum[2] >= 3);
     await checkLayout(page, 1280);
     await page.click('#large');
@@ -377,17 +441,24 @@ async function checkBoard(browser, catalog, forced) {
   await checkTurn(page, catalog, 'choosing');
   assert.equal(await page.getByRole('status').textContent(), '');
   assert.equal(page.url(), address);
-  assert.deepEqual(await page.evaluate(async () => [
-    localStorage.length, sessionStorage.length, await indexedDB.databases(), await caches.keys()
-  ]), [0, 0, [], []]);
+  assert.deepEqual(
+    await page.evaluate(async () => [
+      localStorage.length,
+      sessionStorage.length,
+      await indexedDB.databases(),
+      await caches.keys(),
+    ]),
+    [0, 0, [], []]
+  );
   assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
   assert.deepEqual(errors, []);
   await page.close();
 }
 
 async function main() {
-  const browser = await chromium.launch(process.env.CHROME_BIN
-    ? { executablePath: process.env.CHROME_BIN } : { channel: 'chrome' });
+  const browser = await chromium.launch(
+    process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : { channel: 'chrome' }
+  );
   try {
     console.log('Chromium', browser.version());
     for (const catalog of [pt, en]) {
@@ -404,10 +475,15 @@ async function main() {
       assert.ok(text.includes(catalog.messages.more_time.text));
     }
     await checkLayout(fallback, 320);
-    console.log('Bilingual turns, keyboard, accessibility tree, forced colors, reduced motion, 200% text and HTML fallback passed.');
+    console.log(
+      'Bilingual turns, keyboard, accessibility tree, forced colors, reduced motion, 200% text and HTML fallback passed.'
+    );
   } finally {
     await browser.close();
   }
 }
 
-main().catch(error => { console.error(error); process.exitCode = 1; });
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

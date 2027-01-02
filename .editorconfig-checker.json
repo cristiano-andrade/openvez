@@ -1,0 +1,9 @@
+{
+  "IgnoreDefaults": true,
+  "Exclude": [
+    "(^|/)(LICENSE(-.*)?|Cargo\\.lock)$",
+    "^apps/web/licenses/",
+    "^contracts/http/v1/openapi\\.json$",
+    "\\.(ttf|png|webp)$"
+  ]
+}

@@ -22,7 +22,9 @@ class StaticPackage(unittest.TestCase):
             first = ROOT / "target/talk" / second.name
             self.assertTrue(first.is_file(), "Run python3 apps/web/package_talk.py first")
             digest = hashlib.sha256(first.read_bytes()).hexdigest()
-            self.assertEqual(first.with_suffix(".zip.sha256").read_text(), f"{digest}  {first.name}\n")
+            self.assertEqual(
+                first.with_suffix(".zip.sha256").read_text(), f"{digest}  {first.name}\n"
+            )
             self.assertEqual(hashlib.sha256(second.read_bytes()).hexdigest(), digest)
 
             site = Path(tmp) / "site"
@@ -30,17 +32,31 @@ class StaticPackage(unittest.TestCase):
                 names = archive.namelist()
                 self.assertEqual(len(names), len(set(names)))
                 self.assertEqual(archive.read("REVISION").decode(), revision + "\n")
-                for name in ("LICENSE", "README.md", "licenses/LICENSE-Nunito.txt",
-                             "licenses/LICENSE-DMSans.txt", "licenses/index.txt"):
+                for name in (
+                    "LICENSE",
+                    "README.md",
+                    "licenses/LICENSE-Nunito.txt",
+                    "licenses/LICENSE-DMSans.txt",
+                    "licenses/index.txt",
+                ):
                     self.assertTrue(archive.read(name))
-                self.assertTrue(all(n in {"LICENSE", "README.md", "REVISION"}
-                                    or n.startswith(("site/", "licenses/")) for n in names))
+                self.assertTrue(
+                    all(
+                        n in {"LICENSE", "README.md", "REVISION"}
+                        or n.startswith(("site/", "licenses/"))
+                        for n in names
+                    )
+                )
                 archive.extractall(tmp)
 
             expected = site_files(site, revision)
             self.assertEqual(set(expected), {n for n in names if n.startswith("site/")})
-            subprocess.run(["node", "scripts/check-offline.cjs"], cwd=ROOT, check=True,
-                           env={**os.environ, "OPENVEZ_DIST": str(site)})
+            subprocess.run(
+                ["node", "scripts/check-offline.cjs"],
+                cwd=ROOT,
+                check=True,
+                env={**os.environ, "OPENVEZ_DIST": str(site)},
+            )
 
             # Mutate only this temporary extraction.
             icon = site / "icons/talk-192.png"

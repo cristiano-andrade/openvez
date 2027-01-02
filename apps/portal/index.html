@@ -1,134 +1,237 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Criar tecnologias livres e acessíveis para que cada pessoa possa se comunicar, aprender e viver com mais autonomia, no seu próprio ritmo.">
-  <title>OpenVez — Sua vez. No seu tempo.</title>
-  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
-  <link rel="preload" as="font" type="font/ttf" href="assets/nunito-bold.ttf" crossorigin>
-  <link rel="preload" as="image" href="assets/mascot.png">
-  <link rel="stylesheet" href="styles.css?v=talk">
-  <script src="ui-icons.js" defer></script>
-  <script src="choices.js" defer></script>
-  <script src="content.js?v=talk" defer></script>
-  <script src="poster.js" defer></script>
-  <script src="app.js?v=talk" defer></script>
-</head>
-<body>
-  <a href="#main" id="skip" data-i="skip">Pular para o conteúdo</a>
-  <header id="header">
-    <div class="wrap nav-row">
-      <a class="brand" href="#home" aria-label="OpenVez"><img src="assets/mark.svg" width="46" height="46" alt=""><span>Open<b>Vez</b></span></a>
-      <nav class="links" id="links">
-        <a href="#home" class="current" data-i="home">Início</a>
-        <div class="dropdown">
-          <button id="products-toggle" class="nav-link" aria-controls="product-menu" aria-expanded="false"><span data-i="products">Produtos</span><i data-icon="down"></i></button>
-          <div hidden class="flyout products-list" id="product-menu"></div>
-        </div>
-        <a href="#about" data-i="about">Sobre nós</a>
-        <a href="#faq" data-i="faq">Dúvidas</a>
-      </nav>
-      <div class="utils">
-        <div class="dropdown">
-          <button id="lang-toggle" aria-expanded="false" aria-controls="languages"><i data-icon="globe"></i><span id="lang-code">PT-BR</span><i data-icon="down"></i></button>
-          <div hidden class="flyout langs" id="languages">
-            <button data-locale="pt" lang="pt-BR">Português (BR)<i data-icon="check"></i></button>
-            <button data-locale="en" lang="en">English<i data-icon="check"></i></button>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="O OpenVez existe para que a pessoa que você ama possa dizer o que sente, aprender e fazer as próprias escolhas."
+    />
+    <title>OpenVez — Sua vez. No seu tempo.</title>
+    <link rel="icon" type="image/svg+xml" href="assets/mark.svg" />
+    <link rel="preload" as="font" type="font/ttf" href="assets/nunito-bold.ttf" crossorigin />
+    <link rel="preload" as="image" href="assets/mascot.png" />
+    <link rel="stylesheet" href="styles.css?v=connection" />
+    <script src="ui-icons.js?v=connection" defer></script>
+    <script src="choices.js?v=welcome" defer></script>
+    <script src="content.js?v=everyday" defer></script>
+    <script src="poster.js?v=connection" defer></script>
+    <script src="app.js?v=everyday" defer></script>
+  </head>
+  <body>
+    <a href="#main" id="skip" data-i="skip">Pular para o conteúdo</a>
+    <header id="header">
+      <div class="wrap nav-row">
+        <a class="brand" href="#home" aria-label="OpenVez"
+          ><img src="assets/mark.svg" width="46" height="46" alt="" /><span>Open<b>Vez</b></span></a
+        >
+        <nav class="links" id="links">
+          <a href="#home" class="current" data-i="home">Início</a>
+          <div class="dropdown">
+            <button id="products-toggle" class="nav-link" aria-controls="product-menu" aria-expanded="false">
+              <span data-i="products">Na prática</span><i data-icon="down"></i>
+            </button>
+            <div hidden class="flyout products-list" id="product-menu"></div>
           </div>
-        </div>
-        <button class="access" id="access"><i data-icon="access"></i><span data-i="access">Acessibilidade</span></button>
-        <button id="mobile-toggle" aria-expanded="false" aria-controls="links"><i data-icon="menu"></i></button>
-      </div>
-    </div>
-  </header>
-  <main id="main">
-    <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div class="intro">
-          <h1 id="hero-title"><span data-i="headline">Sua vez.</span><br><span class="accent"><span data-i="prefix">No seu</span> <span class="under"><span data-i="suffix">tempo.</span><svg viewBox="0 0 263 26" fill="#ffbf18" aria-hidden="true" preserveAspectRatio="none"><path d="M4 17C72-1 175-5 256 11Q266 14 250 16C167 8 86 12 12 25Q-5 27 4 17Z"/></svg></span></span></h1>
-          <p data-i="intro">Criamos ferramentas de código aberto para você se comunicar, aprender e organizar sua rotina com mais autonomia.</p>
-          <div class="actions">
-            <a id="open-talk" hidden class="btn primary" href="./talk/"><i data-icon="talk"></i><span data-i="openTalk">Abrir OpenVez Talk</span></a>
-            <a class="btn primary" href="#products"><i data-icon="grid"></i><span data-i="explore">Explorar produtos</span></a>
-            <button class="btn secondary" data-demo><i data-icon="play"></i><span data-i="try">Ver demonstração</span></button>
+          <a href="#about" data-i="about">Sobre nós</a>
+          <a href="#faq" data-i="faq">Dúvidas</a>
+        </nav>
+        <div class="utils">
+          <div class="dropdown">
+            <button id="lang-toggle" aria-expanded="false" aria-controls="languages">
+              <i data-icon="globe"></i><span id="lang-code">PT-BR</span><i data-icon="down"></i>
+            </button>
+            <div hidden class="flyout langs" id="languages">
+              <button data-locale="pt" lang="pt-BR">Português (BR)<i data-icon="check"></i></button>
+              <button data-locale="en" lang="en">English<i data-icon="check"></i></button>
+            </div>
           </div>
-        </div>
-        <div class="sky" aria-hidden="true">
-          <svg class="sky-art" viewBox="0 0 620 480" fill="none">
-            <g fill="#fff">
-              <path opacity=".78" d="M1 112Q-2 89 23 88C28 57 72 55 78 87Q107 83 108 112Z"/>
-              <path opacity=".95" d="M502 173C503 152 521 143 540 146C546 99 612 95 625 145C659 136 675 152 677 173Z"/>
-              <path opacity=".74" d="M13 361Q15 340 37 340C42 309 83 305 95 334Q133 329 139 361Z"/>
-            </g>
-            <path d="M337 352C352 398 506 432 562 376C614 324 552 289 527 334C494 395 635 431 747 300" stroke="#58abff" stroke-width="3.4" stroke-dasharray="8 12" stroke-linecap="round"/>
-            <g fill="#ffbd12">
-              <path d="M122 25Q126 47 143 49Q126 53 122 73Q119 53 101 49Q119 45 122 25Z"/>
-              <path d="M568 186Q571 210 593 213Q571 216 568 239Q565 216 543 213Q566 209 568 186Z"/>
-              <path d="M72 259Q75 275 90 277Q75 279 72 295Q69 279 54 277Q70 274 72 259Z"/>
-            </g>
-            <g fill="#69baff">
-              <path d="M500 402Q502 415 514 418Q502 420 500 433Q497 420 485 418Q498 416 500 402Z"/>
-              <path d="M181 409Q183 422 196 424Q183 427 181 441Q178 426 166 424Q179 421 181 409Z"/>
-              <circle cx="242" cy="65" r="4.5"/><circle cx="544" cy="81" r="5.5"/><circle cx="99" cy="395" r="4"/>
-            </g>
-            <g transform="translate(85 117) rotate(-11 55 42)" class="bubble">
-              <path d="M0 40C0 16 21 1 52 1C83 1 105 18 105 42Q105 62 85 74Q86 83 94 93Q75 93 63 82C22 87 0 68 0 40Z" fill="white"/>
-              <g fill="#1264fa"><circle cx="30" cy="42" r="6"/><circle cx="52" cy="42" r="6"/><circle cx="74" cy="42" r="6"/></g>
-            </g>
-            <g transform="translate(438 26) rotate(10 48 41)" class="bubble">
-              <path d="M96 37C96 14 76 0 48 0C20 0 0 15 0 38Q0 58 18 65Q17 76 10 85Q27 84 36 74C72 79 96 62 96 37Z" fill="white"/>
-              <path d="M48 58C47 58 25 43 25 31C25 18 41 14 48 25C56 14 71 18 71 31C71 43 49 58 48 58Z" fill="#ff546d"/>
-            </g>
-          </svg>
-          <img class="bird" src="assets/mascot.png" width="1254" height="1254" fetchpriority="high" alt="">
+          <button class="access" id="access" aria-haspopup="dialog">
+            <i data-icon="access"></i><span data-i="access">Acessibilidade</span>
+          </button>
+          <button id="mobile-toggle" aria-expanded="false" aria-controls="links"><i data-icon="menu"></i></button>
         </div>
       </div>
-      <svg class="clouds" aria-hidden="true" viewBox="0 0 1440 170" preserveAspectRatio="none">
-        <path fill="#fff" opacity=".55" d="M0 39Q63 25 107 79Q158 66 183 110C339 152 433 143 676 141L1045 140Q1166 109 1249 122Q1255 97 1291 98Q1309 53 1361 65Q1387 16 1440 24V170H0Z"/>
-        <path fill="#fff" d="M0 89C42 73 94 90 116 116Q181 100 225 133C409 159 615 121 824 116C1039 105 1125 172 1269 126Q1299 99 1341 102Q1375 66 1440 77V170H0Z"/>
-      </svg>
-    </section>
-    <section id="products" class="wrap products" aria-labelledby="product-title">
-      <h2 class="burst-title" id="product-title"><i data-icon="rays"></i><span data-i="ourProducts">Nossos produtos</span><i data-icon="rays"></i></h2>
-      <div id="catalog"></div>
-      <div class="catalog-poster"><button class="btn secondary" id="poster" aria-haspopup="dialog"><i data-icon="image"></i><span data-i="seePoster">Ver infográfico</span></button></div>
-    </section>
-    <section id="about" class="about" aria-labelledby="about-title">
-      <div class="wrap">
-        <h2 id="about-title" class="burst-title"><i data-icon="rays"></i><span data-i="aboutTag">Sobre o OpenVez</span><i data-icon="rays"></i></h2>
-        <div class="about-grid">
-          <div class="purpose">
-            <h3 data-i="missionTitle">Nossa missão</h3>
-            <p data-i="mission">Criar tecnologias livres e acessíveis para que cada pessoa possa se comunicar, aprender e viver com mais autonomia, no seu próprio ritmo.</p>
-            <h3 data-i="visionTitle">Nossa visão</h3>
-            <p data-i="vision">Um mundo em que todas as pessoas possam estudar, trabalhar e participar das decisões sobre a própria vida, com os recursos de que precisam.</p>
-            <div class="poster-preview"><button id="preview-poster" aria-haspopup="dialog"><img id="infographic-thumb" loading="lazy" alt="" width="300" height="400"><span><span data-i="poster">Os nove produtos do OpenVez</span><strong data-i="seePoster">Ver infográfico</strong></span></button></div>
+    </header>
+    <main id="main">
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div class="intro">
+            <h1 id="hero-title">
+              <span data-i="headline">Sua vez.</span><br /><span class="accent"
+                ><span data-i="prefix">No seu</span>
+                <span class="under"
+                  ><span data-i="suffix">tempo.</span
+                  ><svg viewBox="0 0 263 26" fill="#ffbf18" aria-hidden="true" preserveAspectRatio="none">
+                    <path d="M4 17C72-1 175-5 256 11Q266 14 250 16C167 8 86 12 12 25Q-5 27 4 17Z" /></svg></span
+              ></span>
+            </h1>
+            <p data-i="intro">
+              O OpenVez existe para que a pessoa que você ama possa dizer o que sente, aprender e fazer as próprias
+              escolhas.
+            </p>
+            <div class="actions">
+              <a class="btn primary" href="#products" data-i="all">Conhecer o OpenVez</a>
+              <button class="btn secondary" data-demo aria-haspopup="dialog">
+                <span data-i="try">Experimentar agora</span>
+              </button>
+            </div>
           </div>
-          <div>
-            <h3 data-i="valuesTitle">Nossos valores</h3>
-            <div class="principles" id="principles"></div>
+          <div class="sky" aria-hidden="true">
+            <svg class="sky-art" viewBox="0 0 620 480" fill="none">
+              <g fill="#fff">
+                <path opacity=".78" d="M1 112Q-2 89 23 88C28 57 72 55 78 87Q107 83 108 112Z" />
+                <path
+                  opacity=".95"
+                  d="M502 173C503 152 521 143 540 146C546 99 612 95 625 145C659 136 675 152 677 173Z"
+                />
+                <path opacity=".74" d="M13 361Q15 340 37 340C42 309 83 305 95 334Q133 329 139 361Z" />
+              </g>
+              <path
+                d="M337 352C352 398 506 432 562 376C614 324 552 289 527 334C494 395 635 431 747 300"
+                stroke="#58abff"
+                stroke-width="3.4"
+                stroke-dasharray="8 12"
+                stroke-linecap="round"
+              />
+              <g fill="#ffbd12">
+                <path d="M122 25Q126 47 143 49Q126 53 122 73Q119 53 101 49Q119 45 122 25Z" />
+                <path d="M568 186Q571 210 593 213Q571 216 568 239Q565 216 543 213Q566 209 568 186Z" />
+                <path d="M72 259Q75 275 90 277Q75 279 72 295Q69 279 54 277Q70 274 72 259Z" />
+              </g>
+              <g fill="#69baff">
+                <path d="M500 402Q502 415 514 418Q502 420 500 433Q497 420 485 418Q498 416 500 402Z" />
+                <path d="M181 409Q183 422 196 424Q183 427 181 441Q178 426 166 424Q179 421 181 409Z" />
+                <circle cx="242" cy="65" r="4.5" />
+                <circle cx="544" cy="81" r="5.5" />
+                <circle cx="99" cy="395" r="4" />
+              </g>
+              <g transform="translate(85 117) rotate(-11 55 42)" class="bubble">
+                <path
+                  d="M0 40C0 16 21 1 52 1C83 1 105 18 105 42Q105 62 85 74Q86 83 94 93Q75 93 63 82C22 87 0 68 0 40Z"
+                  fill="white"
+                />
+                <g fill="#1264fa">
+                  <circle cx="30" cy="42" r="6" />
+                  <circle cx="52" cy="42" r="6" />
+                  <circle cx="74" cy="42" r="6" />
+                </g>
+              </g>
+              <g transform="translate(438 26) rotate(10 48 41)" class="bubble">
+                <path
+                  d="M96 37C96 14 76 0 48 0C20 0 0 15 0 38Q0 58 18 65Q17 76 10 85Q27 84 36 74C72 79 96 62 96 37Z"
+                  fill="white"
+                />
+                <path
+                  d="M48 58C47 58 25 43 25 31C25 18 41 14 48 25C56 14 71 18 71 31C71 43 49 58 48 58Z"
+                  fill="#ff546d"
+                />
+              </g>
+            </svg>
+            <img class="bird" src="assets/mascot.png" width="1254" height="1254" fetchpriority="high" alt="" />
           </div>
         </div>
+        <svg class="clouds" aria-hidden="true" viewBox="0 0 1440 170" preserveAspectRatio="none">
+          <path
+            fill="#fff"
+            opacity=".55"
+            d="M0 39Q63 25 107 79Q158 66 183 110C339 152 433 143 676 141L1045 140Q1166 109 1249 122Q1255 97 1291 98Q1309 53 1361 65Q1387 16 1440 24V170H0Z"
+          />
+          <path
+            fill="#fff"
+            d="M0 89C42 73 94 90 116 116Q181 100 225 133C409 159 615 121 824 116C1039 105 1125 172 1269 126Q1299 99 1341 102Q1375 66 1440 77V170H0Z"
+          />
+        </svg>
+      </section>
+      <section id="products" class="wrap products" aria-labelledby="product-title">
+        <h2 class="burst-title" id="product-title">
+          <i data-icon="rays"></i><span data-i="today">O que já é possível</span><i data-icon="rays"></i>
+        </h2>
+        <div class="featured talk">
+          <div id="catalog"></div>
+          <a id="open-talk" hidden class="btn primary" href="./talk/"
+            ><i data-icon="talk"></i><span data-i="openTalk">Abrir OpenVez Talk</span></a
+          >
+        </div>
+        <h2 class="burst-title">
+          <i data-icon="rays"></i><span data-i="upcoming">O que vem por aí</span><i data-icon="rays"></i>
+        </h2>
+        <p id="coming-soon" data-i="next">Em breve, mais formas de conversar, aprender e cuidar juntos.</p>
+        <div id="groups"></div>
+        <div class="catalog-poster">
+          <button class="btn secondary" id="poster" aria-haspopup="dialog">
+            <i data-icon="image"></i><span data-i="seePoster">Ver infográfico</span>
+          </button>
+        </div>
+      </section>
+      <section class="wrap contribute" aria-labelledby="contribute-title">
+        <h2 id="contribute-title" data-i="contribute">Como contribuir</h2>
+        <div class="resource-links">
+          <a class="btn secondary" href="https://github.com/cristiano-andrade/openvez"
+            ><i data-icon="code"></i>GitHub</a
+          >
+          <a
+            class="btn secondary"
+            href="https://github.com/cristiano-andrade/openvez/blob/main/docs/architecture/README.md"
+            ><i data-icon="learn"></i><span data-i="docs">Documentação para desenvolvedores</span></a
+          >
+        </div>
+      </section>
+      <section id="about" class="about" aria-labelledby="about-title">
+        <div class="wrap">
+          <h2 id="about-title" class="burst-title">
+            <i data-icon="rays"></i><span data-i="aboutTag">Sobre o OpenVez</span><i data-icon="rays"></i>
+          </h2>
+          <div class="about-grid">
+            <div class="purpose">
+              <h3 data-i="missionTitle">Nossa missão</h3>
+              <p data-i="mission">
+                Criar tecnologias livres e acessíveis para que cada pessoa possa se comunicar, aprender e viver com mais
+                autonomia, no seu próprio ritmo.
+              </p>
+              <h3 data-i="visionTitle">Nossa visão</h3>
+              <p data-i="vision">
+                Um mundo em que todas as pessoas possam estudar, trabalhar e participar das decisões sobre a própria
+                vida, com os recursos de que precisam.
+              </p>
+              <div class="poster-preview">
+                <button id="preview-poster" aria-haspopup="dialog">
+                  <img id="infographic-thumb" loading="lazy" alt="" width="300" height="400" /><span
+                    ><span data-i="poster">O OpenVez em imagens</span
+                    ><strong data-i="seePoster">Ver infográfico</strong></span
+                  >
+                </button>
+              </div>
+            </div>
+            <div>
+              <h3 data-i="valuesTitle">Nossos valores</h3>
+              <div class="principles" id="principles"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="faq" class="wrap faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-i="questions">Perguntas frequentes</h2>
+        <div id="questions"></div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap end">
+        <a class="brand" href="#home" aria-label="OpenVez"
+          ><img src="assets/mark.svg" width="42" height="42" alt="" /><span>Open<b>Vez</b></span></a
+        >
+        <span data-i="motto">Sua vez. No seu tempo.</span>
+        <a class="repository" href="https://github.com/cristiano-andrade/openvez" data-i="github">Ver no GitHub</a>
+        <button aria-haspopup="dialog" id="privacy" data-i="privacy">Privacidade</button>
+        <button aria-haspopup="dialog" class="footer-access" data-i="access">Acessibilidade</button>
       </div>
-    </section>
-    <section id="faq" class="wrap faq" aria-labelledby="faq-title">
-      <h2 id="faq-title" data-i="questions">Perguntas frequentes</h2>
-      <div id="questions"></div>
-    </section>
-  </main>
-  <footer>
-    <div class="wrap end">
-      <a class="brand" href="#home" aria-label="OpenVez"><img src="assets/mark.svg" width="42" height="42" alt=""><span>Open<b>Vez</b></span></a>
-      <span data-i="motto">Sua vez. No seu tempo.</span>
-      <button id="privacy" data-i="privacy">Privacidade</button>
-      <button class="footer-access" data-i="access">Acessibilidade</button>
-    </div>
-  </footer>
-  <dialog id="modal" aria-labelledby="modal-title">
-    <div class="handle"><button id="close-modal" autofocus><i data-icon="x"></i></button></div>
-    <div id="modal-body"></div>
-  </dialog>
-</body>
+    </footer>
+    <dialog id="modal" aria-labelledby="modal-title">
+      <div class="handle">
+        <button id="close-modal" autofocus><i data-icon="x"></i></button>
+      </div>
+      <div id="modal-body"></div>
+    </dialog>
+  </body>
 </html>
