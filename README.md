@@ -40,7 +40,7 @@ cd openvez
 python3 -m http.server 3000 --bind 127.0.0.1 --directory apps/portal
 ```
 
-Open [localhost:3000](http://127.0.0.1:3000/). In English, select **Look at photos**, **More time**, then **Pick up where I left off**. Check the sentence and select **That’s not it**. Choose **Drink water** and confirm to show “I want to drink water.” Select **Try it now** to explore all six choices.
+Open [localhost:3000](http://127.0.0.1:3000/). In English, open **Try it now**. Select **Look at photos**, **More time**, then **Pick up where I left off**. Check the sentence and select **That’s not it**. Choose **Drink water** and confirm to show “I want to drink water.”
 
 ## Test the Rust workspace
 

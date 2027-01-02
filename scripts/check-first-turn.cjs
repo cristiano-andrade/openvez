@@ -25,16 +25,22 @@ async function layout(page) {
 async function portalChecks(page, catalog, tap) {
   const { messages, ui } = catalog;
   const activate = selector => tap ? page.tap(selector) : page.press(selector, 'Enter');
-  const photo = '#first-choices [data-choice="photos"]';
+  const demo = '.hero [data-demo]';
+  const photo = 'dialog [data-choice="photos"]';
   const message = async (status, text) => {
     assert.equal(await page.innerText('#modal-title span'), status);
     assert.equal(await page.innerText('#modal-title strong'), text);
     assert.ok(await page.locator('#modal-title:focus').count());
     await layout(page);
   };
-  assert.equal(await page.innerText('#prompt'), ui.choose);
-  assert.deepEqual(await page.locator('#first-choices button').allInnerTexts(),
-    ['photos', 'water', 'more_time'].map(id => messages[id].label));
+  assert.equal(await page.locator('.hero a, .hero button').count(), 2);
+  assert.equal(await page.locator('.hero [data-choice], .hero h2').count(), 0);
+  const notice = catalog.locale === 'pt-BR'
+    ? 'Protótipo no navegador. Sem cadastro ou instalação.'
+    : 'Browser prototype. No sign-up or installation needed.';
+  const intro = await page.innerText('.hero');
+  assert.ok(!intro.includes(ui.choose) && !intro.includes(notice));
+  assert.equal(await page.innerText('#catalog .prod-copy'), notice);
   await layout(page);
   const groups = await page.locator('#groups section').evaluateAll(sections =>
     sections.map(s => Array.from(s.querySelectorAll('.prod-name span'), el => el.textContent)));
@@ -50,11 +56,18 @@ async function portalChecks(page, catalog, tap) {
     await page.keyboard.press('Escape');
     await page.locator(selector + ':focus').waitFor();
   }
-  await activate('#first-choices [data-choice="more_time"]');
+  await activate(demo);
+  assert.equal(await page.innerText('#modal-title'), ui.choose);
+  assert.deepEqual(await page.locator('dialog [data-choice]').allInnerTexts(),
+    ['photos', 'water', 'more_time', 'music', 'rest', 'something_else'].map(id => messages[id].label));
+  await layout(page);
+  await activate('dialog [data-choice="more_time"]');
   await message(ui.paused, messages.more_time.text);
   await activate('#resume');
   await page.locator('dialog [data-choice="more_time"]:focus').waitFor();
   await page.keyboard.press('Escape');
+  await page.locator(demo + ':focus').waitFor();
+  await activate(demo);
   await activate(photo);
   await message(ui.review, messages.photos.text);
   await activate('#pause');
@@ -123,7 +136,9 @@ async function checkFirstTurn(browser, portal, catalog, width) {
     await layout(page);
     await page.keyboard.press('Escape');
     await page.keyboard.press('Escape');
-    await page.click('#first-choices [data-choice="photos"]');
+    await page.click('.hero [data-demo]');
+    await layout(page);
+    await page.click('dialog [data-choice="photos"]');
     await page.click('#confirm');
     await layout(page);
     await page.click('dialog a[href="./talk/"]');
