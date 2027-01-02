@@ -22,7 +22,7 @@ The [product guide](docs/brand/institutional.md) explains our mission, vision an
 
 | What would you like to do? | Products |
 | --- | --- |
-| Express a choice, hear text or follow a conversation | OpenVez Talk, OpenVez Voice, OpenVez Listen |
+| Ask for water without speaking, talk with family in a familiar voice or read someone’s question and type a reply | OpenVez Talk, OpenVez Voice, OpenVez Listen |
 | Learn to read and write or follow a task step by step | OpenVez Learn, OpenVez Focus |
 | Navigate a screen with your eyes | OpenVez Sight |
 | Remember appointments or coordinate care | OpenVez Memory, OpenVez Care |

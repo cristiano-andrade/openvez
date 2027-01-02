@@ -86,15 +86,19 @@ const data = {
       ],
       [
         "O que já posso experimentar?",
-        "Hoje você pode usar o OpenVez Talk. Escolha uma imagem, peça mais tempo ou mude de ideia. Depois de confirmar, você pode mostrar a frase em letras grandes ou ouvi-la com uma voz local compatível."
+        "Se alguém perguntar o que você quer fazer, escolha “Ver fotos” na demonstração. Você pode pedir mais tempo ou mudar de ideia. Ao confirmar, pode mostrar a frase em letras grandes ou pedir que o aparelho a leia em voz alta, se houver uma voz compatível."
+      ],
+      [
+        "O Talk pode usar a minha voz?",
+        "Não. Se você pedir, o Talk lê a mensagem com uma voz do aparelho. O OpenVez Voice está previsto para quem tem dificuldade de falar ou perdeu a voz. Ele só usaria uma versão digital da sua voz com a sua autorização."
       ],
       [
         "O OpenVez Learn será só para crianças?",
-        "Não. Planejamos atividades de alfabetização para crianças e adultos e de leitura e escrita para quem está reaprendendo. Os exemplos vão variar conforme a idade e os interesses de cada pessoa, de jogos com sílabas à leitura de uma lista de compras."
+        "Não. A ideia é que crianças e adultos possam aprender ou reaprender a ler e escrever com assuntos do seu interesse. Uma criança poderia juntar BO e LA para escrever “bola”. Um adulto poderia praticar com uma lista de compras."
       ],
       [
         "Quais recursos de acessibilidade estão previstos?",
-        "O Listen prevê legendas ao vivo e alertas visuais ou por vibração. Para o Core, queremos testar a navegação com leitores de tela e linhas Braille. O Sight propõe o controle pelo olhar para quem tem dificuldade de usar o toque ou o mouse. Ainda precisamos validar esses recursos com as pessoas que vão usá-los."
+        "Com o Listen, você poderia ler o que alguém diz e sentir o celular vibrar quando a campainha tocar. Se usar as mãos for difícil, o Sight permitiria escolher com o olhar. Queremos testar o Core com leitores de tela e linhas Braille junto com quem usa esses recursos."
       ],
       [
         "Preciso instalar alguma coisa?",
@@ -221,15 +225,19 @@ const data = {
       ],
       [
         "What can I try now?",
-        "You can use OpenVez Talk today. Choose a picture, ask for more time or change your mind. After you confirm, you can show the sentence in large type or play it with a compatible local voice."
+        "When someone asks what you’d like to do, try choosing “Look at photos” in the demo. You can ask for more time or change your mind. Once you confirm, you can show the message in large type or have your device read it aloud if a compatible voice is available."
+      ],
+      [
+        "Can Talk speak in my own voice?",
+        "No. If you ask, Talk reads your message using a voice on your device. OpenVez Voice is planned for people who find speaking difficult or have lost their voice. It would use a digital version of your voice only with your permission."
       ],
       [
         "Will OpenVez Learn be just for children?",
-        "No. We plan to offer activities for children and adults learning to read and write for the first time, as well as people relearning those skills. Activities will reflect each person’s age and interests, from syllable games to reading a shopping list."
+        "No. Children and adults could learn or relearn to read and write using topics they care about. A child might put B and ALL together to spell “ball.” An adult might practise with a shopping list."
       ],
       [
         "What accessibility features are planned?",
-        "Plans for Listen include live captions, visual alerts and vibration. For Core, we want to test navigation with screen readers and refreshable Braille displays. Sight would offer gaze control for people who find touch or mouse input difficult. We still need to test these features with the people who will use them."
+        "With Listen, you could read what someone says and feel your phone vibrate when the doorbell rings. If using your hands is difficult, Sight would let you make a choice with your eyes. We want to test Core with people who use screen readers and refreshable Braille displays."
       ],
       [
         "Do I have to install anything?",
@@ -276,118 +284,118 @@ const products = [
   [
     "Talk",
     [
-      "Fazer escolhas e responder por imagens.",
-      "Escolha uma imagem para iniciar uma conversa. No Minha Vez, você pode confirmar ou corrigir a mensagem antes de mostrá-la ou ouvi-la.",
-      "Toque em “Ouvir música” para fazer um pedido. Se mudar de ideia, toque em “Não foi isso” e escolha outra imagem."
+      "Pedir água ou dizer “não” sem precisar falar.",
+      "Escolha uma imagem para mostrar a alguém o que você quer. Você pode pedir mais tempo, corrigir a escolha e decidir quando confirmar.",
+      "Na hora do almoço, alguém oferece suco. Você escolhe “Beber água” e confirma. Quem está à mesa com você lê “Quero beber água.”"
     ],
     [
-      "Make choices and respond with pictures.",
-      "Choose a picture to start a conversation. My Turn lets you confirm or correct your message before showing it or playing it aloud.",
-      "Tap “Listen to music” to make a request. If you change your mind, tap “That’s not it” and choose a different picture."
+      "Ask for water or say “no” without speaking.",
+      "Choose a picture to show someone what you want. You can ask for more time, change your choice and decide when to confirm.",
+      "At lunch, someone offers you juice. You choose “Drink water” and confirm. The person sitting with you sees “I want to drink water.”"
     ]
   ],
   [
     "Learn",
     [
-      "Aprender ou reaprender a ler e escrever.",
-      "O Learn vai combinar letras, sons e imagens em atividades de alfabetização para crianças e adultos. Quem estiver reaprendendo a ler e escrever também poderá praticar com palavras do dia a dia.",
-      "Ao ver a imagem de uma bola, você poderia juntar BO e LA, ler a palavra e usá-la na frase “Quero a bola”."
+      "Ler e escrever sua lista de compras.",
+      "Crianças e adultos poderiam aprender ou reaprender a ler e escrever com imagens, letras e sons de palavras que usam no dia a dia.",
+      "O café acabou. Você poderia ver a foto do pacote, juntar CA e FÉ e escrever “café” na lista para não esquecer na hora das compras."
     ],
     [
-      "Learn or relearn how to read and write.",
-      "Learn will pair letters, sounds and pictures in literacy activities for children and adults. People who are relearning to read and write could also practise with everyday words.",
-      "You could look at a picture of a ball, put B and ALL together, then use the word in “I want the ball.”"
+      "Read and write your own shopping list.",
+      "Children and adults could learn or relearn to read and write by matching pictures, letters and sounds to words they use every day.",
+      "You’re out of milk. You could look at a picture of the carton, sound out the letters and write “milk” on your list before heading to the store."
     ]
   ],
   [
     "Voice",
     [
-      "Ouvir textos na própria voz.",
-      "A proposta é transformar textos em fala com uma voz personalizada, criada com a autorização da pessoa.",
-      "Você poderia escrever uma mensagem de aniversário e ouvi-la na sua própria voz."
+      "Continuar a conversar quando falar é difícil.",
+      "Se falar ficou difícil, você poderia escrever o que quer dizer. O Voice leria a mensagem em voz alta com uma versão digital da sua voz, criada só com sua autorização.",
+      "Você escreve “Feliz aniversário, filha! Tenho muito orgulho de você.” Ela poderia ouvir essas palavras na voz que conhece desde pequena."
     ],
     [
-      "Hear text read in your own voice.",
-      "Voice would turn text into speech using a personal voice created with the speaker’s permission.",
-      "You could write a birthday greeting and hear it read aloud in your own voice."
+      "Stay in the conversation when speaking is hard.",
+      "If speaking is hard, you could type what you want to say. Voice would read it aloud in a digital version of your voice, created only with your permission.",
+      "You type “Happy birthday, sweetheart! I’m so proud of you.” Your daughter could hear those words in the voice she’s known since childhood."
     ]
   ],
   [
     "Listen",
     [
-      "Acompanhar conversas com legendas ao vivo.",
-      "O Listen transformaria a fala em legendas e leria em voz alta as respostas digitadas. Sons como o toque de uma campainha poderiam gerar um alerta visual ou uma vibração.",
-      "Na recepção de um hotel, você poderia ler a pergunta na tela e digitar a resposta para que o celular a lesse em voz alta."
+      "Ler o que alguém diz e responder por escrito.",
+      "Se for difícil ouvir, você poderia acompanhar a conversa com legendas ao vivo. Ao som da campainha, o celular poderia vibrar ou mostrar um aviso.",
+      "Na recepção do hotel, você lê “Precisa de ajuda com as malas?” e digita “Só com a azul, por favor”. O celular leria sua resposta em voz alta."
     ],
     [
-      "Follow conversations with live captions.",
-      "Listen would turn speech into captions and read typed replies aloud. Sounds such as a doorbell could trigger a visual alert or a vibration.",
-      "At a hotel reception desk, you could read the receptionist’s question on screen and type a reply for your phone to read aloud."
+      "Read what someone says and type a reply.",
+      "If it’s hard to hear, you could follow a conversation with live captions. Your phone could also vibrate or show an alert when the doorbell rings.",
+      "At a hotel desk, you read “Do you need help with your bags?” and type “Just the blue one, please.” Your phone could read your reply aloud."
     ]
   ],
   [
     "Focus",
     [
-      "Organizar tarefas e fazer uma etapa por vez.",
-      "O Focus vai ajudar a dividir uma rotina em etapas curtas, com pistas visuais e pausas que a própria pessoa pode ajustar.",
-      "Para preparar a mochila, você poderia ver um item por vez, marcar o que já guardou e retomar de onde parou depois de uma pausa."
+      "Retomar uma tarefa de onde parou.",
+      "Quando é difícil lembrar o próximo passo, você poderia ver uma imagem de cada etapa, marcar o que já fez e parar quando precisasse.",
+      "O telefone toca enquanto você arruma a mochila. Ao voltar, você poderia ver que já guardou o caderno e que ainda falta a garrafa de água."
     ],
     [
-      "Break tasks into manageable steps.",
-      "Focus will help you divide a routine into short steps, with visual cues and breaks you can adjust.",
-      "While packing your bag, you could check off one item at a time and pick up where you left off after a break."
+      "Pick up a task where you left off.",
+      "If it’s hard to remember what comes next, you could see a picture for each step, check off what you’ve done and take a break whenever you need to.",
+      "The phone rings while you’re packing your bag. When you return, you could see that you’ve already packed your notebook and still need your water bottle."
     ]
   ],
   [
     "Sight",
     [
-      "Controlar a tela com o olhar.",
-      "A ideia é permitir que a pessoa selecione itens na tela com o olhar quando tocar ou usar o mouse for difícil.",
-      "Você poderia passar para a próxima foto do álbum mantendo o olhar sobre o botão de avançar."
+      "Escolher com o olhar sem tocar na tela.",
+      "Se for difícil tocar na tela ou usar o mouse, você poderia escolher um botão olhando para ele.",
+      "Ao mostrar um álbum a um amigo, você poderia olhar para “Avançar” e passar à próxima foto quando quisesse."
     ],
     [
-      "Control the screen with your eyes.",
-      "Sight would let people select items with their gaze when touch or a mouse is difficult to use.",
-      "You could look at the next button to move through a photo album."
+      "Make a choice with your eyes, without tapping.",
+      "If tapping the screen or using a mouse is difficult, you could select a button by looking at it.",
+      "While showing a friend your photo album, you could look at “Next” to turn the page whenever you’re ready."
     ]
   ],
   [
     "Memory",
     [
-      "Lembrar de pessoas e compromissos.",
-      "Fotos e lembretes ajudariam a reconhecer pessoas e a acompanhar os planos do dia.",
-      "Antes de uma visita, você poderia ver a foto e o nome de quem vem passar a tarde com você."
+      "Lembrar quem vem hoje e a que horas.",
+      "Quando um nome ou horário foge da memória, você poderia consultar fotos e lembretes das visitas e dos compromissos do dia.",
+      "Antes da visita, você poderia ver uma foto e ler “Hoje, às três da tarde, sua sobrinha Ana vem tomar café com você.”"
     ],
     [
-      "Remember people and appointments.",
-      "Photos and reminders would help people recognize familiar faces and follow daily plans.",
-      "Before a visit, you could see the name and photo of the person coming over for the afternoon."
+      "Remember who’s visiting and when.",
+      "If a name or a time slips your mind, you could check photos and reminders for today’s visits and appointments.",
+      "Before a visit, you could see a familiar photo and read “Your niece Ana is coming over for coffee at three this afternoon.”"
     ]
   ],
   [
     "Care",
     [
-      "Organizar os cuidados em família.",
-      "Um calendário compartilhado reuniria as etapas da rotina, os horários e quem combinou de ajudar em cada tarefa.",
-      "Sua família poderia combinar quem vai acompanhar você à consulta de amanhã."
+      "Decidir quem vai com você à consulta.",
+      "Quando várias pessoas ajudam no dia a dia, você e sua família poderiam combinar quem faz o quê e consultar os horários no mesmo calendário.",
+      "Você prefere ir à consulta com sua irmã. Vocês poderiam combinar a ida e anotar quem vai buscar você na volta."
     ],
     [
-      "Coordinate care with your family.",
-      "A shared calendar would show each step in your routine, the time and who agreed to help with each task.",
-      "Your family could arrange who’ll go with you to tomorrow’s appointment."
+      "Decide who goes with you to an appointment.",
+      "When several people help with your daily routine, you and your family could agree on who does what and check the times on a shared calendar.",
+      "You’d like your sister to come to your appointment. Together, you could plan the trip and note who will pick you up afterwards."
     ]
   ],
   [
     "Core",
     [
-      "Criar aplicativos acessíveis com código aberto.",
-      "O Core seria uma biblioteca de componentes de código aberto para criar aplicativos acessíveis. Queremos testar esses componentes com teclado, leitores de tela e linhas Braille.",
-      "Ao criar um app de leitura, você poderia incluir controles prontos para ampliar as letras e ajustar o contraste."
+      "Criar aplicativos que funcionem sem mouse.",
+      "Quem desenvolve aplicativos poderia usar controles de código aberto que funcionem com teclado, leitor de tela ou linha Braille.",
+      "Em um aplicativo de leitura, quem tem dificuldade de usar o mouse poderia aumentar as letras e ajustar o contraste só com o teclado."
     ],
     [
-      "Build accessible apps with open-source code.",
-      "Core would be an open-source library of accessible app components. We plan to test them with keyboards, screen readers and refreshable Braille displays.",
-      "When building a reading app, you could use ready-made controls for text size and contrast."
+      "Build apps people can use without a mouse.",
+      "Developers could reuse open-source components so people can navigate with a keyboard, screen reader or refreshable Braille display.",
+      "In a reading app, someone who finds it hard to use a mouse could enlarge the text and adjust the contrast with just the keyboard."
     ]
   ]
 ];

@@ -27,15 +27,17 @@ A world where everyone has the tools they need to study, work and take part in d
 
 | Product | Purpose | Availability |
 | --- | --- | --- |
-| OpenVez Talk | Choose and confirm a message using pictures. | My Turn prototype |
-| OpenVez Learn | Learn or relearn how to read and write with activities for children and adults. | Planned |
-| OpenVez Voice | Hear text in a personal voice created with the speaker's permission. | Planned |
-| OpenVez Listen | Follow live captions, type a reply and receive visual or vibration alerts for sounds. | Planned |
-| OpenVez Focus | Break routines into manageable steps and resume after a break. | Planned |
-| OpenVez Sight | Select items on a screen using eye movements. | Planned |
-| OpenVez Memory | Recognize people and remember appointments with photos and reminders. | Planned |
-| OpenVez Care | Coordinate daily tasks and care with family members. | Planned |
-| OpenVez Core | Build accessible apps with reusable open-source components. | Planned |
+| OpenVez Talk | Ask for water or say “no” without speaking. Choose a picture, check the sentence and decide when to show it. | My Turn prototype |
+| OpenVez Learn | Read and write your own shopping list. Children and adults could learn or relearn with everyday words, pictures and sounds. | Planned |
+| OpenVez Voice | Stay in the conversation when speaking is hard. Your daughter could hear your birthday greeting in a familiar voice. A digital version of your voice would require your permission. | Planned |
+| OpenVez Listen | Read what someone says and type a reply. Live captions, spoken replies and visual or vibration alerts could help you follow a conversation or notice the doorbell. | Planned |
+| OpenVez Focus | Pick up a task where you left off. After a phone call, check which items you still need to pack. | Planned |
+| OpenVez Sight | Make a choice with your eyes, without tapping. Look at the next button to turn the page of a photo album. | Planned |
+| OpenVez Memory | Remember who’s visiting and when. Check photos, names and times before visits and appointments. | Planned |
+| OpenVez Care | Decide who goes with you to an appointment. Agree on daily tasks with your family using a shared calendar. | Planned |
+| OpenVez Core | Build apps people can use without a mouse. Reusable open-source controls could let readers adjust the text size with a keyboard. | Planned |
+
+Talk can read a confirmed message aloud on request using a compatible voice on the device. It does not create a digital version of anyone’s voice. The examples above illustrate intended uses. They are fictional and do not report user research.
 
 The [Rust library](../../crates/openvez-core/src/lib.rs) already validates message identifiers and board definitions. The broader OpenVez Core toolkit is still planned. See the [Talk architecture](../architecture/README.md) for the current engineering scope.
 
