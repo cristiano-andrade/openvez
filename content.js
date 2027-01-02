@@ -86,7 +86,7 @@ const data = {
       ],
       [
         "Meu pai tem afasia. Como podemos experimentar juntos?",
-        "Pergunte se ele quer experimentar as imagens. Se quiser, abram o Talk juntos. Faça uma pergunta de cada vez e espere a resposta. Se ele pedir “Mais tempo”, o Talk mantém a escolha durante a pausa, até ele decidir continuar, mudar de ideia ou parar."
+        "Pergunte se ele gostaria de experimentar. No almoço, por exemplo, ofereça suco e espere. Se o seu pai pedir “Mais tempo”, o Talk guarda a escolha durante a pausa. Ele pode retomar, mudar de ideia ou parar. Se escolher “Beber água” e confirmar a mensagem, é hora de passar a jarra."
       ],
       [
         "Como ajudar sem escolher pela pessoa?",
@@ -101,8 +101,8 @@ const data = {
         "Para crianças e adultos que não conseguem se comunicar pela fala ou precisam de outra forma de se expressar em alguns momentos. Com imagens, a pessoa pode começar uma conversa, fazer um pedido ou recusar algo. É uma forma de comunicação aumentativa e alternativa (CAA)."
       ],
       [
-        "É possível usar palavras e fotos da família?",
-        "No Talk, em “Ajustes”, a opção “Meus cartões” permite combinar com a pessoa quais frases e imagens fazem sentido para ela. Os cartões salvos ficam neste navegador. Outras pessoas que usam o mesmo navegador podem vê-los. As conversas não são salvas."
+        "Como criar um cartão com uma foto de família?",
+        "No Talk, abra “Ajustes” e procure “Meus cartões”. Escolham juntos uma foto e uma frase que a pessoa queira usar, como “Eu te amo”. Deem um nome ao cartão, confiram e salvem a prancha. Quem usa o mesmo navegador pode ver os cartões e as fotos. As conversas não são salvas."
       ],
       [
         "O Talk já usa a voz da própria pessoa?",
@@ -114,7 +114,7 @@ const data = {
       ],
       [
         "Quais recursos de acessibilidade estão previstos?",
-        "O Listen poderia legendar uma conversa e avisar quando a campainha toca. O Sight permitiria escolher com o olhar. Queremos testar o Core com pessoas que usam leitores de tela e linhas Braille. Essas propostas ainda precisam ser avaliadas por quem vai usá-las."
+        "O Listen poderia legendar uma conversa em família e avisar quando a campainha toca. O Sight permitiria escolher com o olhar. Queremos testar a navegação com pessoas que usam leitores de tela e linhas Braille."
       ],
       [
         "É preciso instalar alguma coisa?",
@@ -135,11 +135,11 @@ const data = {
     "valuesTitle": "Nossos valores",
     "posterStatus": "O OpenVez Talk já está disponível para experimentar. Mais opções em breve.",
     "posterAccessible": "Descrição em texto do infográfico",
-    "intro": "O OpenVez existe para que ninguém fique de fora das conversas em família, da sala de aula ou das decisões sobre a própria vida.",
+    "intro": "O OpenVez existe para que a pessoa que você ama possa dizer o que sente, aprender e fazer as próprias escolhas.",
     "zoom": "Ampliar infográfico",
     "fit": "Ajustar à tela",
     "posterSubtitle": "Tecnologia assistiva e educação inclusiva",
-    "posterAlt": "Infográfico com o passarinho azul do OpenVez ilustrando nove formas de usar o projeto. A descrição em texto traz o conteúdo completo.",
+    "posterAlt": "O passarinho azul apresenta o OpenVez Talk e sete propostas para o futuro. A descrição em texto traz o conteúdo completo.",
     "prototype": "Protótipo no navegador. Sem cadastro ou instalação.",
     "paused": "Em pausa",
     "resume": "Continuar de onde parei",
@@ -154,7 +154,9 @@ const data = {
     "contribute": "Como contribuir",
     "github": "Ver no GitHub",
     "docs": "Documentação para desenvolvedores",
-    "together": "No meio da festa, um menino escolhe uma imagem e mostra à mãe o que precisa. A conversa começa com ele."
+    "personalMessage": "Eu te amo.",
+    "reply": "E se hoje fosse a sua vez de responder “Eu também”?",
+    "together": "Com um cartão pessoal, quem não consegue se comunicar pela fala pode dizer o que sente."
   },
   "en": {
     "home": "Home",
@@ -242,7 +244,7 @@ const data = {
       ],
       [
         "My dad has aphasia. How can we try this together?",
-        "Ask if he’d like to try the pictures. If he does, open Talk together. Ask one question at a time and wait for his response. If he asks for “More time”, Talk keeps his choice during the pause until he decides to continue, change his mind or stop."
+        "Ask if he’d like to try. At lunch, for example, offer juice and wait. If he asks for “More time”, Talk keeps his choice while he pauses. He can pick up where he left off, change his mind or stop. If he chooses “Drink water” and confirms his choice, pass him the pitcher."
       ],
       [
         "How can I help without choosing for someone?",
@@ -257,8 +259,8 @@ const data = {
         "Children and adults who can’t rely on speech to communicate, whether all the time or only in some situations. Pictures can help someone start a conversation, make a request or say no. This is a form of augmentative and alternative communication (AAC)."
       ],
       [
-        "Can we use family photos and familiar words?",
-        "In Talk, open “Settings” and then “My cards”. Together, choose phrases and pictures that matter to the person using the board. Saved cards stay in this browser and are visible to others who use it. Conversations are never saved."
+        "How can we make a card with a family photo?",
+        "In Talk, open “Settings” and find “My cards”. Together, pick a photo and a phrase the person wants to use, such as “I love you”. Give the card a name, review it and save the board. Anyone using the same browser can see the cards and photos. Conversations are never saved."
       ],
       [
         "Does Talk use the person’s own voice?",
@@ -270,7 +272,7 @@ const data = {
       ],
       [
         "What accessibility features are planned?",
-        "Listen could caption a conversation and signal when the doorbell rings. Sight would let someone choose by looking at the screen. We want to test Core with people who use screen readers and refreshable Braille displays. These ideas still need to be tested with the people who would use them."
+        "Listen could caption a family conversation and signal when the doorbell rings. Sight could let someone make a choice with their eyes. We want to test navigation with people who use screen readers and refreshable Braille displays."
       ],
       [
         "Do we need to install anything?",
@@ -291,11 +293,11 @@ const data = {
     "valuesTitle": "Our values",
     "posterStatus": "The OpenVez Talk prototype is available now. More options are coming soon.",
     "posterAccessible": "Text version of the infographic",
-    "intro": "OpenVez exists so everyone can take part in family conversations, in the classroom and in decisions about their own life.",
+    "intro": "OpenVez exists so the people you love can express how they feel, learn and make their own choices.",
     "zoom": "Enlarge infographic",
     "fit": "Fit to screen",
     "posterSubtitle": "Assistive technology and inclusive education",
-    "posterAlt": "An infographic showing the blue OpenVez bird illustrating nine ways to use the project. The text version covers the full content.",
+    "posterAlt": "The blue bird introduces OpenVez Talk and seven ideas for the future. The text description includes the full infographic.",
     "prototype": "Browser prototype. No sign-up or installation needed.",
     "paused": "Paused",
     "resume": "Pick up where I left off",
@@ -310,7 +312,9 @@ const data = {
     "contribute": "How to contribute",
     "github": "View on GitHub",
     "docs": "Developer documentation",
-    "together": "At a party, a boy picks a picture to tell his mother what he needs. He’s the one who starts the conversation."
+    "personalMessage": "I love you.",
+    "reply": "What if today were your turn to say “I love you too”?",
+    "together": "When someone can’t rely on speech, a personal card can help them tell you how they feel."
   }
 };
 
@@ -318,118 +322,105 @@ const products = [
   [
     "Talk",
     [
-      "Para quem não consegue se comunicar pela fala.",
-      "Quando a fala não é possível, a pessoa escolhe uma imagem e mostra o que precisa. Pode dizer “não”, pedir tempo ou mudar de ideia.",
-      "No almoço, a filha oferece suco. O pai tem afasia e pede mais tempo. Ela espera. Ele escolhe “Beber água” e confirma “Quero beber água.” A filha passa a jarra."
+      "Dizer “Eu te amo” sem precisar falar.",
+      "Em “Ajustes”, na seção “Meus cartões”, vocês podem juntar uma foto e uma frase. Quem usa o Talk escolhe o que dizer e quando mostrar a mensagem.",
+      "Você pega as chaves para ir embora. Seu pai, que tem afasia, escolhe um cartão e vira a tela para você. “Fica mais um pouco?” Você guarda as chaves e se senta ao lado dele."
     ],
     [
-      "For people who can’t rely on speech to communicate.",
-      "When speech isn’t an option, a picture can show what someone needs. They can say “no,” ask for time or change their mind.",
-      "At lunch, a daughter offers her dad juice. He has aphasia and asks for time. She waits. He picks “Drink water” and confirms “I want to drink water.” She passes the pitcher."
-    ]
-  ],
-  [
-    "Learn",
-    [
-      "Aprender a ler com as palavras de casa.",
-      "Crianças e adultos poderiam aprender ou reaprender a ler e escrever com imagens, letras e sons de palavras que fazem parte da rotina.",
-      "Mãe e filho fazem a lista de compras. Ela mostra o pacote. Ele junta CA e FÉ e escreve “café”. No mercado, os dois leem a lista juntos."
-    ],
-    [
-      "Learn to read with familiar words from home.",
-      "Children and adults could learn or relearn to read and write by matching pictures, letters and sounds to words they use every day.",
-      "A mother and son make a shopping list. She shows him the carton. He sounds out “milk” and writes it down. At the store, they read the list together."
+      "Say “I love you” without having to speak.",
+      "Under “My cards” in “Settings”, the two of you can put a photo and a phrase together. The person using Talk decides what to say and when to show the message.",
+      "You pick up your keys to leave. Your dad, who has aphasia, chooses a card and turns the screen towards you. “Stay a little longer?” You put your keys away and sit down beside him."
     ]
   ],
   [
     "Voice",
     [
-      "Dar parabéns à filha com a própria voz.",
-      "Quem tem dificuldade de falar poderia escrever uma mensagem e decidir quando o Voice a leria em voz alta. A voz digital só seria criada com autorização da própria pessoa.",
-      "Um pai escreve “Feliz aniversário, filha! Tenho muito orgulho de você.” A filha poderia ouvir o recado na voz que conhece desde pequena."
+      "Ouvir “Parabéns, filha” na voz do pai.",
+      "Quem perdeu a voz poderia escrever uma mensagem e escolher a hora de dizê-la. Uma versão digital da própria voz só seria criada com autorização da pessoa.",
+      "No seu aniversário, seu pai escreve “Parabéns, minha pequena. Tenho muito orgulho de você”. Você poderia ouvir, na voz dele, o apelido que só ele usa."
     ],
     [
-      "Wish a daughter a happy birthday in a familiar voice.",
-      "A person who finds it hard to speak could write a message and choose when Voice reads it aloud. Only that person could authorise a digital version of their voice.",
-      "A father types “Happy birthday, sweetheart! I’m so proud of you.” His daughter could hear his words in the voice she’s known since childhood."
+      "Hear Dad say “Happy birthday” in his own voice.",
+      "Someone who has lost their voice could type a message and choose when to say it. Creating a digital version of their voice would require their permission.",
+      "On your birthday, your dad types “Happy birthday, little star. I’m so proud of you.” You could hear the nickname only he uses, in his own voice."
     ]
   ],
   [
     "Listen",
     [
-      "Acompanhar a conversa à mesa com legendas.",
-      "Com legendas ao vivo, uma pessoa surda poderia acompanhar a conversa e digitar uma resposta para o celular ler em voz alta. A campainha poderia gerar um aviso visual ou uma vibração.",
-      "No almoço de domingo, a avó conta uma história. A neta surda acompanha as legendas e pergunta “E o que aconteceu depois?”"
+      "Rir da piada da avó junto com ela.",
+      "Legendas ao vivo ajudariam uma pessoa surda a acompanhar a conversa. Ela poderia digitar uma resposta para o celular ler em voz alta e receber um aviso visual ou uma vibração quando a campainha tocar.",
+      "É domingo. À mesa, sua filha, que é surda, lê nas legendas a piada que a avó acabou de contar. As duas se olham e caem na risada."
     ],
     [
-      "Follow the dinner conversation with captions.",
-      "Live captions could help someone who finds it hard to hear. They could type a reply for the phone to read aloud. A doorbell could also trigger a visual alert or a vibration.",
-      "At Sunday lunch, a grandmother tells a story. Her deaf granddaughter follows the captions and asks, “What happened next?”"
+      "Laugh at Grandma’s joke together.",
+      "Live captions could help a deaf person follow a conversation. They could type a reply for the phone to read aloud and get a flash or a vibration when the doorbell rings.",
+      "At Sunday lunch, your daughter, who is deaf, reads the last line of her grandma’s joke in the captions. Their eyes meet and they both burst out laughing."
+    ]
+  ],
+  [
+    "Learn",
+    [
+      "Ler para quem sempre leu para você.",
+      "Letras, imagens e sons ajudariam crianças e adultos a aprender ou reaprender a ler e escrever com palavras de um livro querido ou de um bilhete de casa.",
+      "Toda noite você lê uma história para seu filho. Hoje ele abre o livro, põe o dedo na primeira linha e diz “Essa parte eu leio, mãe”."
+    ],
+    [
+      "Read to the person who always read to you.",
+      "Children and adults could learn or relearn to read and write by matching letters, pictures and sounds to words in a favourite book or a note from home.",
+      "Every night you read your son a bedtime story. Tonight he opens the book, puts his finger on the first line and says, “I’ll read this part, Mum.”"
     ]
   ],
   [
     "Focus",
     [
-      "Retomar uma tarefa depois de uma pausa.",
-      "Para quem perde a sequência de uma tarefa, uma imagem por etapa ajudaria a ver o que já foi feito e o que ainda falta.",
-      "Antes da aula, pai e filha conferem o que vai na mochila. Depois de uma pausa, a menina vê que já guardou o caderno. Falta a garrafa de água. Ela mesma termina de arrumar."
+      "Preparar uma surpresa no café da manhã.",
+      "Para quem perde o fio de uma tarefa, uma imagem por etapa mostraria o que já foi feito e por onde continuar depois de uma pausa.",
+      "Sua filha quer levar o café da manhã até a sua cama. Ao voltar para a cozinha, ela confere a sequência. Falta o suco. Você só descobre a surpresa quando ela bate à porta."
     ],
     [
-      "Pick up a task after a break.",
-      "For someone who loses track of a task, a picture for each step could show what’s done and what’s left.",
-      "Before school, a father and daughter check what goes in her bag. After a break, she sees that her notebook is packed. She adds her water bottle and finishes on her own."
+      "Surprise someone with breakfast in bed.",
+      "When it’s hard to keep track of a task, a picture for each step could show what’s done and where to pick up after a break.",
+      "Your daughter wants to surprise you with breakfast in bed. Back in the kitchen, she checks the pictures. Just the juice to go. You don’t suspect a thing until she knocks on your door."
     ]
   ],
   [
     "Sight",
     [
-      "Escolher com o olhar sem tocar na tela.",
-      "Quando usar as mãos é difícil, a pessoa poderia selecionar um botão na tela com o olhar.",
-      "Dois amigos veem as fotos de uma viagem. Quem está mostrando o álbum decide quanto tempo ficar em cada foto e olha para “Avançar” quando quer passar à próxima."
+      "Voltar à foto preferida com o olhar.",
+      "Quando é difícil usar as mãos, a pessoa poderia escolher com o olhar um botão na tela e decidir quando passar à próxima foto ou voltar.",
+      "Vocês estão revendo o álbum de casamento. Com o olhar, seu marido volta à foto em que os dois caíram na risada em vez de posar. É a preferida de vocês."
     ],
     [
-      "Make a choice by looking at the screen.",
-      "When tapping or using a mouse is hard, the person could select a button just by looking at it.",
-      "Two friends look through photos of a trip. The person showing the album decides how long to spend on each photo and looks at “Next” when ready."
+      "Go back to a favourite photo with a glance.",
+      "Someone who finds it hard to use their hands could look at a button on the screen to choose when to move on to the next photo or go back.",
+      "You and your husband are looking through your wedding album. He uses his eyes to go back to the photo where you both burst out laughing instead of posing. It’s the one you both love."
     ]
   ],
   [
     "Memory",
     [
-      "Lembrar quem vem hoje e a que horas.",
-      "Fotos, nomes e lembretes poderiam ajudar a reconhecer quem vem visitar e a acompanhar os compromissos do dia.",
-      "A avó vê a foto da neta e lê “A Ana vem tomar café às três”. Ela decide preparar o bolo de fubá que a Ana adora."
+      "Esperar a neta com o bolo que ela adora.",
+      "Para quem tem dificuldade de lembrar nomes e datas, o Memory mostraria o horário da visita junto com o nome e a foto de quem vem.",
+      "De manhã, sua mãe vê a foto da neta e lê “A Ana vem às três”. Quando vocês chegam, o bolo de fubá ainda está quente. Ela guardou a beiradinha para a Ana."
     ],
     [
-      "Remember who’s visiting and when.",
-      "Photos, names and reminders could help someone recognize a visitor and keep track of appointments.",
-      "A grandmother sees a photo with a note, “Ana, your granddaughter, is coming for coffee at three.” She decides to bake Ana’s favourite cake."
+      "Have a grandchild’s favourite cake ready.",
+      "A photo, a name and a reminder could help someone with memory difficulties recognise who’s coming to visit and get ready for them.",
+      "Your mum sees a photo of her granddaughter and reads “Ana is coming at three”. When you arrive, the cake is still warm. She’s saved Ana her favourite corner piece."
     ]
   ],
   [
     "Care",
     [
-      "Combinar quem vai junto à consulta.",
-      "Quem recebe cuidados poderia escolher quem vai acompanhar cada atividade. A família veria os horários e os combinados no mesmo calendário.",
-      "A mãe quer a companhia da filha na consulta de amanhã. O filho se oferece para buscá-las na volta. Os três combinam os horários."
+      "Escolher quem vai segurar sua mão.",
+      "Quem recebe cuidados poderia escolher quem vai junto a uma consulta. A família combinaria os horários, a ida e a volta em um calendário compartilhado.",
+      "Sua mãe escolhe você para ir com ela ao médico. Seu irmão combina de buscar vocês. Na sala de espera, ela segura a sua mão, como fazia quando a consulta era sua."
     ],
     [
-      "Agree on who will come to an appointment.",
-      "The person receiving care could decide who joins them for each activity. A shared calendar would let the family check times and plans.",
-      "A mother wants her daughter with her at tomorrow’s appointment. Her son offers to pick them up afterwards. The three of them agree on a time."
-    ]
-  ],
-  [
-    "Core",
-    [
-      "Criar aplicativos que funcionem sem mouse.",
-      "Quem desenvolve aplicativos poderia usar controles de código aberto que funcionem com teclado, leitor de tela ou linha Braille.",
-      "A turma lê um conto no computador. Um aluno que tem dificuldade de usar o mouse aumenta as letras e passa as páginas pelo teclado, no ritmo dele."
-    ],
-    [
-      "Build apps people can use without a mouse.",
-      "Developers could reuse open-source components so people can navigate with a keyboard, screen reader or refreshable Braille display.",
-      "A class reads a story on screen. A student who finds it hard to use a mouse enlarges the text and turns the pages with the keyboard at his own pace."
+      "Choose whose hand to hold.",
+      "The person receiving care could choose who comes to an appointment. A shared calendar would let the family arrange times and rides together.",
+      "Your mum asks you to come to the doctor with her. Your brother arranges to pick you both up. In the waiting room she holds your hand, just as she did when the appointment was yours."
     ]
   ]
 ];

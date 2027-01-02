@@ -21,7 +21,6 @@ function svg(name) {
     voice: '<path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/>',
     memory: '<rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M7.5 2v5m9-5v5M3 10h18m-13 5 2.5 2.5L16 13"/>',
     care: '<path d="M12 11C3 5 9 0 12 4c3-4 9 1 0 7ZM3 14h3l4-1 4 1a2 2 0 0 1 0 4h-4m5-1 4-3c2-1.5 4 1.2 2 3l-6 4H9l-4-1H3M2 13v8"/>',
-    core: '<path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/>',
     minus: '<path d="M5 12h14"/>',
     volume: '<path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>',
     reset: '<path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/>',

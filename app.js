@@ -22,9 +22,8 @@ const groups = [
 ];
 
 function talkExample(n) {
-  const rest = choices.find(choice => choice.id === 'rest');
   return '<span class="talk-example">'+art(n)+
-    '<span class="request">'+rest.icon+rest[lang][1]+'</span></span>';
+    '<span class="personal-message">'+svg('heart')+t.personalMessage+'</span></span>';
 }
 
 function productCard(key) {
@@ -33,8 +32,8 @@ function productCard(key) {
   const name = '<span class="prod-name">'+title(n)+'</span>';
   const caption = textFor(n)[0];
   const purpose = '<span class="prod-copy">'+(key === 'talk'
-    ? '<strong>'+caption+'</strong> '+t.together : caption)+'</span>';
-  const upcoming = key !== 'talk' && key !== 'core';
+    ? '<strong>'+t.reply+'</strong> '+t.together : caption)+'</span>';
+  const upcoming = key !== 'talk';
   const status = upcoming ? ' aria-describedby="coming-soon"' : '';
   const availability = key === 'talk' ? '<span class="availability">'+t.prototype+'</span>' : badge(n);
   const illustration = key === 'talk' ? talkExample(n) : art(n);
@@ -55,7 +54,6 @@ function catalog() {
   $('#groups').innerHTML = groups.map(([need, keys]) =>
     '<section aria-labelledby="group-'+need+'"><h3 id="group-'+need+'">'+t[need]+'</h3>'+
     '<div class="products-row">'+keys.map(productCard).join('')+'</div></section>').join('');
-  $('#toolkit').innerHTML = productCard('core');
 }
 
 function translate(){
@@ -67,9 +65,7 @@ function translate(){
  $$('[data-locale]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.locale===lang)));
  $('#lang-toggle').setAttribute('aria-label', t.language+' · '+$('#lang-code').textContent);
  for(const [sel,key] of [['#access','access'],['#mobile-toggle','menu'],['#close-modal','close'],['#links','menu']])$(sel).setAttribute('aria-label',t[key]);
- const order=['talk', ...groups.flatMap(([, keys]) => keys), 'core'];
- $('#product-menu').innerHTML=order.map(key=>{
-   const n = products.findIndex((_, index) => id(index) === key);
+ $('#product-menu').innerHTML=products.map((_,n)=>{
    return '<button class="'+id(n)+'" aria-haspopup="dialog" data-product="'+n+'"><span class="mini">'+icon(id(n))+'</span>OpenVez '+products[n][0]+'</button>';
  }).join('')+'<a href="#products" class="all">'+t.all+'</a>';
  catalog();
@@ -121,8 +117,9 @@ function detail(n) {
     ? talkLink()+'<button class="btn '+($('#open-talk').hidden?'primary':'secondary')+'" data-demo>'+t.try+'</button>'
     : '<button class="btn secondary" id="back" data-back="'+n+'">'+t.back+'</button>';
   show('detail '+id(n),'<div class="picture">'+art(n)+'</div>'+badge(n)+
-    '<h2 class="prod-name" id="modal-title">'+title(n)+'</h2><p>'+description+'</p>'+
-    '<div class="example"><h3>'+t.example+'</h3><p>'+example+'</p></div>'+actions);
+    '<h2 class="prod-name" id="modal-title">'+title(n)+'</h2>'+
+    '<div class="example"><h3>'+t.example+'</h3><p>'+example+'</p></div>'+
+    '<p>'+description+'</p>'+actions);
 }
 
 function demoTag() {
