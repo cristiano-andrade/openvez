@@ -22,9 +22,8 @@ const groups = [
 ];
 
 function talkExample(n) {
-  const rest = choices.find(choice => choice.id === 'rest');
   return '<span class="talk-example">'+art(n)+
-    '<span class="request">'+rest.icon+rest[lang][1]+'</span></span>';
+    '<span class="personal-message">'+svg('heart')+t.personalMessage+'</span></span>';
 }
 
 function productCard(key) {
@@ -33,7 +32,7 @@ function productCard(key) {
   const name = '<span class="prod-name">'+title(n)+'</span>';
   const caption = textFor(n)[0];
   const purpose = '<span class="prod-copy">'+(key === 'talk'
-    ? '<strong>'+caption+'</strong> '+t.together : caption)+'</span>';
+    ? '<strong>'+t.reply+'</strong> '+t.together : caption)+'</span>';
   const upcoming = key !== 'talk' && key !== 'core';
   const status = upcoming ? ' aria-describedby="coming-soon"' : '';
   const availability = key === 'talk' ? '<span class="availability">'+t.prototype+'</span>' : badge(n);
@@ -121,8 +120,9 @@ function detail(n) {
     ? talkLink()+'<button class="btn '+($('#open-talk').hidden?'primary':'secondary')+'" data-demo>'+t.try+'</button>'
     : '<button class="btn secondary" id="back" data-back="'+n+'">'+t.back+'</button>';
   show('detail '+id(n),'<div class="picture">'+art(n)+'</div>'+badge(n)+
-    '<h2 class="prod-name" id="modal-title">'+title(n)+'</h2><p>'+description+'</p>'+
-    '<div class="example"><h3>'+t.example+'</h3><p>'+example+'</p></div>'+actions);
+    '<h2 class="prod-name" id="modal-title">'+title(n)+'</h2>'+
+    '<div class="example"><h3>'+t.example+'</h3><p>'+example+'</p></div>'+
+    '<p>'+description+'</p>'+actions);
 }
 
 function demoTag() {
