@@ -39,8 +39,22 @@ async function portalChecks(page, catalog, tap) {
     ? 'Protótipo no navegador. Sem cadastro ou instalação.'
     : 'Browser prototype. No sign-up or installation needed.';
   const intro = await page.innerText('.hero');
+  assert.equal(await page.getAttribute('meta[name=description]', 'content'),
+    await page.innerText('.hero [data-i=intro]'));
+  assert.ok(intro.includes('OpenVez') && !intro.includes('Talk'));
   assert.ok(!intro.includes(ui.choose) && !intro.includes(notice));
-  assert.equal(await page.innerText('#catalog .prod-copy'), notice);
+  const portuguese = catalog.locale === 'pt-BR';
+  assert.equal(await page.innerText('.hero a'), portuguese ? 'Conhecer o OpenVez' : 'Explore OpenVez');
+  assert.equal(await page.innerText('#product-title span'), portuguese ? 'O que já é possível' : 'What’s possible today');
+  assert.equal(await page.getAttribute('.hero a', 'href'), '#products');
+  assert.equal(await page.getAttribute('.featured #open-talk', 'href'), './talk/');
+  assert.equal(await page.innerText('#catalog .availability'), notice);
+  await activate('.hero a');
+  await page.waitForURL('**/#products');
+  assert.ok(await page.locator('#product-title').evaluate(el => {
+    const bounds = el.getBoundingClientRect();
+    return bounds.top >= 0 && bounds.bottom <= innerHeight;
+  }));
   await layout(page);
   const groups = await page.locator('#groups section').evaluateAll(sections =>
     sections.map(s => Array.from(s.querySelectorAll('.prod-name span'), el => el.textContent)));

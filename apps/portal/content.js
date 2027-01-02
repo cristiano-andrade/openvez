@@ -2,7 +2,8 @@
 const data = {
   "pt": {
     "home": "Início",
-    "products": "Ferramentas",
+    "products": "Na prática",
+    "today": "O que já é possível",
     "about": "Sobre nós",
     "faq": "Dúvidas",
     "access": "Acessibilidade",
@@ -20,12 +21,12 @@ const data = {
     "privacy": "Privacidade",
     "proto": "Protótipo disponível",
     "soon": "Em breve",
-    "all": "Conhecer as ferramentas",
+    "all": "Conhecer o OpenVez",
     "close": "Fechar",
     "language": "Idioma",
     "menu": "Menu",
     "example": "No dia a dia",
-    "back": "Voltar às ferramentas",
+    "back": "Voltar à página",
     "contrast": "Alto contraste",
     "less": "Reduzir movimento",
     "size": "Tamanho do texto",
@@ -33,7 +34,7 @@ const data = {
     "small": "Diminuir texto",
     "big": "Aumentar texto",
     "download": "Baixar infográfico em PNG",
-    "poster": "As nove ferramentas do OpenVez",
+    "poster": "O OpenVez em imagens",
     "ask": "O que você quer dizer agora?",
     "hint": "Escolha uma imagem para mostrar sua mensagem.",
     "confirm": "É isso que você quer dizer?",
@@ -65,7 +66,7 @@ const data = {
       [
         "users",
         "Participação",
-        "Queremos que as pessoas que usam as ferramentas, suas famílias e profissionais ajudem a escolher e testar os recursos."
+        "Queremos que as pessoas que usam o OpenVez, suas famílias e profissionais ajudem a escolher e testar os recursos."
       ],
       [
         "shield",
@@ -75,7 +76,7 @@ const data = {
       [
         "code",
         "Código aberto",
-        "Queremos que qualquer pessoa possa estudar, adaptar e melhorar o código das nossas ferramentas."
+        "Queremos que qualquer pessoa possa estudar, adaptar e melhorar o código do OpenVez."
       ]
     ],
     "qa": [
@@ -112,13 +113,13 @@ const data = {
     "visionTitle": "Nossa visão",
     "vision": "Um mundo em que todas as pessoas possam estudar, trabalhar e participar das decisões sobre a própria vida, com os recursos de que precisam.",
     "valuesTitle": "Nossos valores",
-    "posterStatus": "Experimente o Minha Vez, protótipo do OpenVez Talk. Mais ferramentas em breve.",
+    "posterStatus": "Hoje você pode experimentar o OpenVez Talk. Mais opções em breve.",
     "posterAccessible": "Descrição em texto do infográfico",
-    "intro": "Com o OpenVez Talk, cada pessoa pode usar imagens para dizer o que quer ou precisa.",
+    "intro": "O OpenVez existe para que cada pessoa possa se expressar, aprender e decidir sobre a própria vida.",
     "zoom": "Ampliar infográfico",
     "fit": "Ajustar à tela",
     "posterSubtitle": "Tecnologia assistiva e educação inclusiva",
-    "posterAlt": "Infográfico com o passarinho azul do OpenVez ilustrando as nove ferramentas. A descrição em texto traz o conteúdo completo.",
+    "posterAlt": "Infográfico com o passarinho azul do OpenVez ilustrando nove formas de usar o projeto. A descrição em texto traz o conteúdo completo.",
     "prototype": "Protótipo no navegador. Sem cadastro ou instalação.",
     "paused": "Em pausa",
     "resume": "Continuar de onde parei",
@@ -136,7 +137,8 @@ const data = {
   },
   "en": {
     "home": "Home",
-    "products": "Tools",
+    "products": "In practice",
+    "today": "What’s possible today",
     "about": "About us",
     "faq": "FAQ",
     "access": "Accessibility",
@@ -154,12 +156,12 @@ const data = {
     "privacy": "Privacy",
     "proto": "Prototype available",
     "soon": "Coming soon",
-    "all": "Explore the tools",
+    "all": "Explore OpenVez",
     "close": "Close",
     "language": "Language",
     "menu": "Menu",
     "example": "In everyday life",
-    "back": "Back to tools",
+    "back": "Back to the page",
     "contrast": "High contrast",
     "less": "Reduce motion",
     "size": "Text size",
@@ -167,7 +169,7 @@ const data = {
     "small": "Decrease text size",
     "big": "Increase text size",
     "download": "Download infographic as PNG",
-    "poster": "Nine OpenVez tools",
+    "poster": "OpenVez in pictures",
     "ask": "What would you like to say now?",
     "hint": "Choose a picture to show your message.",
     "confirm": "Is this what you want to say?",
@@ -199,7 +201,7 @@ const data = {
       [
         "users",
         "Participation",
-        "We want the people who use our tools, their families and the professionals who support them to help choose and test features."
+        "We want the people who use OpenVez, their families and the professionals who support them to help choose and test features."
       ],
       [
         "shield",
@@ -209,7 +211,7 @@ const data = {
       [
         "code",
         "Open source",
-        "We want everyone to be able to study, adapt and improve the code behind our tools."
+        "We want everyone to be able to study, adapt and improve the OpenVez code."
       ]
     ],
     "qa": [
@@ -239,20 +241,20 @@ const data = {
       ],
       [
         "Does OpenVez provide treatment?",
-        "The project builds tools for daily life. This demo does not assess health conditions or replace professional care."
+        "OpenVez supports everyday activities. This demo does not assess health conditions or replace professional care."
       ]
     ],
     "missionTitle": "Our mission",
     "visionTitle": "Our vision",
     "vision": "A world where everyone has the tools they need to study, work and take part in decisions about their own life.",
     "valuesTitle": "Our values",
-    "posterStatus": "Try My Turn, the OpenVez Talk prototype. More tools coming soon.",
+    "posterStatus": "You can try OpenVez Talk today. More options are coming soon.",
     "posterAccessible": "Text version of the infographic",
-    "intro": "OpenVez Talk helps people use pictures to say what they want or need.",
+    "intro": "OpenVez exists so everyone can express themselves, learn and make their own choices.",
     "zoom": "Enlarge infographic",
     "fit": "Fit to screen",
     "posterSubtitle": "Assistive technology and inclusive education",
-    "posterAlt": "An infographic showing the blue OpenVez bird illustrating all nine tools. The text version covers the full content.",
+    "posterAlt": "An infographic showing the blue OpenVez bird illustrating nine ways to use the project. The text version covers the full content.",
     "prototype": "Browser prototype. No sign-up or installation needed.",
     "paused": "Paused",
     "resume": "Pick up where I left off",
@@ -383,7 +385,7 @@ const products = [
       "Ao criar um app de leitura, você poderia incluir controles prontos para ampliar as letras e ajustar o contraste."
     ],
     [
-      "Build accessible apps with open-source tools.",
+      "Build accessible apps with open-source code.",
       "Core would be an open-source library of accessible app components. We plan to test them with keyboards, screen readers and refreshable Braille displays.",
       "When building a reading app, you could use ready-made controls for text size and contrast."
     ]
