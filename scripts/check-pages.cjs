@@ -11,6 +11,7 @@ const { extname, join } = require('node:path');
 const { chromium } = require('playwright-core');
 const en = require('../docs/architecture/examples/en.json');
 const pt = require('../docs/architecture/examples/pt-BR.json');
+const checkFirstTurn = require('./check-first-turn.cjs');
 
 const root = process.argv[2];
 const types = {
@@ -100,7 +101,7 @@ async function exercise(browser, portal, catalog, blocked) {
     return dialog.backgroundColor === hero.backgroundColor && dialog.color === hero.color;
   }));
   await page.click('dialog [data-demo]');
-  await page.locator('dialog [data-choice="0"]').waitFor();
+  await page.locator('dialog [data-choice="music"]').waitFor();
   await page.keyboard.press('Escape');
   await page.locator('dialog').waitFor({ state: 'hidden' });
   if (!blocked) {
@@ -169,8 +170,9 @@ async function main() {
     for (const catalog of [pt, en]) {
       await exercise(browser, portal, catalog, false);
       await exercise(browser, portal, catalog, true);
+      for (const width of [390, 1280]) await checkFirstTurn(browser, portal, catalog, width);
     }
-    console.log('Pages HTTPS navigation, worker isolation, blocked storage, offline update and rollback passed.');
+    console.log('First turn, display inheritance, Pages HTTPS navigation, worker isolation, blocked storage, offline update and rollback passed.');
   } finally {
     await browser?.close();
     server.close();
