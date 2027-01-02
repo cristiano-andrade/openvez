@@ -25,13 +25,13 @@ function productCard(key) {
   const n = products.findIndex((_, index) => id(index) === key);
   const plus = '<i class="plus" aria-hidden="true">'+svg('plus')+'</i>';
   const name = '<span class="prod-name">'+title(n)+'</span>';
-  const description = key === 'talk' ? t.prototype : textFor(n)[0];
-  const purpose = '<span class="prod-copy">'+description+'</span>';
+  const purpose = '<span class="prod-copy">'+textFor(n)[0]+'</span>';
   const upcoming = key !== 'talk' && key !== 'core';
   const status = upcoming ? ' aria-describedby="coming-soon"' : '';
+  const availability = key === 'talk' ? '<span class="availability">'+t.prototype+'</span>' : badge(n);
   const contents = upcoming
     ? art(n)+purpose+name+plus
-    : '<span class="prod-head">'+name+plus+'</span>'+art(n)+purpose+(key === 'core' ? badge(n) : '');
+    : '<span class="prod-head">'+name+plus+'</span>'+art(n)+purpose+availability;
   return '<button class="product '+key+'" data-product="'+n+'" aria-haspopup="dialog"'+status+'>'+
     contents+'</button>';
 }
@@ -51,7 +51,7 @@ function catalog() {
 
 function translate(){
  t=data[lang];document.documentElement.lang=lang==='pt'?'pt-BR':'en';document.title='OpenVez — '+t.motto;
- $('meta[name=description]').content=t.mission;
+ $('meta[name=description]').content=t.intro;
  $('#infographic-thumb').src='assets/'+posterFile(lang)+'-thumb.webp';
  $$('[data-i]').forEach(el=>el.textContent=t[el.dataset.i]);
  $('#lang-code').textContent=lang==='pt'?'PT-BR':'EN';
