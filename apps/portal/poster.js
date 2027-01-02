@@ -2,7 +2,7 @@
 
 // Both the picture and its text alternative come from content.js.
 function posterFile(locale) {
-  return locale==='pt' ? 'OpenVez-9-PT-BR' : 'OpenVez-9-EN';
+  return locale==='pt' ? 'OpenVez-PT-BR' : 'OpenVez-EN';
 }
 function showPoster(locale) {
   const copy = data[locale], file = posterFile(locale);

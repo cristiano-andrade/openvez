@@ -82,7 +82,7 @@ h1{font-size:clamp(3rem,5.35vw,4.8rem);line-height:1.055;letter-spacing:-.052em;
 .featured{display:flex;gap:24px;align-items:center;background:var(--tint);border:1px solid var(--rim);border-radius:28px;padding:24px 4%;margin:32px 0 clamp(48px,6vw,80px)}
 #catalog{flex:1;min-width:0;width:100%}
 #open-talk{text-align:center;max-width:100%}
-#groups,.resources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}
+#groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}
 #products .burst-title{margin-bottom:12px}
 #coming-soon{text-align:center;margin-bottom:40px;font-size:1.16rem}
 #groups h3{font-size:1.6rem;margin:0 0 16px;letter-spacing:-.025em}
@@ -107,9 +107,9 @@ h1{font-size:clamp(3rem,5.35vw,4.8rem);line-height:1.055;letter-spacing:-.052em;
 .products-row .sight{background:var(--tint);grid-template-columns:42% minmax(0,1fr) auto}
 .contribute{border-top:1px solid var(--line);padding-block:56px 72px}
 .contribute h2{text-align:center;margin-bottom:32px}
-.resource-links{display:grid;gap:16px;align-content:center}
-.resource-links .btn{text-align:center}
-#toolkit .product{width:100%;height:100%}
+.resource-links{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.resource-links .btn{text-align:center;max-width:100%}
+@media(max-width:740px){.resource-links .btn{width:100%}}
 #catalog .product{width:100%;display:grid;grid-template-columns:32% minmax(0,1fr);gap:8px 5%;text-align:left;justify-items:start;padding:8px;border-color:transparent}
 #catalog .product:hover{box-shadow:none;transform:none}
 #catalog .product:hover .prod-name{text-decoration:underline}
@@ -134,7 +134,6 @@ h1{font-size:clamp(3rem,5.35vw,4.8rem);line-height:1.055;letter-spacing:-.052em;
 .memory{--tint:#ffefe8;--tone:#af3c10;--rim:#ffdbcc}
 .care{--tint:#ffeef2;--tone:#ba2859;--rim:#ffdce6}
 .listen{--tint:#e1f8fe;--tone:#006579;--rim:#bdebf5}
-.core{--tint:#e9f0ff;--tone:#354ec9;--rim:#d7e3ff}
 .product{display:flex;flex-direction:column;align-items:center;position:relative;isolation:isolate;background:var(--tint);border-radius:28px;border:1px solid var(--rim);padding:20px 24px 24px;transition:box-shadow .24s,transform .24s,border-color .2s;text-align:center}
 .product:hover{box-shadow:0 10px 24px #123b6911;transform:translateY(-4px);border-color:var(--tone)}
 .prod-head{display:flex;width:100%;align-items:center;justify-content:space-between;gap:7px}
@@ -334,7 +333,7 @@ label.setting{cursor:pointer}
 .contrast .principles:before{background:var(--ink)}
 .contrast .purpose{border-color:var(--ink)}
 
-/* The nine tools share one card layout and one accessible infographic. */
+/* The infographic and its text alternative share the catalog copy. */
 .catalog-poster{display:flex;justify-content:center;margin-top:2.25rem}
 .poster-preview button{display:flex;align-items:center;gap:1.7em;padding:1.5rem 1.6rem;border-radius:24px;background:#dfefff;color:var(--ink);text-align:left;width:100%;transition:background .2s}
 .poster-preview img{width:32%;height:auto;border-radius:6px;box-shadow:0 5px 14px #1e467e22;transform:rotate(-4deg)}
@@ -377,7 +376,6 @@ label.setting{cursor:pointer}
 }
 @media(max-width:990px){
   .hero-grid{grid-template-columns:56% 44%}
-  .resources{grid-template-columns:1fr}
   .featured{flex-direction:column;gap:16px}
 }
 @media(max-width:740px){
@@ -431,7 +429,7 @@ html.large{scroll-padding-top:0}
 .large .scale output{min-width:0;font-variant-numeric:tabular-nums}
 .large .intro p{max-width:none}
 .large .selected{padding-block:16px}
-.large #groups,.large .resources{grid-template-columns:1fr}
+.large #groups{grid-template-columns:1fr}
 .large .product{padding:20px}
 .large .featured{flex-direction:column}
 .large .personal-message{flex-direction:column;text-align:center;padding:10px 8px}

@@ -86,10 +86,13 @@ function checkColors(css, selector, prefix, colors) {
 const tokens = JSON.parse(readFileSync(join(brand, 'tokens.json'), 'utf8'));
 const docs = readFileSync(join(brand, 'tokens.css'), 'utf8');
 const app = source('styles.css');
-const names = ['Talk', 'Learn', 'Voice', 'Listen', 'Focus', 'Sight', 'Memory', 'Care', 'Core'];
+const names = ['Talk', 'Voice', 'Listen', 'Learn', 'Focus', 'Sight', 'Memory', 'Care'];
 assert.equal(products[0][0], 'Talk', 'The first card opens the prototype');
-assert.deepEqual(Array.from(products, p => p[0]).sort(), names.sort());
-assert.deepEqual(Object.keys(tokens.products).sort(), names.map(n => n.toLowerCase()).sort());
+assert.deepEqual(Array.from(products, p => p[0]), names);
+assert.doesNotMatch(JSON.stringify(data), /\bcore\b/i, 'Keep developer components out of family copy');
+for (const [id, colors] of Object.entries(tokens.products)) {
+  checkColors(docs, '[data-ov-product="' + id + '"]', '--ov-product-', colors);
+}
 checkColors(docs, ':root', '--ov-', tokens.colors);
 checkColors(docs, '[data-ov-contrast="high"]', '--ov-', tokens.highContrast);
 for (const [selector, palette] of [[':root', tokens.colors], ['.contrast', tokens.highContrast]]) {
@@ -105,7 +108,6 @@ for (const [name, pt, en] of products) {
   const colors = tokens.products[id];
   assert.deepEqual(Object.keys(colors).sort(), ['rim', 'tint', 'tone'], id);
   checkColors(app, '.' + id, '--', colors);
-  checkColors(docs, `[data-ov-product="${id}"]`, '--ov-product-', colors);
 }
 
-console.log('Portal checks passed for nine products, six messages, both locales, artwork and brand colors.');
+console.log('Portal checks passed for eight products, six messages, both locales, artwork and brand colors.');

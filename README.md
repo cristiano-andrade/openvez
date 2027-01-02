@@ -16,9 +16,9 @@ To [try two devices](apps/session-host/README.md), pair with someone you trust. 
 
 You can build and run OpenVez without a Cloud account. This public repository includes the apps, shared Rust code and an optional [self-hosted board API](apps/board-api/README.md). The managed service will live in a separate private repository. See [how Community and Cloud work together](docs/architecture/README.md#openvez-community-and-cloud).
 
-## Explore the nine products
+## Explore OpenVez
 
-The [product guide](docs/brand/institutional.md) explains our mission, vision and values. OpenVez Talk has a working prototype. The other eight are proposals.
+The [product guide](docs/brand/institutional.md) explains our mission, vision and values. OpenVez Talk has a working prototype. The other seven are proposals.
 
 | Everyday needs | Products |
 | --- | --- |
@@ -26,9 +26,8 @@ The [product guide](docs/brand/institutional.md) explains our mission, vision an
 | Learn to read and write or follow a task step by step | OpenVez Learn, OpenVez Focus |
 | Navigate a screen with your eyes | OpenVez Sight |
 | Remember appointments or coordinate care | OpenVez Memory, OpenVez Care |
-| Build accessible applications | OpenVez Core |
 
-[English infographic](apps/portal/assets/OpenVez-9-EN.png) · [Brazilian Portuguese infographic](apps/portal/assets/OpenVez-9-PT-BR.png) · [Text version](docs/brand/institutional.md#products)
+[English infographic](apps/portal/assets/OpenVez-EN.png) · [Brazilian Portuguese infographic](apps/portal/assets/OpenVez-PT-BR.png) · [Text version](docs/brand/institutional.md#products)
 
 ## Run the demo
 

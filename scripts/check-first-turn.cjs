@@ -56,7 +56,7 @@ async function checkExamples(page, activate, { ui, messages, locale }) {
   const captions = await page.locator('dialog dl').first().locator('dt').evaluateAll(terms =>
     Object.fromEntries(terms.map(term => [term.textContent, term.nextElementSibling.textContent])));
   // Talk has a shorter print caption with the same example of a personal card.
-  assert.equal(Object.keys(captions).length, cards.length);
+  assert.deepEqual(Object.keys(captions), cards.map(card => card.name));
   assert.ok(captions['OpenVez Talk'].includes(personal.slice(0, -1)));
   for (const card of cards) {
     if (card.name !== 'OpenVez Talk') assert.equal(captions[card.name], card.caption);
@@ -103,8 +103,14 @@ async function portalChecks(page, catalog, tap) {
     sections.map(s => Array.from(s.querySelectorAll('.prod-name span'), el => el.textContent)));
   assert.deepEqual(groups, [['Voice', 'Listen'], ['Learn', 'Focus'], ['Sight'], ['Memory', 'Care']]);
   assert.equal(await page.innerText('#catalog .prod-name'), 'OpenVez Talk');
-  assert.equal(await page.innerText('#toolkit .prod-name'), 'OpenVez Core');
-  assert.equal(await page.locator('main .product[aria-haspopup="dialog"]').count(), 9);
+  const names = ['Talk', ...groups.flat()].map(name => 'OpenVez ' + name);
+  assert.deepEqual(await page.locator('main .product[aria-haspopup="dialog"] .prod-name').allTextContents(), names);
+  assert.deepEqual(await page.locator('#product-menu button').allTextContents(), names);
+  assert.deepEqual(await page.locator('.contribute a').evaluateAll(links => links.map(a => a.href)), [
+    'https://github.com/cristiano-andrade/openvez',
+    'https://github.com/cristiano-andrade/openvez/blob/main/docs/architecture/README.md'
+  ]);
+  assert.doesNotMatch(await page.textContent('main'), /\bcore\b/i);
   await checkExamples(page, activate, catalog);
   assert.equal(await page.getAttribute('footer .repository', 'href'), 'https://github.com/cristiano-andrade/openvez');
   for (const selector of ['#access', '.hero [data-demo]', '#privacy', '.footer-access']) {

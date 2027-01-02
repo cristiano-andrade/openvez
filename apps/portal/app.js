@@ -33,7 +33,7 @@ function productCard(key) {
   const caption = textFor(n)[0];
   const purpose = '<span class="prod-copy">'+(key === 'talk'
     ? '<strong>'+t.reply+'</strong> '+t.together : caption)+'</span>';
-  const upcoming = key !== 'talk' && key !== 'core';
+  const upcoming = key !== 'talk';
   const status = upcoming ? ' aria-describedby="coming-soon"' : '';
   const availability = key === 'talk' ? '<span class="availability">'+t.prototype+'</span>' : badge(n);
   const illustration = key === 'talk' ? talkExample(n) : art(n);
@@ -54,7 +54,6 @@ function catalog() {
   $('#groups').innerHTML = groups.map(([need, keys]) =>
     '<section aria-labelledby="group-'+need+'"><h3 id="group-'+need+'">'+t[need]+'</h3>'+
     '<div class="products-row">'+keys.map(productCard).join('')+'</div></section>').join('');
-  $('#toolkit').innerHTML = productCard('core');
 }
 
 function translate(){
@@ -66,9 +65,7 @@ function translate(){
  $$('[data-locale]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.locale===lang)));
  $('#lang-toggle').setAttribute('aria-label', t.language+' · '+$('#lang-code').textContent);
  for(const [sel,key] of [['#access','access'],['#mobile-toggle','menu'],['#close-modal','close'],['#links','menu']])$(sel).setAttribute('aria-label',t[key]);
- const order=['talk', ...groups.flatMap(([, keys]) => keys), 'core'];
- $('#product-menu').innerHTML=order.map(key=>{
-   const n = products.findIndex((_, index) => id(index) === key);
+ $('#product-menu').innerHTML=products.map((_,n)=>{
    return '<button class="'+id(n)+'" aria-haspopup="dialog" data-product="'+n+'"><span class="mini">'+icon(id(n))+'</span>OpenVez '+products[n][0]+'</button>';
  }).join('')+'<a href="#products" class="all">'+t.all+'</a>';
  catalog();

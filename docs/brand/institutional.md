@@ -23,7 +23,7 @@ A world where everyone has the tools they need to study, work and take part in d
 
 ## Products
 
-A family member, friend or teacher may be the first person to find OpenVez. [Try My Turn](https://cristiano-andrade.github.io/openvez/), the OpenVez Talk prototype, together if the person wants to. Ask what they would like to do and give them time to answer. The person expressing a choice can ask for more time, correct a message or stop. The other eight products are planned.
+A family member, friend or teacher may be the first person to find OpenVez. [Try My Turn](https://cristiano-andrade.github.io/openvez/), the OpenVez Talk prototype, together if the person wants to. Ask what they would like to do and give them time to answer. The person expressing a choice can ask for more time, correct a message or stop. The other seven are proposals.
 
 | Product | Purpose | Availability |
 | --- | --- | --- |
@@ -35,12 +35,9 @@ A family member, friend or teacher may be the first person to find OpenVez. [Try
 | OpenVez Sight | Go back to a favourite photo with a glance. A husband could use his eyes to linger on a wedding photo that makes them both laugh. | Planned |
 | OpenVez Memory | Have a grandchild’s favourite cake ready. A photo and a reminder could help a grandmother get ready for a visit. | Planned |
 | OpenVez Care | Choose whose hand to hold. A mother could choose who joins her at the doctor’s office and arrange a ride home with her family. | Planned |
-| OpenVez Core | Read to the class without needing a mouse. Keyboard support could let a student turn the pages of a story he wrote. | Planned |
 
 Create the personal messages together under **Settings → My cards** if the person wants to use them. Neither message is a preset. Talk can read a confirmed message aloud on request using a compatible voice on the device. It does not create a digital version of anyone’s voice. The examples above illustrate intended uses. They are fictional and do not report user research.
 
-The [Rust library](../../crates/openvez-core/src/lib.rs) already validates message identifiers and board definitions. The broader OpenVez Core toolkit is still planned. See the [Talk architecture](../architecture/README.md) for the current engineering scope.
-
 ## Infographics
 
-Download the [English](../../apps/portal/assets/OpenVez-9-EN.png) or [Brazilian Portuguese](../../apps/portal/assets/OpenVez-9-PT-BR.png) infographic. For a text alternative in either language, open the infographic in the portal and expand its text description.
+Download the [English](../../apps/portal/assets/OpenVez-EN.png) or [Brazilian Portuguese](../../apps/portal/assets/OpenVez-PT-BR.png) infographic. For a text alternative in either language, open the infographic in the portal and expand its text description.

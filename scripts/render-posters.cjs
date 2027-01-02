@@ -70,9 +70,11 @@ async function render(lang){
  const right=720+(sizes[0]+sizes[1])/2;
  c.save();c.translate(right-174,171);path('M0 11C40 1 108 -3 171 4Q181 6 169 8C107 5 58 9 7 17Q-4 18 0 11Z',gold);c.restore();
  text(d.posterSubtitle,720,235,32,body,'Body');
- if (products.length !== 9 || d.principles.length !== 6) throw Error('Check the poster layout before rendering');
+ if (products.length !== 8 || d.principles.length !== 6) throw Error('Check the poster layout before rendering');
  for(let i=0;i<products.length;i++){
-  const p=products[i],x=266+454*(i%3),y=310+342*Math.floor(i/3);
+  // Centre the last pair while preserving the width and type size of each caption.
+  const row=Math.floor(i/3),columns=Math.min(3,products.length-3*row);
+  const p=products[i],x=720+454*(i%3-(columns-1)/2),y=310+342*row;
   const art=await loadImage(base+'products/'+p[0].toLowerCase()+'.webp');
   const f=Math.min(188/art.height,352/art.width);
   c.drawImage(art,x-art.width*f/2,y+(188-art.height*f)/2,art.width*f,art.height*f);

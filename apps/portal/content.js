@@ -114,7 +114,7 @@ const data = {
       ],
       [
         "Quais recursos de acessibilidade estão previstos?",
-        "O Listen poderia legendar uma conversa e avisar quando a campainha toca. O Sight permitiria escolher com o olhar. Queremos testar o Core com pessoas que usam leitores de tela e linhas Braille. Essas propostas ainda precisam ser avaliadas por quem vai usá-las."
+        "O Listen poderia legendar uma conversa em família e avisar quando a campainha toca. O Sight permitiria escolher com o olhar. Queremos testar a navegação com pessoas que usam leitores de tela e linhas Braille."
       ],
       [
         "É preciso instalar alguma coisa?",
@@ -139,7 +139,7 @@ const data = {
     "zoom": "Ampliar infográfico",
     "fit": "Ajustar à tela",
     "posterSubtitle": "Tecnologia assistiva e educação inclusiva",
-    "posterAlt": "Infográfico com o passarinho azul do OpenVez ilustrando nove formas de usar o projeto. A descrição em texto traz o conteúdo completo.",
+    "posterAlt": "O passarinho azul apresenta o OpenVez Talk e sete propostas para o futuro. A descrição em texto traz o conteúdo completo.",
     "prototype": "Protótipo no navegador. Sem cadastro ou instalação.",
     "paused": "Em pausa",
     "resume": "Continuar de onde parei",
@@ -272,7 +272,7 @@ const data = {
       ],
       [
         "What accessibility features are planned?",
-        "Listen could caption a conversation and signal when the doorbell rings. Sight would let someone choose by looking at the screen. We want to test Core with people who use screen readers and refreshable Braille displays. These ideas still need to be tested with the people who would use them."
+        "Listen could caption a family conversation and signal when the doorbell rings. Sight could let someone make a choice with their eyes. We want to test navigation with people who use screen readers and refreshable Braille displays."
       ],
       [
         "Do we need to install anything?",
@@ -297,7 +297,7 @@ const data = {
     "zoom": "Enlarge infographic",
     "fit": "Fit to screen",
     "posterSubtitle": "Assistive technology and inclusive education",
-    "posterAlt": "An infographic showing the blue OpenVez bird illustrating nine ways to use the project. The text version covers the full content.",
+    "posterAlt": "The blue bird introduces OpenVez Talk and seven ideas for the future. The text description includes the full infographic.",
     "prototype": "Browser prototype. No sign-up or installation needed.",
     "paused": "Paused",
     "resume": "Pick up where I left off",
@@ -333,19 +333,6 @@ const products = [
     ]
   ],
   [
-    "Learn",
-    [
-      "Ler para quem sempre leu para você.",
-      "Letras, imagens e sons ajudariam crianças e adultos a aprender ou reaprender a ler e escrever com palavras de um livro querido ou de um bilhete de casa.",
-      "Toda noite você lê uma história para seu filho. Hoje ele abre o livro, põe o dedo na primeira linha e diz “Essa parte eu leio, mãe”."
-    ],
-    [
-      "Read to the person who always read to you.",
-      "Children and adults could learn or relearn to read and write by matching letters, pictures and sounds to words in a favourite book or a note from home.",
-      "Every night you read your son a bedtime story. Tonight he opens the book, puts his finger on the first line and says, “I’ll read this part, Mum.”"
-    ]
-  ],
-  [
     "Voice",
     [
       "Ouvir “Parabéns, filha” na voz do pai.",
@@ -369,6 +356,19 @@ const products = [
       "Laugh at Grandma’s joke together.",
       "Live captions could help a deaf person follow a conversation. They could type a reply for the phone to read aloud and get a flash or a vibration when the doorbell rings.",
       "At Sunday lunch, your daughter, who is deaf, reads the last line of her grandma’s joke in the captions. Their eyes meet and they both burst out laughing."
+    ]
+  ],
+  [
+    "Learn",
+    [
+      "Ler para quem sempre leu para você.",
+      "Letras, imagens e sons ajudariam crianças e adultos a aprender ou reaprender a ler e escrever com palavras de um livro querido ou de um bilhete de casa.",
+      "Toda noite você lê uma história para seu filho. Hoje ele abre o livro, põe o dedo na primeira linha e diz “Essa parte eu leio, mãe”."
+    ],
+    [
+      "Read to the person who always read to you.",
+      "Children and adults could learn or relearn to read and write by matching letters, pictures and sounds to words in a favourite book or a note from home.",
+      "Every night you read your son a bedtime story. Tonight he opens the book, puts his finger on the first line and says, “I’ll read this part, Mum.”"
     ]
   ],
   [
@@ -421,19 +421,6 @@ const products = [
       "Choose whose hand to hold.",
       "The person receiving care could choose who comes to an appointment. A shared calendar would let the family arrange times and rides together.",
       "Your mum asks you to come to the doctor with her. Your brother arranges to pick you both up. In the waiting room she holds your hand, just as she did when the appointment was yours."
-    ]
-  ],
-  [
-    "Core",
-    [
-      "Ler para a turma sem depender do mouse.",
-      "Quem desenvolve aplicativos poderia usar controles de código aberto compatíveis com teclado, leitores de tela e linhas Braille.",
-      "Seu aluno lê para a turma um conto que ele escreveu. Como é difícil usar o mouse, ele vira as páginas pelo teclado. Quando chega ao fim, uma colega pergunta “Tem mais?”"
-    ],
-    [
-      "Read to the class without needing a mouse.",
-      "Developers could use open-source controls that work with a keyboard, screen reader or refreshable Braille display.",
-      "Your student reads a story he wrote to the class. Using a mouse is difficult for him, so he turns the pages with the keyboard. When he finishes, a classmate asks, “Is there more?”"
     ]
   ]
 ];
