@@ -50,7 +50,15 @@ for (const [locale, copy] of Object.entries(data)) {
     assert.ok(svg(value[0]), `Missing value icon: ${value[0]}`);
   }
   for (const pair of copy.qa) checkStrings(pair, 2, `${locale} FAQ`);
-  for (const choice of choices) checkStrings(choice[locale], 2, `${locale} choice`);
+  const board = require('../docs/architecture/examples/' + (locale === 'pt' ? 'pt-BR' : 'en') + '.json');
+  for (const choice of choices) {
+    const { label, text } = board.messages[choice.id];
+    assert.deepEqual(Array.from(choice[locale]), [label, text]);
+  }
+  for (const [key, control] of Object.entries({ ask: 'choose', yes: 'confirm', no: 'correct',
+    confirm: 'review', done: 'showing', paused: 'paused', resume: 'resume' })) {
+    assert.equal(copy[key], board.ui[control]);
+  }
   assert.equal(new Set(choices.map(c => c[locale][1])).size, 6, `${locale} distinct messages`);
 
   const file = posterFile(locale);
