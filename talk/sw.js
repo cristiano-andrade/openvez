@@ -1,6 +1,6 @@
-const release = "dDeDPkbG/C52G5adI/C2I1z0fAFCKPwExQJSooG6bmQ=";
+const release = "F8aybpie0Iwo5gPp8XsrQd+vbCkORK0MO3gaZt0zUU8=";
 const assets = {
-  "app-7dbe0890554f9c51.css": "sha256-eUAQe8J9ZIUOS0GlE8C7Sy14pqw/OO5y67Uh+0Qreg4=",
+  "app-f689948f6f8249c9.css": "sha256-8na2MYB7ReVDgjR7EO5xziXH4hMn43KVWlc03olspwo=",
   "controls-06f312cd20245aa0.css": "sha256-VhEstVpcalOy4NXvZwbtP+zYQ+JQwhRG2bN0OZjLcHc=",
   "fonts/DMSans_400Regular.ttf": "sha256-IMy5BJjYylEbsL4xp07M1fKfvhFhhS73J4G3A5KemOw=",
   "fonts/DMSans_700Bold.ttf": "sha256-N2SizmL6lVlsMxXBoMo3nnz4J+05fJf8A2klubILdNw=",
@@ -8,16 +8,17 @@ const assets = {
   "icons/talk-180.png": "sha256-WMaIRyZsVb/rmE6pEzjb5QVEXPeFQH2EsKbWC19P11g=",
   "icons/talk-192.png": "sha256-ckyinvgjPftkb7Caz38vbK0jEdlcL9vVJTOYr6AkLf4=",
   "icons/talk-512.png": "sha256-zgvhIpY5F0nRODJIFaxEJo2PmgOwZE7g2S7Nju1mVgM=",
-  "index.html": "sha256-dJMKCuKwIDpLSBMca8FXKAbpU/B92c8ICUqpuXw5g3k=",
+  "index.html": "sha256-bW2SVF0ayckjxkOZsOvnNZqgufqzvcVURi5sZzHHBAc=",
   "manifest.webmanifest": "sha256-ZwLbMQ9pW2TLqGZDaoBNLcbZersZ672NS+AGQ8MCuQs=",
   "mark.svg": "sha256-84Xlh2xn3rsA45Usp09krqmujvP/eLur7fi58YrGTNc=",
-  "openvez-web-8b8d4460fbd57eb3_bg.wasm": "sha256-ETvl9d6vqKnLFVMQfqi0CMnSmBPBFMBbQiW3hV1MlgM=",
-  "openvez-web-b58891e63f2586ec.js": "sha256-2gefsDI7THZD29FNho8mx28O/ili88nuLMuNjM13SxE=",
+  "openvez-web-09078711ee1d8651.js": "sha256-QSPt7YOKpfwC+CSPBVbCFt1+niKImd6SA2CgfaGB31o=",
+  "openvez-web-b0c4576c1fd49bc0_bg.wasm": "sha256-8ZLP79qziFi0dVYG9vhfL7eQ7deRLyriSHjhfgYyTQg=",
   "openvez.svg": "sha256-5Qk2mK435lkC7iP0OHjEM2Ni9eXzfLywxih8h5c9sFM=",
   "snippets/openvez-web-8ec9f1c5f9947655/src/connection.js": "sha256-xIK1mQqld+ykwQ3LgIiCIHJjwhZsjzHxrVFBwffNL0o=",
   "snippets/openvez-web-8ec9f1c5f9947655/src/offline.js": "sha256-yF+ofRgmCYNkUYf+l0QdqLrwyPDnB5dsJQje4NdyjRE=",
-  "snippets/openvez-web-8ec9f1c5f9947655/src/preferences.js": "sha256-+EXC9pAchgrqiKQQlErp4DlKjrKTzCBftglmnEbV/Eo=",
-  "snippets/openvez-web-8ec9f1c5f9947655/src/speech.js": "sha256-BCqTu1OMWB5vhU03zGifd+xiOeNxf/Dua50UPZfJrUU=",
+  "snippets/openvez-web-8ec9f1c5f9947655/src/pictures.js": "sha256-LkAAAVHPjlOlIsylbpXy2aZ00xug38YqG3keuj8zwoM=",
+  "snippets/openvez-web-8ec9f1c5f9947655/src/speech.js": "sha256-SdcIUvViZnklk7zyp4L0ej/olHZxmmF8VEOVQ6m6+Ak=",
+  "snippets/openvez-web-8ec9f1c5f9947655/src/storage.js": "sha256-SSShK11RLFCDma6fwisX8wL2lljR4WkZ8XG63opBnXA=",
   "tokens-8a4a66b5d593d139.css": "sha256-UqzpQTOGOhAXA06gvUqDE/FlQVrAPihr6jl1bqLLcFY="
 };
 // build-offline.mjs supplies release and assets for this build only.
