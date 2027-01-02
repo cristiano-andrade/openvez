@@ -26,7 +26,9 @@ def validate(seed):
     issues = index(seed["issues"], "id")
     index(seed["issues"], "title")
     require(project["title"] == "OpenVez Roadmap", "unexpected project")
-    require(project["statuses"] == ["Backlog", "Ready", "In Progress", "In Review", "Done"], "statuses")
+    require(
+        project["statuses"] == ["Backlog", "Ready", "In Progress", "In Review", "Done"], "statuses"
+    )
     require(project["priorities"] == ["P0", "P1", "P2"], "priorities")
     require(len(milestones) == 4 and len(labels) == 10 and len(issues) == 24, "seed counts")
     for label in labels.values():
@@ -49,7 +51,9 @@ def validate(seed):
         if parent is None:
             parents[milestone] += 1
         else:
-            require(issues[parent]["parent"] is None and issues[parent]["milestone"] == milestone, key)
+            require(
+                issues[parent]["parent"] is None and issues[parent]["milestone"] == milestone, key
+            )
         needs = issue["blockedBy"]
         require(len(needs) == len(set(needs)), key)
         require(all(dep in issues and issues[dep]["parent"] for dep in needs), key)
@@ -64,9 +68,13 @@ def validate(seed):
 def preview(issue, issues):
     key = issue["id"]
     print(f"# {issue['title']}\n\n<!-- openvez:seed:v1:{key} -->")
-    for title, field in (("Summary", "summary"), ("Expected behavior", "behavior"),
-                         ("Acceptance criteria", "acceptance"), ("Tests", "tests"),
-                         ("Scope boundaries", "outOfScope")):
+    for title, field in (
+        ("Summary", "summary"),
+        ("Expected behavior", "behavior"),
+        ("Acceptance criteria", "acceptance"),
+        ("Tests", "tests"),
+        ("Scope boundaries", "outOfScope"),
+    ):
         print(f"\n## {title}\n")
         if isinstance(issue[field], list):
             for line in issue[field]:

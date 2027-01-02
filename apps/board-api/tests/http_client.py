@@ -12,14 +12,27 @@ from postgres import APP, BOARD, FIRST, ROOT, SECOND, TOKENS, database, service
 
 
 def install(package, folder):
-    archive, = package.glob("*.tgz")
+    (archive,) = package.glob("*.tgz")
     project = folder / "consumer"
     project.mkdir()
     (project / "package.json").write_text('{"private":true}')
     env = dict(os.environ, NODE_PATH="", npm_config_cache=str(folder / "npm"))
-    subprocess.run(["npm", "install", "--offline", "--ignore-scripts", "--no-save",
-                    "--no-package-lock", "--no-fund", "--no-audit", archive],
-                   cwd=project, env=env, check=True)
+    subprocess.run(
+        [
+            "npm",
+            "install",
+            "--offline",
+            "--ignore-scripts",
+            "--no-save",
+            "--no-package-lock",
+            "--no-fund",
+            "--no-audit",
+            archive,
+        ],
+        cwd=project,
+        env=env,
+        check=True,
+    )
     return project, env
 
 
@@ -30,14 +43,31 @@ def check(package):
         project, env = install(package, folder)
         shutil.copy(ROOT / "examples/http-typescript/main.ts", project)
         shutil.copy(APP / "tests/client.cjs", project)
-        subprocess.run(["tsc", "--strict", "--target", "ES2022", "--module", "Node16", "main.ts"],
-                       cwd=project, env=env, check=True)
+        subprocess.run(
+            ["tsc", "--strict", "--target", "ES2022", "--module", "Node16", "main.ts"],
+            cwd=project,
+            env=env,
+            check=True,
+        )
 
         def run(port, offline):
-            data = dict(url=f"http://127.0.0.1:{port}", tokens=TOKENS, offline=offline,
-                        original=BOARD, remote=FIRST, local=SECOND)
-            subprocess.run(["node", "client.cjs"], input=json.dumps(data), text=True,
-                           cwd=project, env=env, timeout=30, check=True)
+            data = dict(
+                url=f"http://127.0.0.1:{port}",
+                tokens=TOKENS,
+                offline=offline,
+                original=BOARD,
+                remote=FIRST,
+                local=SECOND,
+            )
+            subprocess.run(
+                ["node", "client.cjs"],
+                input=json.dumps(data),
+                text=True,
+                cwd=project,
+                env=env,
+                timeout=30,
+                check=True,
+            )
 
         with database(folder):
             with service(folder) as port:

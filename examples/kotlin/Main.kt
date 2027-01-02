@@ -1,15 +1,23 @@
 import com.google.gson.Gson
-import java.io.File
 import org.openvez.talk.Action
 import org.openvez.talk.Phase
 import org.openvez.talk.State
 import org.openvez.talk.Talk
 import org.openvez.talk.TalkException
 import org.openvez.talk.TalkSession
+import java.io.File
 
 // Gson reads the test fixture. Only the generated bindings call Rust.
-private class Traces(val board: String, val initial: String, val cases: List<Conversation>)
-private class Conversation(val steps: List<Step>)
+private class Traces(
+    val board: String,
+    val initial: String,
+    val cases: List<Conversation>,
+)
+
+private class Conversation(
+    val steps: List<Step>,
+)
+
 private class Step(
     val event: String,
     val id: String?,
@@ -33,14 +41,18 @@ private class Step(
 
 private fun describe(state: State): String {
     val prefix = if (state.paused) "paused:" else ""
-    return prefix + when (val phase = state.phase) {
-        Phase.Choosing -> "choosing"
-        is Phase.Reviewing -> "reviewing:${phase.id}"
-        is Phase.Showing -> "showing:${phase.id}"
-    }
+    return prefix +
+        when (val phase = state.phase) {
+            Phase.Choosing -> "choosing"
+            is Phase.Reviewing -> "reviewing:${phase.id}"
+            is Phase.Showing -> "showing:${phase.id}"
+        }
 }
 
-private fun replay(step: Step, session: TalkSession) {
+private fun replay(
+    step: Step,
+    session: TalkSession,
+) {
     val previous = session.state()
     try {
         val update = session.dispatch(step.action())

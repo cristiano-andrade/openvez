@@ -47,16 +47,46 @@ def database(folder, *, empty=False):
     env = {"PATH": os.environ["PATH"], "LC_ALL": "C", "HOME": str(folder)}
     data = folder / "data"
     ctl = ["pg_ctl", "-D", data, "-w", "-s"]
-    subprocess.run(["initdb", "-D", data, "-U", "bootstrap", "-A", "trust", "--no-sync",
-                    "--no-locale", "-E", "UTF8"], env=env, stdout=subprocess.DEVNULL, check=True)
-    subprocess.run([*ctl, "-l", folder / "postgres.log", "-o", f"-F -h '' -k {folder}", "start"],
-                   env=env, check=True)
+    subprocess.run(
+        [
+            "initdb",
+            "-D",
+            data,
+            "-U",
+            "bootstrap",
+            "-A",
+            "trust",
+            "--no-sync",
+            "--no-locale",
+            "-E",
+            "UTF8",
+        ],
+        env=env,
+        stdout=subprocess.DEVNULL,
+        check=True,
+    )
+    subprocess.run(
+        [*ctl, "-l", folder / "postgres.log", "-o", f"-F -h '' -k {folder}", "start"],
+        env=env,
+        check=True,
+    )
     try:
-        psql = ["psql", "-XqAtw", "-v", "ON_ERROR_STOP=1", "-h", folder, "-U", "bootstrap", "postgres"]
+        psql = [
+            "psql",
+            "-XqAtw",
+            "-v",
+            "ON_ERROR_STOP=1",
+            "-h",
+            folder,
+            "-U",
+            "bootstrap",
+            "postgres",
+        ]
 
         def sql(statement):
-            return subprocess.run(psql, env=env, text=True, input=statement, check=True,
-                                  stdout=subprocess.PIPE).stdout.strip()
+            return subprocess.run(
+                psql, env=env, text=True, input=statement, check=True, stdout=subprocess.PIPE
+            ).stdout.strip()
 
         sql("CREATE ROLE board_admin NOLOGIN; GRANT CREATE ON DATABASE postgres TO board_admin")
         sql("SET ROLE board_admin;\n" + (APP / "migrations/0001_board_layouts.sql").read_text())
@@ -84,11 +114,15 @@ def service(folder):
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
     binary = Path(os.environ.get("CARGO_TARGET_DIR", "target")) / "debug/openvez-board-api"
-    env = dict(os.environ, OPENVEZ_BOARD_PORT=str(port),
-               OPENVEZ_BOARD_DATABASE_URL=f"host={folder} dbname=postgres user=board_service")
-    with (folder / "service.log").open("wb") as log, subprocess.Popen(
-        [binary], cwd=ROOT, env=env, stdout=log, stderr=log
-    ) as process:
+    env = dict(
+        os.environ,
+        OPENVEZ_BOARD_PORT=str(port),
+        OPENVEZ_BOARD_DATABASE_URL=f"host={folder} dbname=postgres user=board_service",
+    )
+    with (
+        (folder / "service.log").open("wb") as log,
+        subprocess.Popen([binary], cwd=ROOT, env=env, stdout=log, stderr=log) as process,
+    ):
         try:
             for _ in range(100):
                 if process.poll() is not None:
@@ -122,7 +156,11 @@ def check(port, sql, psql, env):
             response = conn.getresponse()
             assert response.getheader("Cache-Control") == "no-store"
             payload = response.read()
-            return response.status, response.getheader("ETag"), json.loads(payload) if payload else None
+            return (
+                response.status,
+                response.getheader("ETag"),
+                json.loads(payload) if payload else None,
+            )
         finally:
             conn.close()
 
@@ -137,7 +175,12 @@ def check(port, sql, psql, env):
     for user in (None, "unknown"):
         denied(request(user), 401, "unauthorized")
         denied(request(user, "PUT", tag=tag, body=FIRST), 401, "unauthorized")
-    for user, board in [("other", "B17"), ("owner", "B19"), ("reader", "B18"), ("editor", "missing")]:
+    for user, board in [
+        ("other", "B17"),
+        ("owner", "B19"),
+        ("reader", "B18"),
+        ("editor", "missing"),
+    ]:
         denied(request(user, board=board), 404, "board_not_found")
         denied(request(user, "PUT", board, tag, FIRST), 404, "board_not_found")
     denied(request("reader", "PUT", tag=tag, body=FIRST), 403, "read_only")
@@ -154,10 +197,14 @@ def check(port, sql, psql, env):
     denied(put("x" * 8193), 413, "payload_too_large")
     cards = BOARD["cards"]
     invalid = [
-        "{", '{"id":"my_turn",' + json.dumps(BOARD)[1:],
-        dict(BOARD, id="another"), dict(BOARD, default_locale="en"),
-        dict(BOARD, locales=["pt-BR"]), dict(BOARD, quick_replies=["yes"]),
-        dict(BOARD, cards=cards[:-1]), dict(BOARD, cards=cards[:-1] + cards[:1]),
+        "{",
+        '{"id":"my_turn",' + json.dumps(BOARD)[1:],
+        dict(BOARD, id="another"),
+        dict(BOARD, default_locale="en"),
+        dict(BOARD, locales=["pt-BR"]),
+        dict(BOARD, quick_replies=["yes"]),
+        dict(BOARD, cards=cards[:-1]),
+        dict(BOARD, cards=cards[:-1] + cards[:1]),
         dict(BOARD, cards=[dict(cards[0], id="unknown"), *cards[1:]]),
         dict(BOARD, cards=[dict(cards[0], icon="moon"), *cards[1:]]),
         dict(BOARD, cards=[dict(cards[0], label="synthetic_private"), *cards[1:]]),
@@ -171,9 +218,12 @@ def check(port, sql, psql, env):
 
     def contend(lock, commands, query):
         # Wait for actual PostgreSQL lock contention before releasing the blocker.
-        with ThreadPoolExecutor(max_workers=len(commands)) as pool, subprocess.Popen(
-            psql, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True
-        ) as locker:
+        with (
+            ThreadPoolExecutor(max_workers=len(commands)) as pool,
+            subprocess.Popen(
+                psql, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True
+            ) as locker,
+        ):
             locker.stdin.write(f"BEGIN; {lock};\n")
             locker.stdin.flush()
             assert locker.stdout.readline().strip() == "1"
@@ -192,9 +242,11 @@ def check(port, sql, psql, env):
         return [write.result() for write in writes]
 
     # Both writers can read the original revision while their updates wait.
-    results = contend("SELECT 1 FROM board_api.boards WHERE id='B17' FOR NO KEY UPDATE",
-                      [("owner", "PUT", "B17", tag, FIRST), ("editor", "PUT", "B17", tag, SECOND)],
-                      "UPDATE board_api.boards")
+    results = contend(
+        "SELECT 1 FROM board_api.boards WHERE id='B17' FOR NO KEY UPDATE",
+        [("owner", "PUT", "B17", tag, FIRST), ("editor", "PUT", "B17", tag, SECOND)],
+        "UPDATE board_api.boards",
+    )
     winner = results.index((204, None, None))
     denied(results[1 - winner], 412, "revision_conflict")
     latest = request("reader")
@@ -209,8 +261,11 @@ def check(port, sql, psql, env):
     sql("DELETE FROM board_api.grants WHERE board_id='B17' AND principal_id='reader'")
     denied(request("reader"), 404, "board_not_found")
     # A role change that commits before a pending permission check must win.
-    result, = contend("UPDATE board_api.grants SET role='reader' WHERE principal_id='editor' RETURNING 1",
-                      [("editor", "PUT", "B17", restored[1], FIRST)], "SELECT board_api.lock_access")
+    (result,) = contend(
+        "UPDATE board_api.grants SET role='reader' WHERE principal_id='editor' RETURNING 1",
+        [("editor", "PUT", "B17", restored[1], FIRST)],
+        "SELECT board_api.lock_access",
+    )
     denied(result, 403, "read_only")
     assert request("editor") == restored
     sql("DELETE FROM board_api.memberships WHERE principal_id='editor'")
@@ -236,5 +291,7 @@ if __name__ == "__main__":
         with database(folder) as db, service(folder) as port:
             check(port, *db)
         diagnostics = (folder / "postgres.log").read_text()
-        assert not any(value in diagnostics for value in [*TOKENS.values(), "synthetic_private", "music_note"])
+        assert not any(
+            value in diagnostics for value in [*TOKENS.values(), "synthetic_private", "music_note"]
+        )
     print("Log checks passed and disposable cluster removed.")
