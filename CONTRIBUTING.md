@@ -30,6 +30,32 @@ For [two-device sessions](docs/architecture/decisions/0002-local-first.md), chec
 | Native bindings         | [UniFFI examples](bindings/uniffi/README.md)                    | Run Swift, Kotlin, Python and experimental Ruby against the shared conversations.       |
 | JavaScript bindings     | [Browser example](bindings/wasm/README.md#test-the-package)     | Run `bindings/wasm/check.sh` to test the installed package offline in Chrome.           |
 
+### Formatting and lint
+
+Enable [EditorConfig](.editorconfig) in your editor. Use UTF-8 without a BOM, LF line endings and a final newline. To check a branch from the repository root, fetch the latest main and run these commands with Node.js 22 or newer.
+
+```sh
+git diff --check origin/main...HEAD
+git diff --check HEAD
+node scripts/check-text.cjs
+```
+
+The first command checks committed changes. The second checks staged and unstaged edits. The text check scans tracked files, including documentation. Use escapes such as `\u200B` when illustrating invisible characters in source. Accents and standard emoji sequences are welcome.
+
+Use the versions in [CI](.github/workflows/ci.yml). Replace `FILE` with the path you edited.
+
+| Files                              | Format                          | Check                                       |
+| ---------------------------------- | ------------------------------- | ------------------------------------------- |
+| JS and TypeScript                  | `prettier --write FILE`         | `oxlint --deny-warnings FILE`               |
+| HTML, CSS, Markdown, JSON and YAML | `prettier --write FILE`         | `prettier --check FILE`                     |
+| Python                             | `ruff format FILE`              | `ruff check FILE`                           |
+| Kotlin                             | `ktlint --format FILE`          | `ktlint FILE`                               |
+| Swift                              | `swift format -i FILE`          | `swift format lint --strict FILE`           |
+| Ruby                               | `rubocop -a --only Layout FILE` | `rubocop --only Layout,Lint FILE`           |
+| Rust                               | `cargo fmt --all`               | [Rust quality checks](#rust-quality-checks) |
+
+Run `editorconfig-checker` at the repository root to check whitespace across tracked files. Keep third-party licenses intact and regenerate the OpenAPI contract through the board API.
+
 ### Example data and roadmap
 
 Run from the repository root with Python 3.9 or newer. Both checks run offline.
