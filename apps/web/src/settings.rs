@@ -9,24 +9,26 @@ extern "C" {
 
     #[wasm_bindgen(method, getter)]
     fn locale(this: &Saved) -> String;
-    #[wasm_bindgen(method, getter = largeText)]
-    fn large(this: &Saved) -> bool;
+    #[wasm_bindgen(method, getter = textLevel)]
+    fn level(this: &Saved) -> u8;
     #[wasm_bindgen(method, getter = highContrast)]
     fn contrast(this: &Saved) -> bool;
     #[wasm_bindgen(method, getter = reduceMotion)]
     fn motion(this: &Saved) -> bool;
 
+    #[wasm_bindgen(js_name = portalSettings)]
+    fn defaults() -> Saved;
     #[wasm_bindgen(catch, js_name = loadSettings)]
     async fn load() -> Result<Option<Saved>, JsValue>;
     #[wasm_bindgen(catch, js_name = saveSettings)]
-    async fn save(locale: &str, large: bool, contrast: bool, motion: bool) -> Result<(), JsValue>;
+    async fn save(locale: &str, level: u8, contrast: bool, motion: bool) -> Result<(), JsValue>;
     #[wasm_bindgen(catch, js_name = clearSettings)]
     async fn clear() -> Result<(), JsValue>;
 }
 
 #[derive(Clone, Copy)]
 struct Settings {
-    large: RwSignal<bool>,
+    level: RwSignal<u8>,
     contrast: RwSignal<bool>,
     motion: RwSignal<bool>,
     revision: StoredValue<u32>,
@@ -37,7 +39,7 @@ struct Settings {
 impl Settings {
     fn new(board: Board) -> Self {
         let settings = Self {
-            large: RwSignal::new(false),
+            level: RwSignal::new(0),
             contrast: RwSignal::new(false),
             motion: RwSignal::new(false),
             revision: StoredValue::new(0),
@@ -45,6 +47,7 @@ impl Settings {
             notice: RwSignal::new(None),
         };
 
+        settings.apply(board, defaults());
         // Render immediately. A late read must never replace a local edit or reset.
         spawn_local(async move {
             let result = load().await;
@@ -52,19 +55,19 @@ impl Settings {
                 return;
             }
             match result {
-                Ok(Some(saved)) => {
-                    board.set_language(Some(&saved.locale()));
-                    settings.large.set(saved.large());
-                    settings.contrast.set(saved.contrast());
-                    settings.motion.set(saved.motion());
-                }
+                Ok(Some(saved)) => settings.apply(board, saved),
                 Ok(None) => {}
                 Err(_) => settings.notice.set(Some("settings_unavailable")),
             }
         });
         Effect::new(move |_| {
             let root = document().document_element().unwrap();
-            let _ = root.toggle_attribute_with_force("data-large", settings.large.get());
+            let level = settings.level.get();
+            if level == 0 {
+                let _ = root.remove_attribute("data-large");
+            } else {
+                let _ = root.set_attribute("data-large", &level.to_string());
+            }
             let _ = root.toggle_attribute_with_force("data-reduce-motion", settings.motion.get());
             let _ = root.set_attribute(
                 "data-ov-contrast",
@@ -76,6 +79,13 @@ impl Settings {
             );
         });
         settings
+    }
+
+    fn apply(self, board: Board, values: Saved) {
+        board.set_language(Some(&values.locale()));
+        self.level.set(values.level());
+        self.contrast.set(values.contrast());
+        self.motion.set(values.motion());
     }
 
     fn edit(self) {
@@ -96,20 +106,17 @@ impl Settings {
         let revision = self.revision.get_value();
         self.busy.set(true);
         if reset {
-            board.set_language(None);
-            self.large.set(false);
-            self.contrast.set(false);
-            self.motion.set(false);
+            self.apply(board, defaults());
         }
         let locale = board.locale.get_untracked();
-        let large = self.large.get_untracked();
+        let level = self.level.get_untracked();
         let contrast = self.contrast.get_untracked();
         let motion = self.motion.get_untracked();
         spawn_local(async move {
             let result = if reset {
                 clear().await
             } else {
-                save(&locale, large, contrast, motion).await
+                save(&locale, level, contrast, motion).await
             };
             self.busy.set(false);
             if self.revision.get_value() == revision || result.is_err() {
@@ -138,7 +145,7 @@ pub fn toolbar(board: Board, library: crate::revisions::Library) -> impl IntoVie
     let settings = Settings::new(board);
     let expanded = RwSignal::new(false);
     let Settings {
-        large,
+        level,
         contrast,
         motion,
         busy,
@@ -162,8 +169,11 @@ pub fn toolbar(board: Board, library: crate::revisions::Library) -> impl IntoVie
                     <option lang="en" value="en">"English"</option>
                 </select>
                 <div class="settings" on:keydown=prevent_repeat>
-                    <button class="ov-focus" id="large" aria-pressed=move || large.get().to_string()
-                        on:click=move |_| settings.toggle(large)>
+                    <button class="ov-focus" id="large" aria-pressed=move || (level.get() > 0).to_string()
+                        on:click=move |_| {
+                            settings.edit();
+                            level.set(if level.get_untracked() == 0 { 8 } else { 0 });
+                        }>
                         <b aria-hidden="true">"Aa"</b>{move || board.ui("large")}
                     </button>
                     <button class="ov-focus" id="contrast" aria-pressed=move || contrast.get().to_string()

@@ -6,11 +6,12 @@
 
 Run `node scripts/check-portal.cjs` from the repository root with Node.js 22 or later. This offline check compares the nine products, bilingual text keys, six demo choices, local artwork, infographic dimensions and brand tokens. It needs no package installation.
 
-- Open the nine product dialogs. Only OpenVez Talk should offer the My Turn prototype. Check that the other eight products are marked as planned.
+- Choose **Look at photos** on the first screen. Select **More time**, then **Pick up where I left off**. The sentence should return for review. Select **That’s not it**, choose **Drink water** and confirm. Try a pause before choosing, during review and after confirmation. **Try it now** opens all six choices.
+- Open the nine product dialogs. Only OpenVez Talk should offer the My Turn prototype. Check the shared **Coming soon** description, the four groups and the status in all eight future tool dialogs. OpenVez Core belongs with the developer links.
 - In both languages, open the infographic from the catalog and the About section. Check its text alternative, zoom, filename and downloaded image.
 - Check English and Brazilian Portuguese in the [interface](../apps/portal/content.js) and [message cards](../apps/portal/choices.js).
 - Use the keyboard to choose, correct and confirm a message. Try Escape in dialogs. Check focus, large text, high contrast, the mobile menu and poster download.
-- Turn audio off and check that the sentence stays visible. The demo uses the browser's speech service. The [Talk board](../apps/web/README.md) plays audio only with a compatible local voice.
+- Turn audio off and check that the sentence stays visible. The demo and the [Talk board](../apps/web/README.md) play audio only on request with a compatible local voice.
 - Check changes against the [brand guide](brand/README.md). Report tested browsers and assistive technologies, plus any gaps.
 
 ## Update the infographics
@@ -38,6 +39,10 @@ Review the rendered text and images in both languages. Commit the updated PNGs a
 | [Talk](https://cristiano-andrade.github.io/openvez/talk/) | Installable board. Its manifest, worker and cached files stay under `/openvez/talk/`. |
 
 **Launch OpenVez Talk** opens the board. **Back to OpenVez** leaves the turn and returns to the portal. The portal and board share an origin and storage quota. The portal uses its own display keys in local storage. Talk saves display settings in IndexedDB only on request. The board works in memory if storage is blocked.
+
+Only the combined build reads the portal’s four display keys. A valid saved Talk record takes priority over the portal, then the browser defaults apply. Clearing the saved record restores those defaults, including portal settings if present. The portal never reads Talk storage. The link opens an empty turn and carries no preferences or choices in the URL.
+
+The [first turn checks](../scripts/check-first-turn.cjs) run as part of the HTTPS check below. They use opposite browser and portal languages, verify exact text sizes up to 200%, and exercise an offline return with saved Talk settings.
 
 After the offline notice, you can choose, pause, confirm and correct without a connection. Speech requires a local voice. The portal requires a connection. Pages offers no pairing controls or relay. Use the [session host](../apps/session-host/README.md) on a separate trusted origin to pair devices.
 
