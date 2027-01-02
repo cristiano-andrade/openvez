@@ -75,7 +75,7 @@ fn app(talk: MyTurn) -> impl IntoView {
         let tiles = cards
             .iter()
             .filter(|card| !replies.contains(card.id()))
-            .map(|card| choice(board, card.id(), card.icon(), false))
+            .map(|card| choice(board, card.id(), symbol(card.icon()), false))
             .collect_view();
         let shortcuts = replies
             .iter()
@@ -84,7 +84,7 @@ fn app(talk: MyTurn) -> impl IntoView {
                     .iter()
                     .find(|card| card.id() == id)
                     .map_or(id.as_str(), |card| card.icon());
-                choice(board, id, icon, true)
+                choice(board, id, symbol(icon), true)
             })
             .collect_view();
         (tiles, shortcuts)
@@ -148,7 +148,12 @@ fn symbol(icon: &str) -> impl IntoView + use<> {
     view! { <svg aria-hidden="true" viewBox=view_box><use href=format!("#{icon}")/></svg> }
 }
 
-fn choice(board: Board, id: &MessageId, icon: &str, reply: bool) -> impl IntoView + use<> {
+fn choice<V: IntoView + 'static>(
+    board: Board,
+    id: &MessageId,
+    visual: V,
+    reply: bool,
+) -> impl IntoView + use<V> {
     let key = id.as_str().to_owned();
     let id = StoredValue::new(id.clone());
     let style = if reply { "talk-reply" } else { "talk-card" };
@@ -157,7 +162,7 @@ fn choice(board: Board, id: &MessageId, icon: &str, reply: bool) -> impl IntoVie
         <button id=format!("choice-{key}") data-id=key class=format!("talk-control ov-focus {style}")
             aria-pressed=move || id.with_value(|id| board.pressed(id)).to_string()
             on:click=move |_| board.dispatch(Event::Select(id.get_value()))>
-            {symbol(icon)}
+            {visual}
             <span lang=move || id.with_value(|id| board.language(id))>{move || id.with_value(|id| board.label(id))}</span>
         </button>
     }

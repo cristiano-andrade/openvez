@@ -91,6 +91,7 @@ The [optional two-device exchange](decisions/0002-local-first.md#optional-exchan
 - Keep the previous release available to active sessions and on failed updates. An interrupted first visit or storage eviction may require another connected visit.
 - On explicit save, the [web adapter](../../apps/web/src/storage.js) writes one IndexedDB record for language, text size, contrast and reduced motion. Ignore malformed records. Reset removes the record. Storage failures leave the board usable in memory.
 - [Personal boards](../../apps/web/src/revisions.rs) use their own IndexedDB database. A single write transaction checks the latest key, retains the previous valid document and adds the reviewed one. Report success only after commit. A confirmed reset replaces both with a new key and a null marker so a stale tab cannot undo it. [Recovery and reset](../../apps/web/README.md#save-and-recover-a-personal-board) apply between turns.
+- [Pictures](../../apps/web/src/pictures.js) stay in the browser. Talk applies orientation and draws the pixels on a white canvas. It saves a JPEG up to 512 pixels per side and 192 KiB, without the source file name or metadata. A [local revision](../../apps/web/src/revisions/content.rs) wraps the v1 board only when it has pictures, keyed by card ID. Each revision allows 32 pictures and 4 MiB of base64 data. Discarding a revision also discards its pictures.
 - Show readable HTML if WebAssembly fails to load. The board needs no account or [optional server](sdks.md).
 
 ## Evidence for the first release

@@ -140,6 +140,9 @@ async function checkPersonalCard(browser, address) {
   await a.tap('#settings');
   await a.fill('#card-label', 'Papel');
   await a.fill('#card-text', 'Quero papel.');
+  const [photo] = await require('./check-pictures.cjs').pictures(a);
+  await a.setInputFiles('#card-picture', photo);
+  await a.getByText(pt.ui.picture_ready).waitFor();
   await a.tap('#review-board');
   await a.tap('#save-board');
   await a.getByText(pt.ui.board_saved).waitFor();
@@ -168,6 +171,7 @@ async function checkPersonalCard(browser, address) {
   await a.tap('#choice-personal-2');
   await a.tap('#confirm');
   assert.equal(await a.innerText('#sentence'), 'Papel, por favor.');
+  await a.locator('#choice-personal-2 img').evaluate(img => img.decode());
   assert.equal(await a.locator('#send, #delivery').count(), 0);
   assert.equal(left.frames.length, before);
   assert.equal(await b.locator('#shared, #personal-cards').count(), 0);

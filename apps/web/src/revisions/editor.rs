@@ -1,11 +1,10 @@
-use super::{Library, Review, focus, focus_later, organizer};
+use super::{Content, Library, Review, focus, focus_later, organizer, pictures, visual};
 use crate::{
     speech::{self, Audio},
     symbol,
 };
 use leptos::prelude::*;
 use openvez_talk::editor::{Action, Draft};
-use std::sync::Arc;
 
 impl Library {
     fn start(self, action: Action) -> Option<Draft> {
@@ -29,6 +28,10 @@ impl Library {
             return;
         };
         self.notice.set(None);
+        let picture = action
+            .source()
+            .and_then(|id| self.saved.with_untracked(|b| b.as_ref()?.picture(id)));
+        self.attachment.set(picture);
         self.draft.set(Some(draft));
         if matches!(action, Action::Remove(_)) {
             self.preview();
@@ -38,15 +41,26 @@ impl Library {
     }
 
     fn preview(self) {
+        if self.attachment.pending.get_untracked() {
+            return;
+        }
+        let saved = self.saved.get_untracked();
         let candidate = self.draft.with_untracked(|draft| {
             let draft = draft.as_ref()?;
-            self.board
+            let board = self
+                .board
                 .talk
-                .with_value(|talk| draft.preview(talk, self.saved.get_untracked().as_deref()))
+                .with_value(|talk| draft.preview(talk, saved.as_deref()))?;
+            Some((board, draft.action))
         });
-        match candidate {
-            Some(board) => self.review(Review::Change(Arc::new(board))),
-            None => self.notice.set(Some("board_invalid")),
+        let Some((board, action)) = candidate else {
+            self.notice.set(Some("board_invalid"));
+            return;
+        };
+        let edit = (action, self.attachment.value.get_untracked());
+        match Content::updated(board, saved.as_ref(), Some(edit)) {
+            Some(content) => self.review(Review::Change(content)),
+            None => self.notice.set(Some("picture_limit")),
         }
     }
 
@@ -147,8 +161,9 @@ fn form(library: Library) -> impl IntoView {
             </label>
         </div>
         {symbols(library)}
+        {pictures::picker(library)}
         <div class="card-actions">
-            <button class="talk-control talk-action ov-focus" id="review-board"
+            <button class="talk-control talk-action ov-focus" id="review-board" disabled=move || library.attachment.pending.get()
                 on:click=move |_| library.preview()>{move || board.ui("review_board")}</button>
             <Show when=move || draft.with(Option::is_some)>
                 <button class="talk-control ov-focus" id="discard-card"
@@ -181,7 +196,7 @@ fn saved_cards(library: Library) -> impl IntoView {
                 }).collect_view();
             view! {
                 <li>
-                    {symbol(&card.icon)}
+                    {visual(&card.icon, saved.picture(card.id))}
                     <div lang=phrase.locale.clone()>
                         <strong>{phrase.label.clone()}</strong>
                         <p>{phrase.text.clone()}</p>
@@ -223,8 +238,10 @@ fn review(library: Library) -> impl IntoView {
                 })}</h3>
                 {move || draft.get().map(|card| view! {
                     <div class="preview-content" id="preview-details">
-                        <span role="img" aria-label=board.ui(&format!("symbol_{}", card.icon))>
-                            {symbol(&card.icon)}
+                        <span role="img" aria-label=if library.attachment.value.with(Option::is_some) {
+                            board.ui("picture_preview")
+                        } else {board.ui(&format!("symbol_{}", card.icon))}>
+                            {visual(&card.icon, library.attachment.value.get())}
                         </span>
                         <div lang=card.phrase.locale>
                             <strong>{card.phrase.label}</strong><p>{card.phrase.text}</p>
@@ -320,7 +337,7 @@ pub fn panel(library: Library, expanded: RwSignal<bool>) -> impl IntoView {
                 </Show>
             </Show>
             <p id="board-notice" aria-live="polite" aria-atomic="true">
-                {move || notice.get().map(|key| board.ui(key))}
+                {move || if library.attachment.pending.get() { Some(board.ui("picture_loading")) } else {notice.get().map(|key| board.ui(key))}}
             </p>
             <Show when=move || library.blocked()>
                 <button class="talk-control ov-focus" id="reload-board" disabled=move || busy.get()
