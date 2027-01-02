@@ -51,7 +51,7 @@ function catalog() {
 
 function translate(){
  t=data[lang];document.documentElement.lang=lang==='pt'?'pt-BR':'en';document.title='OpenVez — '+t.motto;
- $('meta[name=description]').content=t.mission;
+ $('meta[name=description]').content=t.intro;
  $('#infographic-thumb').src='assets/'+posterFile(lang)+'-thumb.webp';
  $$('[data-i]').forEach(el=>el.textContent=t[el.dataset.i]);
  $('#lang-code').textContent=lang==='pt'?'PT-BR':'EN';

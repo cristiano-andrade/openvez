@@ -39,6 +39,8 @@ async function portalChecks(page, catalog, tap) {
     ? 'Protótipo no navegador. Sem cadastro ou instalação.'
     : 'Browser prototype. No sign-up or installation needed.';
   const intro = await page.innerText('.hero');
+  assert.equal(await page.getAttribute('meta[name=description]', 'content'),
+    await page.innerText('.hero [data-i=intro]'));
   assert.ok(intro.includes('OpenVez') && !intro.includes('Talk'));
   assert.ok(!intro.includes(ui.choose) && !intro.includes(notice));
   assert.equal(await page.getAttribute('.hero a', 'href'), '#products');
