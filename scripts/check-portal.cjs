@@ -44,6 +44,7 @@ for (const [locale, copy] of Object.entries(data)) {
     checkStrings([copy[key]], 1, `${locale} missing translation: ${key}`);
   }
   checkStrings([copy.mission, copy.vision, copy.valuesTitle, copy.posterAlt], 4, locale);
+  checkStrings([copy.personalMessage, copy.talkSituation, copy.talkSupport], 3, `${locale} featured Talk card`);
   assert.equal(copy.principles.length, 6, `${locale} values`);
   for (const value of copy.principles) {
     checkStrings(value, 3, `${locale} value`);
