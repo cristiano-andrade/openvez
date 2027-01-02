@@ -17,7 +17,7 @@ async function pictures(page) {
     ctx.fillRect(0, 0, 400, 400);
     ctx.fillStyle = 'blue';
     ctx.fillRect(400, 0, 400, 400);
-    return ['image/jpeg', 'image/png'].map(type => canvas.toDataURL(type).split(',')[1]);
+    return ['image/jpeg', 'image/png'].map((type) => canvas.toDataURL(type).split(',')[1]);
   });
   const tiff = Buffer.alloc(140);
   tiff.write('II');
@@ -44,14 +44,17 @@ async function pictures(page) {
   const app = Buffer.from([0xff, 0xe1, 0, tiff.length + 8, 69, 120, 105, 102, 0, 0]);
   const source = Buffer.from(jpeg, 'base64');
   return [
-    { name: 'private-name.jpg', mimeType: 'image/jpeg',
-      buffer: Buffer.concat([source.subarray(0, 2), app, tiff, source.subarray(2)]) },
-    { name: 'second.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') }
+    {
+      name: 'private-name.jpg',
+      mimeType: 'image/jpeg',
+      buffer: Buffer.concat([source.subarray(0, 2), app, tiff, source.subarray(2)]),
+    },
+    { name: 'second.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') },
   ];
 }
 
 async function rows(page, damage = false) {
-  return page.evaluate(async damage => {
+  return page.evaluate(async (damage) => {
     const db = await new Promise((resolve, reject) => {
       const req = indexedDB.open('openvez-talk-boards');
       req.onsuccess = () => resolve(req.result);
@@ -70,10 +73,12 @@ async function rows(page, damage = false) {
             store.put(JSON.stringify(doc), keys.result.at(-1));
           };
         }
-        tx.oncomplete = () => resolve(read.result.map(row => JSON.parse(row)));
+        tx.oncomplete = () => resolve(read.result.map((row) => JSON.parse(row)));
         tx.onabort = () => reject(tx.error);
       });
-    } finally { db.close(); }
+    } finally {
+      db.close();
+    }
   }, damage);
 }
 
@@ -82,7 +87,7 @@ module.exports = async function checkPictures(browser, scope) {
     const context = await browser.newContext({ locale, hasTouch: true, viewport: { width: 320, height: 740 } });
     context.setDefaultTimeout(8000);
     const errors = [];
-    context.on('weberror', event => errors.push(event.error().name));
+    context.on('weberror', (event) => errors.push(event.error().name));
     await context.exposeFunction('cameraRequested', () => errors.push('camera request'));
     await context.addInitScript(() => {
       Object.defineProperty(window, 'speechSynthesis', { value: undefined });
@@ -93,8 +98,8 @@ module.exports = async function checkPictures(browser, scope) {
     await page.getByText(ui.offline_ready).waitFor();
     await context.setOffline(true);
     const [photo, png] = await pictures(page);
-    const enter = id => page.locator('#' + id).press('Enter');
-    const notice = key => page.locator('#board-notice').filter({ hasText: ui[key] }).waitFor();
+    const enter = (id) => page.locator('#' + id).press('Enter');
+    const notice = (key) => page.locator('#board-notice').filter({ hasText: ui[key] }).waitFor();
     const input = page.locator('#card-picture');
     const pick = async (file, status = 'picture_ready') => {
       await input.setInputFiles(file);
@@ -105,7 +110,7 @@ module.exports = async function checkPictures(browser, scope) {
       await enter('save-board');
       await notice('board_saved');
     };
-    const unexpected = req => errors.push(req.resourceType());
+    const unexpected = (req) => errors.push(req.resourceType());
     const reload = async () => {
       page.off('request', unexpected);
       await page.reload();
@@ -123,7 +128,9 @@ module.exports = async function checkPictures(browser, scope) {
       window.createImageBitmap = async (...args) => {
         window.createImageBitmap = decode;
         const bitmap = await decode(...args);
-        await new Promise(resolve => { window.finishDecode = resolve; });
+        await new Promise((resolve) => {
+          window.finishDecode = resolve;
+        });
         return bitmap;
       };
     });
@@ -150,12 +157,16 @@ module.exports = async function checkPictures(browser, scope) {
     await input.dispatchEvent('cancel');
     await enter('review-board');
     const preview = page.locator('#board-preview img');
-    const result = await preview.evaluate(async img => {
+    const result = await preview.evaluate(async (img) => {
       await img.decode();
       const ctx = document.createElement('canvas').getContext('2d');
       ctx.drawImage(img, 0, 0, 1, 2);
-      return [img.naturalWidth, img.naturalHeight, ctx.getImageData(0, 0, 1, 1).data[0] > 200,
-        ctx.getImageData(0, 1, 1, 1).data[2] > 200];
+      return [
+        img.naturalWidth,
+        img.naturalHeight,
+        ctx.getImageData(0, 0, 1, 1).data[0] > 200,
+        ctx.getImageData(0, 1, 1, 1).data[2] > 200,
+      ];
     });
     assert.deepEqual(result, [256, 512, true, true]);
     assert.deepEqual(await page.evaluate(() => indexedDB.databases()), []);
@@ -168,7 +179,7 @@ module.exports = async function checkPictures(browser, scope) {
     assert.equal(JSON.stringify(original).includes(photo.name), false);
     await page.getByRole('button', { name: 'A', exact: true }).waitFor();
     await reload();
-    await page.locator('#choice-personal-2 img').evaluate(img => img.decode());
+    await page.locator('#choice-personal-2 img').evaluate((img) => img.decode());
     await page.tap('#settings');
     await page.tap('#edit_card-2');
     await pick(png);
@@ -182,7 +193,7 @@ module.exports = async function checkPictures(browser, scope) {
     await enter('review-board');
     await page.evaluate(() => {
       const add = IDBObjectStore.prototype.add;
-      IDBObjectStore.prototype.add = function (...args) {
+      IDBObjectStore.prototype.add = function () {
         IDBObjectStore.prototype.add = add;
         throw new DOMException('Full', 'QuotaExceededError');
       };
@@ -195,11 +206,11 @@ module.exports = async function checkPictures(browser, scope) {
     assert.equal(changed.length, 2);
     assert.ok(changed[1].pictures['2'] !== original[0].pictures['2']);
     const image = page.locator('#choice-personal-2 img');
-    const current = () => image.evaluate(img => img.src.split(',')[1]);
-    assert.ok(await current() === original[0].pictures['2']);
+    const current = () => image.evaluate((img) => img.src.split(',')[1]);
+    assert.ok((await current()) === original[0].pictures['2']);
     await enter('correct');
     await page.locator('#choice-personal-2:focus').waitFor();
-    assert.ok(await current() === changed[1].pictures['2']);
+    assert.ok((await current()) === changed[1].pictures['2']);
 
     const remove = async () => {
       await enter('edit_card-2');
@@ -220,14 +231,14 @@ module.exports = async function checkPictures(browser, scope) {
     await enter('organize-cards');
     await enter('undo-deletion');
     await save();
-    assert.ok(await current() === changed[1].pictures['2']);
+    assert.ok((await current()) === changed[1].pictures['2']);
     await enter('close-groups');
     await remove();
     await enter('edit_card-2');
     await page.fill('#card-text', 'B.');
     await enter('review-board');
     await save();
-    assert.ok((await rows(page)).every(row => !row.pictures));
+    assert.ok((await rows(page)).every((row) => !row.pictures));
 
     await enter('edit_card-2');
     await pick(photo);

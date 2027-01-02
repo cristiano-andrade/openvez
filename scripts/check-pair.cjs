@@ -10,26 +10,34 @@ const pt = require('../docs/architecture/examples/pt-BR.json');
 const en = require('../docs/architecture/examples/en.json');
 
 async function layout(page) {
-  assert.deepEqual(await page.evaluate(() => {
-    const issues = [];
-    if (document.documentElement.scrollWidth > innerWidth) issues.push('overflow');
-    for (const el of document.querySelectorAll('button, input, select')) {
-      const { width, height } = el.getBoundingClientRect();
-      if (width < 48 || height < 48 || el.scrollWidth > el.clientWidth + 1) issues.push(el.id);
-    }
-    return issues;
-  }), []);
+  assert.deepEqual(
+    await page.evaluate(() => {
+      const issues = [];
+      if (document.documentElement.scrollWidth > innerWidth) issues.push('overflow');
+      for (const el of document.querySelectorAll('button, input, select')) {
+        const { width, height } = el.getBoundingClientRect();
+        if (width < 48 || height < 48 || el.scrollWidth > el.clientWidth + 1) issues.push(el.id);
+      }
+      return issues;
+    }),
+    []
+  );
 }
 
 async function client(browser, address, catalog, width) {
   const context = await browser.newContext({
-    locale: catalog.locale, viewport: { width, height: 880 }, hasTouch: true
+    locale: catalog.locale,
+    viewport: { width, height: 880 },
+    hasTouch: true,
   });
   context.setDefaultTimeout(8000);
   const page = await context.newPage();
-  const frames = [], sockets = [], errors = [], traffic = [];
-  page.on('pageerror', error => errors.push(error.name));
-  page.on('websocket', socket => {
+  const frames = [],
+    sockets = [],
+    errors = [],
+    traffic = [];
+  page.on('pageerror', (error) => errors.push(error.name));
+  page.on('websocket', (socket) => {
     sockets.push(socket.url());
     socket.on('framesent', ({ payload }) => frames.push(JSON.parse(payload)));
   });
@@ -55,22 +63,33 @@ async function client(browser, address, catalog, width) {
   await page.evaluate(() => {
     window.alerts = [];
     const live = document.querySelector('#pair-live');
-    new MutationObserver(() => alerts.push(live.textContent))
-      .observe(live, { childList: true, characterData: true, subtree: true });
+    new MutationObserver(() => alerts.push(live.textContent)).observe(live, {
+      childList: true,
+      characterData: true,
+      subtree: true,
+    });
   });
-  context.on('request', request => traffic.push(request.resourceType()));
-  const sent = () => frames.filter(item => item.op === 'send').map(item => item.frame);
+  context.on('request', (request) => traffic.push(request.resourceType()));
+  const sent = () => frames.filter((item) => item.op === 'send').map((item) => item.frame);
   async function privacy() {
     assert.equal(page.url(), address);
-    assert.ok(sockets.every(url => url === address.replace('http', 'ws') + 'session'));
+    assert.ok(sockets.every((url) => url === address.replace('http', 'ws') + 'session'));
     assert.deepEqual(errors, []);
     assert.deepEqual(traffic, []);
-    assert.deepEqual(await page.evaluate(async () => [
-      history.state, document.cookie, localStorage.length, sessionStorage.length,
-      await indexedDB.databases(), (await caches.keys()).length,
-      (await (await caches.open((await caches.keys())[0])).keys()).some(request =>
-        new URL(request.url).search || request.url.endsWith('/session'))
-    ]), [null, '', 0, 0, [], 1, false]);
+    assert.deepEqual(
+      await page.evaluate(async () => [
+        history.state,
+        document.cookie,
+        localStorage.length,
+        sessionStorage.length,
+        await indexedDB.databases(),
+        (await caches.keys()).length,
+        (await (await caches.open((await caches.keys())[0])).keys()).some(
+          (request) => new URL(request.url).search || request.url.endsWith('/session')
+        ),
+      ]),
+      [null, '', 0, 0, [], 1, false]
+    );
   }
   return { page, context, frames, sockets, sent, privacy };
 }
@@ -90,7 +109,7 @@ async function pair(a, b, camera) {
   if (camera) {
     // The camera fixture contains the actual SVG pixels from the other client.
     const png = await a.locator('#pair-qr').screenshot();
-    await b.evaluate(async image => {
+    await b.evaluate(async (image) => {
       const canvas = document.createElement('canvas');
       canvas.width = canvas.height = 320;
       const img = new Image();
@@ -110,15 +129,23 @@ async function pair(a, b, camera) {
     assert.ok((await b.inputValue('#pair-code')) === code.replaceAll(' ', ''));
   } else {
     await b.evaluate(() => {
-      navigator.mediaDevices.getUserMedia = async () => { throw new Error('denied'); };
+      navigator.mediaDevices.getUserMedia = async () => {
+        throw new Error('denied');
+      };
     });
     await b.tap('#pair-scan');
     await b.locator('#pair-status').filter({ hasText: en.ui.camera_off }).waitFor();
     await b.fill('#pair-code', code.toLowerCase());
   }
   await b.tap('#pair-join');
-  await a.locator('#pair-status').filter({ hasText: pt.ui.consent.replace('{name}', 'Ana') }).waitFor();
-  await b.locator('#pair-status').filter({ hasText: en.ui.consent.replace('{name}', 'Bia') }).waitFor();
+  await a
+    .locator('#pair-status')
+    .filter({ hasText: pt.ui.consent.replace('{name}', 'Ana') })
+    .waitFor();
+  await b
+    .locator('#pair-status')
+    .filter({ hasText: en.ui.consent.replace('{name}', 'Bia') })
+    .waitFor();
   await a.locator('#pair-accept').press('Enter');
   await a.locator('#pair-status').filter({ hasText: 'Aguardando' }).waitFor();
   assert.equal(await a.locator('#pair-peer, #send').count(), 0);
@@ -132,7 +159,8 @@ async function pair(a, b, camera) {
 async function checkPersonalCard(browser, address) {
   const left = await client(browser, address, pt, 900);
   const right = await client(browser, address, en, 390);
-  const a = left.page, b = right.page;
+  const a = left.page,
+    b = right.page;
   await pair(a, b, false);
   const before = left.frames.length;
   await b.tap('#choice-water');
@@ -171,7 +199,7 @@ async function checkPersonalCard(browser, address) {
   await a.tap('#choice-personal-2');
   await a.tap('#confirm');
   assert.equal(await a.innerText('#sentence'), 'Papel, por favor.');
-  await a.locator('#choice-personal-2 img').evaluate(img => img.decode());
+  await a.locator('#choice-personal-2 img').evaluate((img) => img.decode());
   assert.equal(await a.locator('#send, #delivery').count(), 0);
   assert.equal(left.frames.length, before);
   assert.equal(await b.locator('#shared, #personal-cards').count(), 0);
@@ -181,7 +209,10 @@ async function checkPersonalCard(browser, address) {
   await a.tap('#confirm');
   await a.tap('#send');
   await b.locator('#shared-text').filter({ hasText: en.messages.no.text }).waitFor();
-  assert.deepEqual(left.sent().map(frame => frame.value), ['no']);
+  assert.deepEqual(
+    left.sent().map((frame) => frame.value),
+    ['no']
+  );
   await left.context.close();
   await right.context.close();
 }
@@ -189,11 +220,14 @@ async function checkPersonalCard(browser, address) {
 async function checkPendingReplies(browser, address) {
   const left = await client(browser, address, pt, 900);
   const right = await client(browser, address, en, 390);
-  const a = left.page, b = right.page;
+  const a = left.page,
+    b = right.page;
   await b.clock.install();
   await pair(a, b, false);
   // Let the speaker see each reply but withhold its delivery receipt.
-  await a.evaluate(() => { window.holdReceipt = true; });
+  await a.evaluate(() => {
+    window.holdReceipt = true;
+  });
 
   async function sendChoice(id) {
     await a.tap('#choice-' + id);
@@ -228,8 +262,14 @@ async function checkPendingReplies(browser, address) {
   await b.evaluate(() => repeatFrame());
   await b.clock.fastForward(16000);
   await b.locator('#pair-status').filter({ hasText: en.ui.failed_offline }).waitFor();
-  const turns = left.sent().filter(f => f.event === 'phrase').map(f => f.turn);
-  assert.deepEqual(right.sent().map(f => f.turn), turns);
+  const turns = left
+    .sent()
+    .filter((f) => f.event === 'phrase')
+    .map((f) => f.turn);
+  assert.deepEqual(
+    right.sent().map((f) => f.turn),
+    turns
+  );
   await left.privacy();
   await right.privacy();
   await left.context.close();
@@ -241,7 +281,9 @@ async function checkRepeatedMessages(speaker, partner) {
   for (const catalog of [pt, en]) {
     await partner.selectOption('#language', catalog.locale);
     await partner.focus('#choice-rest');
-    await partner.evaluate(() => { window.alerts.length = 0; });
+    await partner.evaluate(() => {
+      window.alerts.length = 0;
+    });
     const notice = catalog.ui.received.replace('{name}', 'Bia') + '. ' + catalog.messages.water.text;
     let previous = -1;
     for (let turn = 1; turn <= 3; turn++) {
@@ -266,7 +308,8 @@ async function checkRepeatedMessages(speaker, partner) {
 async function exercise(browser, address) {
   const left = await client(browser, address, pt, 1180);
   const right = await client(browser, address, en, 390);
-  const a = left.page, b = right.page;
+  const a = left.page,
+    b = right.page;
   await a.tap('#choice-water');
   await a.tap('#confirm');
   assert.equal(left.sockets.length + right.sockets.length, 0);
@@ -302,10 +345,17 @@ async function exercise(browser, address) {
   await a.keyboard.press('Enter');
   await b.evaluate(() => repeatFrame());
   assert.equal(left.sent().length, 1);
-  assert.equal(await b.evaluate(() => alerts.filter(t => t.includes('drink water')).length), 1);
-  assert.equal(right.frames.filter(f => f.op === 'ack').length, 1);
-  assert.deepEqual(Object.keys(left.sent()[0]).sort(),
-    ['event', 'product', 'seq', 'session', 'turn', 'value', 'version']);
+  assert.equal(await b.evaluate(() => alerts.filter((t) => t.includes('drink water')).length), 1);
+  assert.equal(right.frames.filter((f) => f.op === 'ack').length, 1);
+  assert.deepEqual(Object.keys(left.sent()[0]).sort(), [
+    'event',
+    'product',
+    'seq',
+    'session',
+    'turn',
+    'value',
+    'version',
+  ]);
   assert.equal(left.sent()[0].value, 'water');
   await b.tap('#large');
   await b.tap('#contrast');
@@ -330,8 +380,14 @@ async function exercise(browser, address) {
   await b.locator('#shared-text').filter({ hasText: en.messages.no.text }).waitFor();
   await a.evaluate(() => repeatFrame());
   assert.equal(await a.locator('#shared-reply').count(), 0);
-  assert.deepEqual(left.sent().map(f => [f.event, f.value]),
-    [['phrase', 'water'], ['withdraw', null], ['phrase', 'no']]);
+  assert.deepEqual(
+    left.sent().map((f) => [f.event, f.value]),
+    [
+      ['phrase', 'water'],
+      ['withdraw', null],
+      ['phrase', 'no'],
+    ]
+  );
   await b.tap('#reply-understood');
   await a.locator('#shared-reply').filter({ hasText: pt.ui.understood }).waitFor();
   await left.privacy();
@@ -361,7 +417,9 @@ async function exercise(browser, address) {
   }
   assert.equal(left.sent().length, 3);
   assert.equal(right.sent().length, 2);
-  await b.evaluate(() => { window.holdReceipt = true; });
+  await b.evaluate(() => {
+    window.holdReceipt = true;
+  });
   await a.tap('#send');
   await b.locator('#shared').waitFor();
   await a.locator('#delivery').filter({ hasText: pt.ui.pending }).waitFor();
@@ -373,21 +431,27 @@ async function exercise(browser, address) {
   await b.tap('#pair-reconnect');
   await b.locator('#pair-status').filter({ hasText: en.ui.invalid }).waitFor();
   assert.equal(await b.locator('#shared, #pair-peer').count(), 0);
-  await b.evaluate(() => { window.holdReceipt = false; });
+  await b.evaluate(() => {
+    window.holdReceipt = false;
+  });
   await pair(a, b, false);
   for (const page of [a, b]) {
     await page.evaluate(() => {
       window.plays = [];
       window.SpeechSynthesisUtterance = class {
-        constructor(text) { this.text = text; }
-      };
-      Object.defineProperty(window, 'speechSynthesis', { value: {
-        getVoices: () => ['pt-BR', 'en'].map(lang => ({ localService: true, lang })),
-        speak: utterance => {
-          plays.push(utterance.text);
-          queueMicrotask(() => utterance.onend());
+        constructor(text) {
+          this.text = text;
         }
-      } });
+      };
+      Object.defineProperty(window, 'speechSynthesis', {
+        value: {
+          getVoices: () => ['pt-BR', 'en'].map((lang) => ({ localService: true, lang })),
+          speak: (utterance) => {
+            plays.push(utterance.text);
+            queueMicrotask(() => utterance.onend());
+          },
+        },
+      });
     });
   }
   await a.selectOption('#language', 'en');
@@ -420,8 +484,9 @@ async function exercise(browser, address) {
   try {
     const [line] = await once(host.stdout, 'data');
     const address = line.toString().trim().split(' ').pop() + '/';
-    browser = await chromium.launch(process.env.CHROME_BIN ?
-      { executablePath: process.env.CHROME_BIN } : { channel: 'chrome' });
+    browser = await chromium.launch(
+      process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : { channel: 'chrome' }
+    );
     await exercise(browser, address);
     await checkPendingReplies(browser, address);
     await checkPersonalCard(browser, address);
@@ -430,4 +495,7 @@ async function exercise(browser, address) {
     await browser?.close();
     host.kill();
   }
-})().catch(error => { console.error(error); process.exitCode = 1; });
+})().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

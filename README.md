@@ -20,12 +20,12 @@ You can build and run OpenVez without a Cloud account. This public repository in
 
 The [product guide](docs/brand/institutional.md) explains our mission, vision and values. OpenVez Talk has a working prototype. The other seven are proposals.
 
-| Everyday needs | Products |
-| --- | --- |
+| Everyday needs                                                                                 | Products                                    |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------- |
 | Express affection without speaking, wish a daughter a happy birthday or share a joke at dinner | OpenVez Talk, OpenVez Voice, OpenVez Listen |
-| Learn to read and write or follow a task step by step | OpenVez Learn, OpenVez Focus |
-| Navigate a screen with your eyes | OpenVez Sight |
-| Remember appointments or coordinate care | OpenVez Memory, OpenVez Care |
+| Learn to read and write or follow a task step by step                                          | OpenVez Learn, OpenVez Focus                |
+| Navigate a screen with your eyes                                                               | OpenVez Sight                               |
+| Remember appointments or coordinate care                                                       | OpenVez Memory, OpenVez Care                |
 
 [English infographic](apps/portal/assets/OpenVez-EN.png) · [Brazilian Portuguese infographic](apps/portal/assets/OpenVez-PT-BR.png) · [Text version](docs/brand/institutional.md#products)
 

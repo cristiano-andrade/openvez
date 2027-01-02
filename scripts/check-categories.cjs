@@ -10,23 +10,26 @@ module.exports = async function checkCategories(browser, scope) {
     const context = await browser.newContext({ locale, hasTouch: true, viewport: { width: 320, height: 740 } });
     context.setDefaultTimeout(8000);
     const errors = [];
-    context.on('weberror', event => errors.push(event.error().name));
+    context.on('weberror', (event) => errors.push(event.error().name));
     await context.addInitScript(() => Object.defineProperty(window, 'speechSynthesis', { value: undefined }));
     const page = await context.newPage();
     await page.goto(scope);
     await page.getByText(ui.offline_ready).waitFor();
     await context.setOffline(true);
-    const unexpectedRequest = req => errors.push(req.resourceType());
+    const unexpectedRequest = (req) => errors.push(req.resourceType());
     page.on('request', unexpectedRequest);
     const session = await context.newCDPSession(page);
     const accessible = async (role, name) => {
       const { nodes } = await session.send('Accessibility.getFullAXTree');
-      assert.ok(nodes.some(n => !n.ignored && n.role.value === role && n.name?.value === name), role + ' ' + name);
+      assert.ok(
+        nodes.some((n) => !n.ignored && n.role.value === role && n.name?.value === name),
+        role + ' ' + name
+      );
     };
-    const focus = id => page.locator('#' + id + ':focus').waitFor();
-    const press = key => page.keyboard.press(key);
-    const enter = id => page.locator('#' + id).press('Enter');
-    const order = () => page.locator('#personal-cards button').evaluateAll(nodes => nodes.map(n => n.id));
+    const focus = (id) => page.locator('#' + id + ':focus').waitFor();
+    const press = (key) => page.keyboard.press(key);
+    const enter = (id) => page.locator('#' + id).press('Enter');
+    const order = () => page.locator('#personal-cards button').evaluateAll((nodes) => nodes.map((n) => n.id));
     const save = async () => {
       await focus('board-preview');
       await press('Tab');
@@ -111,7 +114,10 @@ module.exports = async function checkCategories(browser, scope) {
     assert.deepEqual(await order(), ['choice-personal-3', 'choice-personal-2']);
 
     // Put the last card in the empty group, then move its sibling after it.
-    for (const [id, position] of [[2, '1'], [3, '2']]) {
+    for (const [id, position] of [
+      [2, '1'],
+      [3, '2'],
+    ]) {
       await page.tap('#move-card-' + id);
       await page.selectOption('#move-destination', '4');
       await page.selectOption('#move-position', position);
@@ -183,5 +189,7 @@ module.exports = async function checkCategories(browser, scope) {
     assert.deepEqual(errors, []);
     await context.close();
   }
-  console.log('Offline categories, keyboard and touch order, deletion recovery and 200% text passed in both languages.');
+  console.log(
+    'Offline categories, keyboard and touch order, deletion recovery and 200% text passed in both languages.'
+  );
 };

@@ -34,10 +34,16 @@ def build(*, pages_dist=None):
     command = ["trunk", "build", "--release", "--offline", "--skip-version-check"]
     if pages_dist:
         command.extend(["--dist", str(pages_dist)])
-    subprocess.run(command, cwd=WEB, check=True, env={
-        **os.environ, "CARGO_ENCODED_RUSTFLAGS": flags,
-        "OPENVEZ_PAGES": "1" if pages_dist else "0",
-    })
+    subprocess.run(
+        command,
+        cwd=WEB,
+        check=True,
+        env={
+            **os.environ,
+            "CARGO_ENCODED_RUSTFLAGS": flags,
+            "OPENVEZ_PAGES": "1" if pages_dist else "0",
+        },
+    )
 
 
 def site_files(dist, revision):
@@ -48,16 +54,25 @@ def site_files(dist, revision):
     assets = json.loads(assets_line.removeprefix(b"const assets = "))
     compact = json.dumps(assets, separators=(",", ":")).encode()
     expected = base64.b64encode(hashlib.sha256(compact + body).digest()).decode()
-    if (release != expected or body != (WEB / "worker.js").read_bytes()
-            or not worker.startswith(b"const release = ") or not assets_line.startswith(b"const assets = ")):
+    if (
+        release != expected
+        or body != (WEB / "worker.js").read_bytes()
+        or not worker.startswith(b"const release = ")
+        or not assets_line.startswith(b"const assets = ")
+    ):
         raise ValueError("Invalid service worker or release manifest")
     files = {"site/sw.js": worker}
     for name, integrity in assets.items():
         path = dist / name
-        if not re.fullmatch(r"(?:[\w-]+/)*[\w-]+\.[\w-]+", name) or path.resolve() != path.absolute():
+        if (
+            not re.fullmatch(r"(?:[\w-]+/)*[\w-]+\.[\w-]+", name)
+            or path.resolve() != path.absolute()
+        ):
             raise ValueError("Invalid offline asset path")
         data = path.read_bytes()
-        if any(os.fsencode(prefix) in data for prefix in (ROOT, Path.home()) if len(str(prefix)) > 1):
+        if any(
+            os.fsencode(prefix) in data for prefix in (ROOT, Path.home()) if len(str(prefix)) > 1
+        ):
             raise ValueError(f"Local path in {name}")
         if integrity != "sha256-" + base64.b64encode(hashlib.sha256(data).digest()).decode():
             raise ValueError(f"Integrity check failed for {name}")
@@ -76,11 +91,33 @@ def notices():
     files = {"licenses/rust-library.html": (docs / "COPYRIGHT-library.html").read_bytes()}
     for path in (ROOT / "docs/brand/fonts").glob("LICENSE-*.txt"):
         files["licenses/" + path.name] = path.read_bytes()
-    tree = output("cargo", "tree", "-p", "openvez-web", "--locked", "--offline",
-                  "--target", TARGET, "--prefix", "none", "--edges", "normal,no-proc-macro")
+    tree = output(
+        "cargo",
+        "tree",
+        "-p",
+        "openvez-web",
+        "--locked",
+        "--offline",
+        "--target",
+        TARGET,
+        "--prefix",
+        "none",
+        "--edges",
+        "normal,no-proc-macro",
+    )
     used = {tuple(row.split()[:2]) for row in tree.splitlines()}
-    metadata = json.loads(output("cargo", "metadata", "--locked", "--offline",
-                                 "--format-version", "1", "--filter-platform", TARGET))
+    metadata = json.loads(
+        output(
+            "cargo",
+            "metadata",
+            "--locked",
+            "--offline",
+            "--format-version",
+            "1",
+            "--filter-platform",
+            TARGET,
+        )
+    )
     index = []
     for package in metadata["packages"]:
         name, version = package["name"], package["version"]
@@ -93,9 +130,14 @@ def notices():
         base = Path(package["manifest_path"]).parent
         prefix = f"licenses/{name}-{version}/"
         index.append(f"{name} {version} | {package['license']} | {package['repository'] or ''}")
-        texts = {p.name: p.read_bytes() for p in base.iterdir()
-                 if p.is_file() and p.name.lower().startswith(
-                     ("license", "licence", "copyright", "copying", "notice", "unlicense"))}
+        texts = {
+            p.name: p.read_bytes()
+            for p in base.iterdir()
+            if p.is_file()
+            and p.name.lower().startswith(
+                ("license", "licence", "copyright", "copying", "notice", "unlicense")
+            )
+        }
         # Some crates ship the notice in source or only at their repository root.
         if not texts:
             if name == "qrcodegen":
@@ -103,7 +145,11 @@ def notices():
             elif "Apache-2.0" in (package["license"] or "").split(" OR "):
                 texts["LICENSE-APACHE"] = (ROOT / "LICENSE").read_bytes()
             elif package["license"] == "MIT":
-                project = "leptos" if package["repository"] == "https://github.com/leptos-rs/leptos" else name
+                project = (
+                    "leptos"
+                    if package["repository"] == "https://github.com/leptos-rs/leptos"
+                    else name
+                )
                 texts["LICENSE-MIT"] = (WEB / "licenses" / f"{project}-MIT.txt").read_bytes()
             else:
                 raise ValueError(f"Missing license text for {name} {version}")

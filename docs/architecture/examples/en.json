@@ -1,14 +1,14 @@
 {
   "locale": "en",
   "messages": {
-    "music": {"label": "Listen to music", "text": "I want to listen to music."},
-    "photos": {"label": "Look at photos", "text": "I want to look at photos."},
-    "water": {"label": "Drink water", "text": "I want to drink water."},
-    "rest": {"label": "Rest", "text": "I want to rest."},
-    "something_else": {"label": "Something else", "text": "I want something else."},
-    "more_time": {"label": "More time", "text": "I need more time."},
-    "yes": {"label": "Yes", "text": "Yes."},
-    "no": {"label": "No", "text": "No."}
+    "music": { "label": "Listen to music", "text": "I want to listen to music." },
+    "photos": { "label": "Look at photos", "text": "I want to look at photos." },
+    "water": { "label": "Drink water", "text": "I want to drink water." },
+    "rest": { "label": "Rest", "text": "I want to rest." },
+    "something_else": { "label": "Something else", "text": "I want something else." },
+    "more_time": { "label": "More time", "text": "I need more time." },
+    "yes": { "label": "Yes", "text": "Yes." },
+    "no": { "label": "No", "text": "No." }
   },
   "ui": {
     "title": "My Turn",

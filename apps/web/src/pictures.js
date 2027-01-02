@@ -11,10 +11,15 @@ function checkSize(width, height) {
 
 function checkPng(bytes) {
   const data = new DataView(bytes.buffer);
-  if (data.getUint32(0) !== 0x89504e47 || data.getUint32(4) !== 0x0d0a1a0a ||
-      data.getUint32(8) !== 13 || data.getUint32(12) !== 0x49484452) throw 'invalid';
+  if (
+    data.getUint32(0) !== 0x89504e47 ||
+    data.getUint32(4) !== 0x0d0a1a0a ||
+    data.getUint32(8) !== 13 ||
+    data.getUint32(12) !== 0x49484452
+  )
+    throw 'invalid';
   checkSize(data.getUint32(16), data.getUint32(20));
-  for (let i = 33; i + 12 <= bytes.length;) {
+  for (let i = 33; i + 12 <= bytes.length; ) {
     const length = data.getUint32(i);
     const type = data.getUint32(i + 4);
     if (type === 0x6163544c || type === 0x49484452) throw 'invalid'; // animation or second header
@@ -30,7 +35,7 @@ function checkJpeg(bytes, stored = false) {
   const data = new DataView(bytes.buffer);
   if (data.getUint16(0) !== 0xffd8 || data.getUint16(bytes.length - 2) !== 0xffd9) throw 'invalid';
   let frame = false;
-  for (let i = 2; i < bytes.length;) {
+  for (let i = 2; i < bytes.length; ) {
     if (bytes[i++] !== 0xff) throw 'invalid';
     while (bytes[i] === 0xff) i++;
     const marker = bytes[i++];
@@ -39,7 +44,8 @@ function checkJpeg(bytes, stored = false) {
     if (marker === 0xda && frame) return;
     if (marker === 0xc0 || marker === 0xc2) {
       if (frame || length < 8 || bytes[i + 2] !== 8) throw 'invalid';
-      const height = data.getUint16(i + 3), width = data.getUint16(i + 5);
+      const height = data.getUint16(i + 3),
+        width = data.getUint16(i + 5);
       checkSize(width, height);
       if (stored && Math.max(width, height) > edge) throw 'size';
       frame = true;
@@ -56,7 +62,7 @@ function checkJpeg(bytes, stored = false) {
 // Only accept the payload of a small raster. Never use a stored URL as src.
 export function validPicture(encoded) {
   try {
-    if (!encoded || encoded.length > maxJpeg * 4 / 3) return false;
+    if (!encoded || encoded.length > (maxJpeg * 4) / 3) return false;
     const raw = atob(encoded);
     const bytes = new Uint8Array(raw.length);
     for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
@@ -93,7 +99,7 @@ export async function readPicture(input) {
     const data = canvas.toDataURL('image/jpeg', 0.82);
     if (!data.startsWith('data:image/jpeg;base64,')) throw 'invalid';
     const encoded = data.split(',')[1];
-    if (encoded.length > maxJpeg * 4 / 3) throw 'size';
+    if (encoded.length > (maxJpeg * 4) / 3) throw 'size';
     if (!validPicture(encoded)) throw 'invalid';
     return encoded;
   } finally {

@@ -33,11 +33,11 @@ const draft = structuredClone(board);
 
 Keep the current local board until the person accepts a download between turns. Edit only the order of `draft.cards`. After confirmation, call `await client.replaceBoard("B17", draft, etag)`. Pass the quoted tag unchanged. A successful write returns no body. Read again before editing the saved version.
 
-| Result | Next step |
-| --- | --- |
-| `412 revision_conflict` | Keep the draft. Offer to fetch the latest version. Show both orders. Only on confirmation, send the reviewed draft once with the new tag. |
-| `401`, `403` or `404` | Stop sharing. Keep the local board and check access with the operator. |
-| `network_error` or an unexpected response | Keep the draft. A write may have reached the server. Offer a fresh read before another attempt. |
+| Result                                    | Next step                                                                                                                                 |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `412 revision_conflict`                   | Keep the draft. Offer to fetch the latest version. Show both orders. Only on confirmation, send the reviewed draft once with the new tag. |
+| `401`, `403` or `404`                     | Stop sharing. Keep the local board and check access with the operator.                                                                    |
+| `network_error` or an unexpected response | Keep the draft. A write may have reached the server. Offer a fresh read before another attempt.                                           |
 
 The [save example](../../examples/http-typescript/main.ts) separates permission to compare from permission to replace. Call `client.disconnect()` to cancel requests and release the credential. Create a new client only after fresh consent. See [ADR 0003](../../docs/architecture/decisions/0003-board-sharing.md).
 

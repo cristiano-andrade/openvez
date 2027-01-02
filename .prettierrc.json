@@ -1,0 +1,8 @@
+{
+  "printWidth": 120,
+  "trailingComma": "es5",
+  "overrides": [
+    { "files": ["*.js", "*.mjs", "*.cjs", "*.ts"], "options": { "singleQuote": true } },
+    { "files": "*.md", "options": { "embeddedLanguageFormatting": "off" } }
+  ]
+}

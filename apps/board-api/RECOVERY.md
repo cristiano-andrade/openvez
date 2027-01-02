@@ -14,14 +14,14 @@ cargo fetch --manifest-path examples/rust/Cargo.toml --locked
   /usr/bin/python3 -uB apps/board-api/tests/recovery.py
 ```
 
-| Check | Expected result |
-| --- | --- |
-| Install | Apply the [migration](migrations/0001_board_layouts.sql) to an empty cluster. The installed SDK connects to the loopback API. |
-| Save twice | Encrypt a snapshot after the first write. The second write gets a different revision. |
-| Disconnect | The client stops sending and keeps its local copy and draft. A new connection with the same grant can read. |
-| Revoke | Removing the editor's grant blocks reads and writes. Revoking another credential blocks authentication. |
-| Restore | An expired copy or wrong key leaves the new database empty. The valid copy restores the first order and its exact revision. |
-| Reopen | Missing removal records block activation. After replay and rotation, old tokens fail with `401`, old tags with `412` and reader writes with `403`. The owner can save. |
+| Check      | Expected result                                                                                                                                                        |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Install    | Apply the [migration](migrations/0001_board_layouts.sql) to an empty cluster. The installed SDK connects to the loopback API.                                          |
+| Save twice | Encrypt a snapshot after the first write. The second write gets a different revision.                                                                                  |
+| Disconnect | The client stops sending and keeps its local copy and draft. A new connection with the same grant can read.                                                            |
+| Revoke     | Removing the editor's grant blocks reads and writes. Revoking another credential blocks authentication.                                                                |
+| Restore    | An expired copy or wrong key leaves the new database empty. The valid copy restores the first order and its exact revision.                                            |
+| Reopen     | Missing removal records block activation. After replay and rotation, old tokens fail with `401`, old tags with `412` and reader writes with `403`. The owner can save. |
 
 Expect `Local Talk checks passed (pt-BR, en).` after disconnect, revocation and teardown. The harness removes both clusters, the SDK installation and the snapshots. After a hard kill, verify process and directory ownership before cleaning up the rehearsal directories.
 

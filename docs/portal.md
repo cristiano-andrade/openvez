@@ -34,9 +34,9 @@ Review the rendered text and images in both languages. Commit the updated PNGs a
 
 [GitHub Pages](https://github.com/cristiano-andrade/openvez/settings/pages) serves the root of `gh-pages` with HTTPS enforced. Keep `.nojekyll` and publish the two directories together.
 
-| Address | What runs there |
-| --- | --- |
-| [Portal](https://cristiano-andrade.github.io/openvez/) | Product catalog and demo. No service worker. |
+| Address                                                   | What runs there                                                                       |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| [Portal](https://cristiano-andrade.github.io/openvez/)    | Product catalog and demo. No service worker.                                          |
 | [Talk](https://cristiano-andrade.github.io/openvez/talk/) | Installable board. Its manifest, worker and cached files stay under `/openvez/talk/`. |
 
 **Launch OpenVez Talk** opens the board. **Back to OpenVez** leaves the turn and returns to the portal. The portal and board share an origin and storage quota. The portal uses its own display keys in local storage. Talk saves display settings in IndexedDB only on request. The board works in memory if storage is blocked.

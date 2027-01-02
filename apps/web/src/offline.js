@@ -17,14 +17,16 @@ export async function watchOffline(report) {
       if (worker?.scriptURL !== url) return;
       const { port1, port2 } = new MessageChannel();
       pending = port1;
-      port1.onmessage = event => {
+      port1.onmessage = (event) => {
         port1.close();
         if (workers.controller === worker) report(event.data === true, worker === initial);
       };
       worker.postMessage('check-offline', [port2]);
     }
     workers.addEventListener('controllerchange', verify);
-    window.addEventListener('pageshow', event => { if (event.persisted) verify(); });
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) verify();
+    });
 
     const registration = await workers.register(url, { updateViaCache: 'none' });
     function watchInstall() {

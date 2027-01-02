@@ -18,15 +18,15 @@
   font-display: swap;
 }
 :root {
-  --ov-ink: #0B2047;
-  --ov-body: #293E5E;
-  --ov-action: #0958EE;
-  --ov-focus: #094ED3;
-  --ov-surface: #FFFFFF;
-  --ov-soft: #EAF4FF;
-  --ov-line: #DBE6F4;
-  --ov-sky: #17ACFF;
-  --ov-sun: #FFCD23;
+  --ov-ink: #0b2047;
+  --ov-body: #293e5e;
+  --ov-action: #0958ee;
+  --ov-focus: #094ed3;
+  --ov-surface: #ffffff;
+  --ov-soft: #eaf4ff;
+  --ov-line: #dbe6f4;
+  --ov-sky: #17acff;
+  --ov-sun: #ffcd23;
   --ov-touch-target: 48px;
   --ov-space-unit: 4px;
   --ov-radius-control: 16px;
@@ -39,64 +39,64 @@
   --ov-font-body: "DM Sans", system-ui, sans-serif;
 }
 [data-ov-product="talk"] {
-  --ov-product-tone: #095BDF;
-  --ov-product-tint: #E9F5FF;
-  --ov-product-rim: #D2EAFF;
+  --ov-product-tone: #095bdf;
+  --ov-product-tint: #e9f5ff;
+  --ov-product-rim: #d2eaff;
 }
 [data-ov-product="learn"] {
-  --ov-product-tone: #9E4800;
-  --ov-product-tint: #FFF3DD;
-  --ov-product-rim: #FFDFAC;
+  --ov-product-tone: #9e4800;
+  --ov-product-tint: #fff3dd;
+  --ov-product-rim: #ffdfac;
 }
 [data-ov-product="voice"] {
-  --ov-product-tone: #007C6D;
-  --ov-product-tint: #E4F9F3;
-  --ov-product-rim: #C6F0E7;
+  --ov-product-tone: #007c6d;
+  --ov-product-tint: #e4f9f3;
+  --ov-product-rim: #c6f0e7;
 }
 [data-ov-product="listen"] {
   --ov-product-tone: #006579;
-  --ov-product-tint: #E1F8FE;
-  --ov-product-rim: #BDEBF5;
+  --ov-product-tint: #e1f8fe;
+  --ov-product-rim: #bdebf5;
 }
 [data-ov-product="focus"] {
-  --ov-product-tone: #416A08;
-  --ov-product-tint: #F0F9DF;
-  --ov-product-rim: #DCECBF;
+  --ov-product-tone: #416a08;
+  --ov-product-tint: #f0f9df;
+  --ov-product-rim: #dcecbf;
 }
 [data-ov-product="sight"] {
-  --ov-product-tone: #7044D1;
-  --ov-product-tint: #F1EDFF;
-  --ov-product-rim: #E6DDFF;
+  --ov-product-tone: #7044d1;
+  --ov-product-tint: #f1edff;
+  --ov-product-rim: #e6ddff;
 }
 [data-ov-product="memory"] {
-  --ov-product-tone: #AF3C10;
-  --ov-product-tint: #FFEFE8;
-  --ov-product-rim: #FFDBCC;
+  --ov-product-tone: #af3c10;
+  --ov-product-tint: #ffefe8;
+  --ov-product-rim: #ffdbcc;
 }
 [data-ov-product="care"] {
-  --ov-product-tone: #BA2859;
-  --ov-product-tint: #FFEEF2;
-  --ov-product-rim: #FFDCE6;
+  --ov-product-tone: #ba2859;
+  --ov-product-tint: #ffeef2;
+  --ov-product-rim: #ffdce6;
 }
 [data-ov-product="core"] {
-  --ov-product-tone: #354EC9;
-  --ov-product-tint: #E9F0FF;
-  --ov-product-rim: #D7E3FF;
+  --ov-product-tone: #354ec9;
+  --ov-product-tint: #e9f0ff;
+  --ov-product-rim: #d7e3ff;
 }
 [data-ov-contrast="high"] {
   --ov-ink: #001333;
   --ov-body: #001333;
-  --ov-action: #0039BB;
-  --ov-focus: #094ED3;
+  --ov-action: #0039bb;
+  --ov-focus: #094ed3;
   --ov-line: #112950;
-  --ov-soft: #EDF5FF;
-  --ov-surface: #FFFFFF;
-  --ov-product-tone: #002FA7;
+  --ov-soft: #edf5ff;
+  --ov-surface: #ffffff;
+  --ov-product-tone: #002fa7;
 }
 [data-ov-contrast="high"] [data-ov-product],
 [data-ov-contrast="high"][data-ov-product] {
-  --ov-product-tone: #002FA7;
-  --ov-product-tint: #FFFFFF;
+  --ov-product-tone: #002fa7;
+  --ov-product-tint: #ffffff;
   --ov-product-rim: #001333;
 }
 .ov-focus:focus-visible {
@@ -104,8 +104,14 @@
   outline-offset: var(--ov-focus-offset);
 }
 @media (forced-colors: active) {
-  .ov-focus:focus-visible { outline-color: Highlight; }
+  .ov-focus:focus-visible {
+    outline-color: Highlight;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ov-motion { animation: none; transition: none; scroll-behavior: auto; }
+  .ov-motion {
+    animation: none;
+    transition: none;
+    scroll-behavior: auto;
+  }
 }
