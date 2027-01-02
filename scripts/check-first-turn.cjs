@@ -26,10 +26,10 @@ async function checkExamples(page, activate, messages) {
   const cards = await page.locator('main .product').evaluateAll(nodes => nodes.map(node => ({
     id: node.dataset.product,
     name: node.querySelector('.prod-name').textContent,
-    caption: node.querySelector('.prod-copy').textContent
+    caption: (node.querySelector('.prod-copy strong') || node.querySelector('.prod-copy')).textContent
   })));
   const examples = new Set();
-  for (const { id, name, caption } of cards) {
+  for (const { id, name } of cards) {
     await activate('main [data-product="' + id + '"]');
     assert.equal(await page.textContent('dialog h2:focus'), name);
     assert.ok((await page.innerText('dialog .example h3')).trim());
@@ -39,7 +39,7 @@ async function checkExamples(page, activate, messages) {
     const talk = name === 'OpenVez Talk';
     assert.equal(await page.locator('dialog [data-demo]').count(), talk ? 1 : 0);
     if (talk) {
-      assert.ok(caption.includes(messages.photos.text));
+      assert.ok((await page.innerText('#catalog .prod-copy')).includes(messages.rest.text));
       assert.ok(example.includes(messages.water.label) && example.includes(messages.water.text));
     }
     await layout(page);
@@ -50,13 +50,7 @@ async function checkExamples(page, activate, messages) {
   await activate('dialog summary');
   const captions = await page.locator('dialog dl').first().locator('dt').evaluateAll(terms =>
     Object.fromEntries(terms.map(term => [term.textContent, term.nextElementSibling.textContent])));
-  assert.equal(Object.keys(captions).length, cards.length);
-  for (const { name, caption } of cards) {
-    // The featured family story has a shorter caption for print.
-    if (name === 'OpenVez Talk') assert.ok(captions[name].length < caption.length);
-    else assert.equal(captions[name], caption);
-  }
-  await page.keyboard.press('Escape');
+  assert.deepEqual(captions, Object.fromEntries(cards.map(card => [card.name, card.caption])));
 }
 
 async function portalChecks(page, catalog, tap) {

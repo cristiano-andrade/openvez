@@ -18,7 +18,7 @@ Someone exploring OpenVez may be looking for support for a child, parent, friend
 
 The [catalog artwork](../../apps/portal/assets/products/) pairs each product with a distinct action. OpenVez Learn shows an airplane beside the letter A, which works in both portal languages. OpenVez Focus shows a checklist and a timer. The timer is illustrative. My Turn never times out a choice.
 
-Use the product identifiers in [tokens.json](tokens.json) for the nine palettes. Learn uses amber, Focus uses green and Memory uses coral. Keep names and availability visible without relying on color. The [infographics](institutional.md#infographics) use the catalog captions. The featured Talk card expands its print caption into a short story. Follow the [regeneration instructions](../portal.md#update-the-infographics) when changing them.
+Use the product identifiers in [tokens.json](tokens.json) for the nine palettes. Learn uses amber, Focus uses green and Memory uses coral. Keep names and availability visible without relying on color. The [infographics](institutional.md#infographics) use the catalog captions. The featured Talk card pairs its print caption with a short story. Follow the [regeneration instructions](../portal.md#update-the-infographics) when changing them.
 
 ## Controls
 

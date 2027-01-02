@@ -25,7 +25,9 @@ function productCard(key) {
   const n = products.findIndex((_, index) => id(index) === key);
   const plus = '<i class="plus" aria-hidden="true">'+svg('plus')+'</i>';
   const name = '<span class="prod-name">'+title(n)+'</span>';
-  const purpose = '<span class="prod-copy">'+(key === 'talk' ? t.together : textFor(n)[0])+'</span>';
+  const caption = textFor(n)[0];
+  const purpose = '<span class="prod-copy">'+(key === 'talk'
+    ? '<strong>'+caption+'</strong> '+t.together : caption)+'</span>';
   const upcoming = key !== 'talk' && key !== 'core';
   const status = upcoming ? ' aria-describedby="coming-soon"' : '';
   const availability = key === 'talk' ? '<span class="availability">'+t.prototype+'</span>' : badge(n);

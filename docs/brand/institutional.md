@@ -27,7 +27,7 @@ A family member, friend or teacher may be the first person to find OpenVez. [Try
 
 | Product | Purpose | Availability |
 | --- | --- | --- |
-| OpenVez Talk | Use pictures to talk with family. A mother asks her son what he would like to do. He chooses to look at photos and they open the album together. | My Turn prototype |
+| OpenVez Talk | For people who can’t rely on speech to communicate. A child uses a picture to tell his mother he wants to rest. Together they find a quiet place. | My Turn prototype |
 | OpenVez Learn | Learn to read with familiar words from home. A child and parent make a shopping list. Adults learning to read again could practise with messages from relatives. | Planned |
 | OpenVez Voice | Wish a daughter a happy birthday in a familiar voice. A father could write the message and choose when to play it. Creating a digital version of his voice would require his permission. | Planned |
 | OpenVez Listen | Follow the dinner conversation with captions. A granddaughter could follow her grandmother’s story and type a reply. Visual or vibration alerts could signal the doorbell. | Planned |

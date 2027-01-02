@@ -117,7 +117,8 @@ h1{font-size:clamp(3rem,5.35vw,4.8rem);line-height:1.055;letter-spacing:-.052em;
 #catalog .art{grid-row:1/4;width:100%;margin:0 auto}
 #catalog .prod-head{align-self:end;justify-content:start;gap:16px}
 #catalog .prod-name{font-size:2.25rem}
-#catalog .prod-copy{max-width:none;font-size:1.25rem}
+#catalog .prod-copy{max-width:none;font-size:1.125rem;text-wrap:pretty}
+#catalog .prod-copy strong{display:block;color:var(--ink);margin-bottom:8px;text-wrap:balance}
 .talk{--tint:#e9f5ff;--tone:#095bdf;--rim:#d2eaff}
 .sight{--tint:#f1edff;--tone:#7044d1;--rim:#e6ddff}
 .learn{--tint:#fff3dd;--tone:#9e4800;--rim:#ffdfac}
@@ -454,6 +455,10 @@ html.large{scroll-padding-top:0}
   .large .poster .btn{width:100%}
   .large #modal-title{margin-right:0}
   .large .preferences h2,.large .privacy h2,.large .poster h2{padding:48px 0 0}
+}
+@media(max-width:740px) and (max-height:870px){
+  .detail.talk .picture{padding-block:12px}
+  .detail.talk .art{max-width:176px}
 }
 @media(max-width:380px){
   #catalog .prod-head{gap:8px}

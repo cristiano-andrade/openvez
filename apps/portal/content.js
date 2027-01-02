@@ -86,7 +86,7 @@ const data = {
       ],
       [
         "Meu pai tem afasia. Como podemos experimentar juntos?",
-        "Pergunte se ele quer experimentar as imagens. Se quiser, abram o Talk juntos. Faça uma pergunta de cada vez e espere a resposta. Ela pode vir por uma imagem, uma palavra ou um gesto. Se ele quiser parar, tudo bem."
+        "Pergunte se ele quer experimentar as imagens. Se quiser, abram o Talk juntos. Faça uma pergunta de cada vez e espere a resposta. Se ele pedir “Mais tempo”, o Talk mantém a escolha durante a pausa, até ele decidir continuar, mudar de ideia ou parar."
       ],
       [
         "Como ajudar sem escolher pela pessoa?",
@@ -97,8 +97,8 @@ const data = {
         "Para quem busca mais autonomia e para familiares, amigos, educadores e profissionais que procuram formas de apoiar. O projeto inclui crianças e adultos em alfabetização, pessoas com afasia, com deficiência motora ou que se comunicam sem usar a fala, pessoas cegas, com baixa visão, surdas ou surdocegas."
       ],
       [
-        "O que já dá para experimentar?",
-        "O OpenVez Talk já permite escolher uma imagem, pedir tempo e mudar de ideia. Depois da confirmação, a frase fica na tela mesmo sem áudio. Na demonstração, também dá para mostrar a mensagem em letras grandes."
+        "Para quem é o Talk?",
+        "Para crianças e adultos que não conseguem se comunicar pela fala ou precisam de outra forma de se expressar em alguns momentos. Com imagens, a pessoa pode começar uma conversa, fazer um pedido ou recusar algo. É uma forma de comunicação aumentativa e alternativa (CAA)."
       ],
       [
         "É possível usar palavras e fotos da família?",
@@ -106,7 +106,7 @@ const data = {
       ],
       [
         "O Talk já usa a voz da própria pessoa?",
-        "Não. O Talk pode ler mensagens com uma voz disponível no aparelho, quando a pessoa pedir. O OpenVez Voice é uma proposta para quem tem dificuldade de falar ou perdeu a voz. Criar uma versão digital da voz de alguém exigiria a autorização dessa pessoa."
+        "Não. O Talk mostra a frase na tela e pode lê-la com uma voz do aparelho se a pessoa pedir. O OpenVez Voice é uma proposta para quem tem dificuldade de falar ou perdeu a voz. Criar uma versão digital da voz de alguém exigiria a autorização dessa pessoa."
       ],
       [
         "O OpenVez Learn será só para crianças?",
@@ -154,7 +154,7 @@ const data = {
     "contribute": "Como contribuir",
     "github": "Ver no GitHub",
     "docs": "Documentação para desenvolvedores",
-    "together": "Uma mãe pergunta ao filho o que ele quer fazer. Ele escolhe uma imagem e mostra “Quero ver fotos.” Juntos, abrem o álbum."
+    "together": "No meio da festa, um menino pega a mãe pela mão. Ele escolhe uma imagem. Ela lê “Quero descansar.” Juntos, procuram um lugar tranquilo."
   },
   "en": {
     "home": "Home",
@@ -242,7 +242,7 @@ const data = {
       ],
       [
         "My dad has aphasia. How can we try this together?",
-        "Ask if he’d like to try the pictures. If he does, open Talk together. Ask one question at a time and wait for his response. It might be a picture, a word or a gesture. It’s fine to stop whenever he wants."
+        "Ask if he’d like to try the pictures. If he does, open Talk together. Ask one question at a time and wait for his response. If he asks for “More time”, Talk keeps his choice during the pause until he decides to continue, change his mind or stop."
       ],
       [
         "How can I help without choosing for someone?",
@@ -253,8 +253,8 @@ const data = {
         "People looking for greater independence and the families, friends, educators and professionals who support them. This includes children and adults learning to read, people with aphasia or motor disabilities, people who communicate without speech and people who are blind, have low vision, are deaf, hard of hearing or deafblind."
       ],
       [
-        "What can we try today?",
-        "OpenVez Talk lets a person choose a picture, ask for time and change their mind. Once confirmed, the message stays on screen even without sound. The demo also offers a large print view."
+        "Who is Talk for?",
+        "Children and adults who can’t rely on speech to communicate, whether all the time or only in some situations. Pictures can help someone start a conversation, make a request or say no. This is a form of augmentative and alternative communication (AAC)."
       ],
       [
         "Can we use family photos and familiar words?",
@@ -262,7 +262,7 @@ const data = {
       ],
       [
         "Does Talk use the person’s own voice?",
-        "No. Talk can read messages aloud using a voice on the device when the person asks. OpenVez Voice is planned for people who find speaking difficult or have lost their voice. Creating a digital version of someone’s voice would require that person’s permission."
+        "No. Talk shows the sentence on screen and can read it aloud with a device voice if asked. OpenVez Voice is planned for people who find speaking difficult or have lost their voice. Creating a digital version of someone’s voice would require that person’s permission."
       ],
       [
         "Will OpenVez Learn be just for children?",
@@ -310,7 +310,7 @@ const data = {
     "contribute": "How to contribute",
     "github": "View on GitHub",
     "docs": "Developer documentation",
-    "together": "A mother asks her son what he’d like to do. He chooses a picture and shows her “I want to look at photos.” They open the album together."
+    "together": "At a party, a boy takes his mother’s hand. He chooses a picture. She reads “I want to rest.” Together, they find a quiet spot."
   }
 };
 
@@ -318,14 +318,14 @@ const products = [
   [
     "Talk",
     [
-      "Conversar em família com a ajuda de imagens.",
-      "Quando faltam palavras, uma imagem pode ajudar. Quem responde pode pedir mais tempo, dizer “não” ou corrigir a escolha. A decisão de confirmar é de quem se comunica.",
+      "Para quem não consegue se comunicar pela fala.",
+      "Quando a fala não é possível, a pessoa escolhe uma imagem e mostra o que precisa. Pode dizer “não”, pedir tempo ou mudar de ideia.",
       "No almoço, a filha oferece suco. O pai tem afasia e pede mais tempo. Ela espera. Ele escolhe “Beber água” e confirma “Quero beber água.” A filha passa a jarra."
     ],
     [
-      "Use pictures to talk with family.",
-      "When words are hard to find, a picture can help. The person answering can ask for more time, say “no” or change their choice. They decide when to confirm.",
-      "At lunch, a daughter offers her dad juice. He has aphasia and asks for more time. She waits. He chooses “Drink water” and confirms “I want to drink water.” She passes the water."
+      "For people who can’t rely on speech to communicate.",
+      "When speech isn’t an option, a picture can show what someone needs. They can say “no,” ask for time or change their mind.",
+      "At lunch, a daughter offers her dad juice. He has aphasia and asks for time. She waits. He picks “Drink water” and confirms “I want to drink water.” She passes the pitcher."
     ]
   ],
   [
