@@ -193,7 +193,7 @@ module.exports = async function checkPictures(browser, scope) {
     await enter('review-board');
     await page.evaluate(() => {
       const add = IDBObjectStore.prototype.add;
-      IDBObjectStore.prototype.add = function (...args) {
+      IDBObjectStore.prototype.add = function () {
         IDBObjectStore.prototype.add = add;
         throw new DOMException('Full', 'QuotaExceededError');
       };

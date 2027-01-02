@@ -1,0 +1,10 @@
+{
+  "overrides": [
+    {
+      "files": ["apps/portal/*.js"],
+      "rules": {
+        "no-unused-vars": ["error", { "varsIgnorePattern": "^(choices|data|products|showPoster|svg)$" }]
+      }
+    }
+  ]
+}
