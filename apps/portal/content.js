@@ -155,8 +155,8 @@ const data = {
     "github": "Ver no GitHub",
     "docs": "Documentação para desenvolvedores",
     "personalMessage": "Eu te amo.",
-    "reply": "E se hoje fosse a sua vez de responder “Eu também”?",
-    "together": "Com um cartão pessoal, quem não consegue se comunicar pela fala pode dizer o que sente."
+    "talkSituation": "Seu filho tem muito a dizer, mas não consegue se comunicar pela fala.",
+    "talkSupport": "Por meio de imagens e palavras, ele pode expressar o que sente, contar o que deseja e iniciar uma conversa com você."
   },
   "en": {
     "home": "Home",
@@ -313,8 +313,8 @@ const data = {
     "github": "View on GitHub",
     "docs": "Developer documentation",
     "personalMessage": "I love you.",
-    "reply": "What if today were your turn to say “I love you too”?",
-    "together": "When someone can’t rely on speech, a personal card can help them tell you how they feel."
+    "talkSituation": "Your child has so much to say but can’t communicate through speech.",
+    "talkSupport": "With pictures and words, they can share how they feel, tell you what they want and start a conversation with you."
   }
 };
 
@@ -335,92 +335,92 @@ const products = [
   [
     "Voice",
     [
-      "Ouvir “Parabéns, filha” na voz do pai.",
-      "Quem perdeu a voz poderia escrever uma mensagem e escolher a hora de dizê-la. Uma versão digital da própria voz só seria criada com autorização da pessoa.",
-      "No seu aniversário, seu pai escreve “Parabéns, minha pequena. Tenho muito orgulho de você”. Você poderia ouvir, na voz dele, o apelido que só ele usa."
+      "Contar histórias mesmo perdendo a voz.",
+      "Com a autorização dele, o OpenVez Voice permitiria preservar sua voz para que ele pudesse continuar contando histórias, dando conselhos e dizendo que os ama, mesmo quando falar já não fosse possível.",
+      "Ele está perdendo a voz. E os netos ainda pedem mais uma história antes de dormir."
     ],
     [
-      "Hear Dad say “Happy birthday” in his own voice.",
-      "Someone who has lost their voice could type a message and choose when to say it. Creating a digital version of their voice would require their permission.",
-      "On your birthday, your dad types “Happy birthday, little star. I’m so proud of you.” You could hear the nickname only he uses, in his own voice."
+      "Tell stories even as your voice fades.",
+      "With his permission, OpenVez Voice could preserve his voice so he could keep telling stories, giving advice and telling his grandchildren he loves them, even when he can no longer speak.",
+      "He’s losing his voice. His grandchildren still ask for one more bedtime story."
     ]
   ],
   [
     "Listen",
     [
-      "Rir da piada da avó junto com ela.",
-      "Legendas ao vivo ajudariam uma pessoa surda a acompanhar a conversa. Ela poderia digitar uma resposta para o celular ler em voz alta e receber um aviso visual ou uma vibração quando a campainha tocar.",
-      "É domingo. À mesa, sua filha, que é surda, lê nas legendas a piada que a avó acabou de contar. As duas se olham e caem na risada."
+      "Acompanhar a conversa com legendas.",
+      "Com legendas em tempo real, seria possível acompanhar cada história, cada brincadeira e cada detalhe da conversa.",
+      "A perda da audição fez com que as conversas em família se tornassem cada vez mais difíceis de acompanhar."
     ],
     [
-      "Laugh at Grandma’s joke together.",
-      "Live captions could help a deaf person follow a conversation. They could type a reply for the phone to read aloud and get a flash or a vibration when the doorbell rings.",
-      "At Sunday lunch, your daughter, who is deaf, reads the last line of her grandma’s joke in the captions. Their eyes meet and they both burst out laughing."
+      "Follow the conversation with captions.",
+      "Live captions could help everyone follow each story, each joke and every detail of the conversation.",
+      "Hearing loss has made it harder and harder to follow family conversations."
     ]
   ],
   [
     "Learn",
     [
-      "Ler para quem sempre leu para você.",
-      "Letras, imagens e sons ajudariam crianças e adultos a aprender ou reaprender a ler e escrever com palavras de um livro querido ou de um bilhete de casa.",
-      "Toda noite você lê uma história para seu filho. Hoje ele abre o livro, põe o dedo na primeira linha e diz “Essa parte eu leio, mãe”."
+      "Voltar a ler uma mensagem depois do AVC.",
+      "O OpenVez Learn ajudaria crianças e adultos a aprender ou reaprender a ler e escrever, respeitando o ritmo de cada pessoa.",
+      "Depois de um AVC, ler uma simples mensagem da filha pode se tornar um enorme desafio."
     ],
     [
-      "Read to the person who always read to you.",
-      "Children and adults could learn or relearn to read and write by matching letters, pictures and sounds to words in a favourite book or a note from home.",
-      "Every night you read your son a bedtime story. Tonight he opens the book, puts his finger on the first line and says, “I’ll read this part, Mum.”"
+      "Read a message again after a stroke.",
+      "OpenVez Learn could help children and adults learn or relearn to read and write at their own pace.",
+      "After a stroke, a father may struggle to read even a short message from his daughter."
     ]
   ],
   [
     "Focus",
     [
-      "Preparar uma surpresa no café da manhã.",
-      "Para quem perde o fio de uma tarefa, uma imagem por etapa mostraria o que já foi feito e por onde continuar depois de uma pausa.",
-      "Sua filha quer levar o café da manhã até a sua cama. Ao voltar para a cozinha, ela confere a sequência. Falta o suco. Você só descobre a surpresa quando ela bate à porta."
+      "Fazer café sem perder a sequência.",
+      "Com orientações visuais, poderia retomar tarefas do cotidiano e recuperar parte da sua independência.",
+      "Ele sabe fazer café. Mas, desde o AVC, às vezes se perde entre uma etapa e outra."
     ],
     [
-      "Surprise someone with breakfast in bed.",
-      "When it’s hard to keep track of a task, a picture for each step could show what’s done and where to pick up after a break.",
-      "Your daughter wants to surprise you with breakfast in bed. Back in the kitchen, she checks the pictures. Just the juice to go. You don’t suspect a thing until she knocks on your door."
+      "Find the next step in making coffee.",
+      "Visual cues could help him pick up everyday tasks where he left off and regain some independence.",
+      "He knows how to make coffee. But since his stroke, he sometimes loses track of which step comes next."
     ]
   ],
   [
     "Sight",
     [
-      "Voltar à foto preferida com o olhar.",
-      "Quando é difícil usar as mãos, a pessoa poderia escolher com o olhar um botão na tela e decidir quando passar à próxima foto ou voltar.",
-      "Vocês estão revendo o álbum de casamento. Com o olhar, seu marido volta à foto em que os dois caíram na risada em vez de posar. É a preferida de vocês."
+      "Usar o computador só com o olhar.",
+      "Com o movimento dos olhos, poderia controlar o computador e interagir com o mundo digital.",
+      "Ela perdeu os movimentos das mãos, mas continua tendo suas vontades, seus interesses e suas escolhas."
     ],
     [
-      "Go back to a favourite photo with a glance.",
-      "Someone who finds it hard to use their hands could look at a button on the screen to choose when to move on to the next photo or go back.",
-      "You and your husband are looking through your wedding album. He uses his eyes to go back to the photo where you both burst out laughing instead of posing. It’s the one you both love."
+      "Control a computer with eye movements.",
+      "She could use her eyes to control a computer and take part in life online.",
+      "She can no longer move her hands. She still has her own wishes, interests and choices to make."
     ]
   ],
   [
     "Memory",
     [
-      "Esperar a neta com o bolo que ela adora.",
-      "Para quem tem dificuldade de lembrar nomes e datas, o Memory mostraria o horário da visita junto com o nome e a foto de quem vem.",
-      "De manhã, sua mãe vê a foto da neta e lê “A Ana vem às três”. Quando vocês chegam, o bolo de fubá ainda está quente. Ela guardou a beiradinha para a Ana."
+      "Lembrar um nome ao ver uma foto.",
+      "Fotografias, lembranças e referências familiares ajudariam a manter a conexão com as pessoas que fazem parte da sua história.",
+      "A memória começa a falhar. Nomes, rostos e momentos importantes ficam cada vez mais difíceis de recordar."
     ],
     [
-      "Have a grandchild’s favourite cake ready.",
-      "A photo, a name and a reminder could help someone with memory difficulties recognise who’s coming to visit and get ready for them.",
-      "Your mum sees a photo of her granddaughter and reads “Ana is coming at three”. When you arrive, the cake is still warm. She’s saved Ana her favourite corner piece."
+      "Put a name to a face with a photo.",
+      "Photos, shared memories and familiar reminders could help someone stay connected to the people who’ve been part of their life.",
+      "As memory fades, names, faces and important moments become harder to recall."
     ]
   ],
   [
     "Care",
     [
-      "Escolher quem vai segurar sua mão.",
-      "Quem recebe cuidados poderia escolher quem vai junto a uma consulta. A família combinaria os horários, a ida e a volta em um calendário compartilhado.",
-      "Sua mãe escolhe você para ir com ela ao médico. Seu irmão combina de buscar vocês. Na sala de espera, ela segura a sua mão, como fazia quando a consulta era sua."
+      "Dividir os cuidados em família.",
+      "Um espaço compartilhado ajudaria a dividir responsabilidades, organizar os cuidados e preservar o tempo de estar juntos.",
+      "Quando alguém que amamos precisa de cuidados constantes, toda a família vê sua rotina mudar."
     ],
     [
-      "Choose whose hand to hold.",
-      "The person receiving care could choose who comes to an appointment. A shared calendar would let the family arrange times and rides together.",
-      "Your mum asks you to come to the doctor with her. Your brother arranges to pick you both up. In the waiting room she holds your hand, just as she did when the appointment was yours."
+      "Share the work of caring as a family.",
+      "A shared space could help families divide responsibilities, organise care and protect time together.",
+      "When someone we love needs constant care, daily life changes for the whole family."
     ]
   ]
 ];
