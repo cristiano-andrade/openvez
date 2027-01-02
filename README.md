@@ -41,6 +41,8 @@ python3 -m http.server 3000 --bind 127.0.0.1 --directory apps/portal
 
 Open [localhost:3000](http://127.0.0.1:3000/). In English, open **Try it now**. Select **Look at photos**, **More time**, then **Pick up where I left off**. Check the sentence and select **That’s not it**. Choose **Drink water** and confirm to show “I want to drink water.”
 
+For Brazilian Portuguese, select **Experimentar agora**, choose **Ouvir música**, then **Não foi isso**. Choose **Beber água** and select **Confirmar mensagem** to show “Quero beber água.”
+
 ## Test the Rust workspace
 
 Try a bilingual conversation without a browser or server in [Rust](docs/architecture/sdks.md#use-talk-from-rust), [Swift, Kotlin or Python](bindings/uniffi/README.md). The [Ruby example](bindings/uniffi/README.md#experimental-ruby) is experimental.
