@@ -22,6 +22,39 @@ async function layout(page) {
   assert.deepEqual(failures, []);
 }
 
+async function checkExamples(page, activate, messages) {
+  const cards = await page.locator('main .product').evaluateAll(nodes => nodes.map(node => ({
+    id: node.dataset.product,
+    name: node.querySelector('.prod-name').textContent,
+    caption: (node.querySelector('.prod-copy strong') || node.querySelector('.prod-copy')).textContent
+  })));
+  const examples = new Set();
+  for (const { id, name } of cards) {
+    await activate('main [data-product="' + id + '"]');
+    assert.equal(await page.textContent('dialog h2:focus'), name);
+    assert.ok((await page.innerText('dialog .example h3')).trim());
+    const example = await page.innerText('dialog .example p');
+    assert.ok(example.trim() && !examples.has(example), name);
+    examples.add(example);
+    const talk = name === 'OpenVez Talk';
+    assert.equal(await page.locator('dialog [data-demo]').count(), talk ? 1 : 0);
+    if (talk) {
+      assert.equal(await page.innerText('#catalog .request'), messages.rest.text);
+      assert.ok(example.includes(messages.water.label) && example.includes(messages.water.text));
+    }
+    await layout(page);
+    await page.keyboard.press('Escape');
+  }
+
+  await activate('#poster');
+  await activate('dialog summary');
+  const captions = await page.locator('dialog dl').first().locator('dt').evaluateAll(terms =>
+    Object.fromEntries(terms.map(term => [term.textContent, term.nextElementSibling.textContent])));
+  assert.deepEqual(captions, Object.fromEntries(cards.map(card => [card.name, card.caption])));
+  await page.keyboard.press('Escape');
+  await page.locator('dialog').waitFor({ state: 'hidden' });
+}
+
 async function portalChecks(page, catalog, tap) {
   const { messages, ui } = catalog;
   const activate = selector => tap ? page.tap(selector) : page.press(selector, 'Enter');
@@ -62,6 +95,7 @@ async function portalChecks(page, catalog, tap) {
   assert.equal(await page.innerText('#catalog .prod-name'), 'OpenVez Talk');
   assert.equal(await page.innerText('#toolkit .prod-name'), 'OpenVez Core');
   assert.equal(await page.locator('main .product[aria-haspopup="dialog"]').count(), 9);
+  await checkExamples(page, activate, messages);
   assert.equal(await page.getAttribute('footer .repository', 'href'), 'https://github.com/cristiano-andrade/openvez');
   for (const selector of ['#access', '.hero [data-demo]', '#privacy', '.footer-access']) {
     assert.equal(await page.getAttribute(selector, 'aria-haspopup'), 'dialog');
