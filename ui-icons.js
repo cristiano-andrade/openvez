@@ -11,7 +11,6 @@ function svg(name) {
     menu: '<path d="M3 5h18M3 12h18M3 19h18"/>',
     check: '<path d="m4 12 5 5L20 6"/>',
     grid: '<rect x="3" y="3" width="7" height="7" rx="1.7"/><rect x="14" y="3" width="7" height="7" rx="1.7"/><rect x="3" y="14" width="7" height="7" rx="1.7"/><rect x="14" y="14" width="7" height="7" rx="1.7"/>',
-    play: '<circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor" stroke-width="1.3"/>',
     rays: '<path stroke-width="2.9" d="M18 7 13 2.7M14 12 4 11M17 17l-6 3.5"/>',
     image: '<rect x="2.5" y="3.5" width="19" height="17" rx="3"/><circle cx="8" cy="9" r="1.6"/><path d="m4 19 5-5 3 3 5-6 4 4"/>',
     x: '<path d="M5 5 19 19M5 19 19 5"/>',

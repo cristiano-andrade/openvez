@@ -1,19 +1,19 @@
 <!doctype html>
-<html data-ov-portal data-ov-revision="9e48fcec31a9" lang="pt-BR" data-ov-product="talk">
+<html data-ov-portal data-ov-revision="208590a5ed59" lang="pt-BR" data-ov-product="talk">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>OpenVez Talk</title>
     
 <script type="module">
-import init, * as bindings from './openvez-web-b58891e63f2586ec.js';
+import init, * as bindings from './openvez-web-09078711ee1d8651.js';
 
 window.wasmBindings = bindings;
 
 let wasm;
 try {
 
-    wasm = await init({ module_or_path: './openvez-web-8b8d4460fbd57eb3_bg.wasm' });
+    wasm = await init({ module_or_path: './openvez-web-b0c4576c1fd49bc0_bg.wasm' });
 } catch (error) {
     dispatchEvent(new CustomEvent("TrunkApplicationStartupFailed", {detail: {error}}));
     throw error;
@@ -31,8 +31,8 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
     
     <link rel="stylesheet" href="./tokens-8a4a66b5d593d139.css" integrity="sha384-orbuWBOmd5R7pXvcmea61VtNFOZ6YUWSxz7rEO2y8HrFwj1+afBOUgwxBAiK1Cfx"/>
     <link rel="stylesheet" href="./controls-06f312cd20245aa0.css" integrity="sha384-ZZoB7ZtkKAnP0can5zFmuEA1bgbGKoQe6suPnkDpa1/0h4lZLflh0L2bSk9vaiLU"/>
-    <link rel="stylesheet" href="./app-7dbe0890554f9c51.css" integrity="sha384-M1HAZFb1G78XHT6dqeKV6bGoQt4QyiVj9vtQCy1i3ppJ/N29EPxCCrxi2AMkAj/v"/>
-  <link rel="modulepreload" href="./openvez-web-b58891e63f2586ec.js" crossorigin="anonymous" integrity="sha384-FRguBKmCephc0wcqfIfitSWdz1SH0a3cJ33KVQfwfFk7ILaz3seL/J00fqfw/bve"><link rel="modulepreload" href="./snippets/openvez-web-8ec9f1c5f9947655/src/connection.js" crossorigin="anonymous" integrity="sha384-f+XeK4TxUa0+HDVmSVtNo84pF9lcBGvvYSqFBwVtSBLaRuqo9DSAYB4kHWXbCw/6"><link rel="modulepreload" href="./snippets/openvez-web-8ec9f1c5f9947655/src/offline.js" crossorigin="anonymous" integrity="sha384-BQuvrUkoY48UWy5MGlU1ZByNbTATfo1dPd5Sr2MHobY9ZDxtsY5vDfu8Yi1BIWju"><link rel="modulepreload" href="./snippets/openvez-web-8ec9f1c5f9947655/src/preferences.js" crossorigin="anonymous" integrity="sha384-xhXZWgwdTqEx3OX1mSrYxIGHR1xcJvDLH5IEK+I4vfh3PRQLaJIOxvaKWSFy/LfE"><link rel="modulepreload" href="./snippets/openvez-web-8ec9f1c5f9947655/src/speech.js" crossorigin="anonymous" integrity="sha384-yrq9+OLIcg+ghCerjSW0eD/xelXToHnwZg0tnuWauJLE9V2fVIaGeQKele8PDz8u"><link rel="preload" href="./openvez-web-8b8d4460fbd57eb3_bg.wasm" crossorigin="anonymous" integrity="sha384-u6ZzaMiMAAWFL1NI1BA88wzamuTRkamVLtoKxc2WSInLE6ZYh3pxahWVuFOEX0xf" as="fetch" type="application/wasm"><link rel="manifest" href="./manifest.webmanifest"></head>
+    <link rel="stylesheet" href="./app-f689948f6f8249c9.css" integrity="sha384-eoJ0fls0TSRIsuQSbtFgWpFTPDSLALS8VMoSryVYEAx7hblT6meobhUL2EtQSsy9"/>
+  <link rel="modulepreload" href="./openvez-web-09078711ee1d8651.js" crossorigin="anonymous" integrity="sha384-al286s7f1GY2Q8kRwx6VDye5ynx5SZXU8/sOCbqNkHeAaS+UJeEBDaZl0tJRQtkR"><link rel="modulepreload" href="./snippets/openvez-web-8ec9f1c5f9947655/src/connection.js" crossorigin="anonymous" integrity="sha384-f+XeK4TxUa0+HDVmSVtNo84pF9lcBGvvYSqFBwVtSBLaRuqo9DSAYB4kHWXbCw/6"><link rel="modulepreload" href="./snippets/openvez-web-8ec9f1c5f9947655/src/offline.js" crossorigin="anonymous" integrity="sha384-BQuvrUkoY48UWy5MGlU1ZByNbTATfo1dPd5Sr2MHobY9ZDxtsY5vDfu8Yi1BIWju"><link rel="modulepreload" href="./snippets/openvez-web-8ec9f1c5f9947655/src/pictures.js" crossorigin="anonymous" integrity="sha384-HOfzMNiCFU7sp8vPnPoes9n4wvaGVDxfhZzXj2+8SBhH8uHtAV4wwls09lJq3Won"><link rel="modulepreload" href="./snippets/openvez-web-8ec9f1c5f9947655/src/speech.js" crossorigin="anonymous" integrity="sha384-taVpRsQlRjgCi36MYmlRCaJ9BTrb5n8LqSAvwy7upZGNe0ReMLzp3XYyFYuVEQIZ"><link rel="modulepreload" href="./snippets/openvez-web-8ec9f1c5f9947655/src/storage.js" crossorigin="anonymous" integrity="sha384-gcqHtsAHubn7J1R9ei6uVNKtbJUL+V3aUEiB1jWk7JIrwDJw16Uphlz+na1Y4uqH"><link rel="preload" href="./openvez-web-b0c4576c1fd49bc0_bg.wasm" crossorigin="anonymous" integrity="sha384-7d2G6KNfw+9cuv90gv/9Fw4dZrxBI+Oa0nMF5alevs7OqsacTbELP2z4pUMDSWK5" as="fetch" type="application/wasm"><link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <div hidden><svg xmlns="http://www.w3.org/2000/svg">
   <symbol id="music_note" viewBox="0 0 112 96">
