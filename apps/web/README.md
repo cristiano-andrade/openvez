@@ -41,7 +41,7 @@ With the [browser test dependencies](#run-the-browser-checks) on `NODE_PATH`, ru
 
 ## Install on a phone
 
-On the [portal](https://cristiano-andrade.github.io/openvez/), choose **Launch OpenVez Talk**. Use the address ending in `/openvez/talk/` to install the board. **Try the demo** opens a separate preview. The [Pages build](../../docs/portal.md#publish-a-reviewed-revision) runs on one device. For pairing, use a trusted [session host](../session-host/README.md) instead.
+On the [portal](https://cristiano-andrade.github.io/openvez/), choose **Launch OpenVez Talk**. Use the address ending in `/openvez/talk/` to install the board. **Try it now** opens a separate preview. The [Pages build](../../docs/portal.md#publish-a-reviewed-revision) runs on one device. For pairing, use a trusted [session host](../session-host/README.md) instead.
 
 - **Android with Chrome** — Open the browser menu, choose **Add to Home screen**, then **Install** if offered.
 - **iPhone or iPad with Safari** — Open **Share**, choose **Add to Home Screen**, enable **Open as Web App** if shown, then select **Add**.
@@ -62,9 +62,11 @@ Confirm a message, then choose **Play message**. Talk uses a matching voice only
 
 ## Remember display settings
 
+On GitHub Pages, Talk starts with the portal’s language, text size, contrast and motion preferences when available. The downloaded version uses browser defaults. Saved Talk settings take precedence in either case. **Larger text** switches between regular and double size. An intermediate size inherited from the portal is preserved when you save.
+
 Changes last for this visit unless you choose **Settings → Save on this device**. This saves language, text size, contrast and reduced motion separately from your cards. If storage is unavailable, you can still use the original board.
 
-**Clear saved settings** restores the browser language or, if unsupported, Brazilian Portuguese. It keeps the current message on screen. Reload to start an empty turn.
+**Clear saved settings** restores the portal preferences when available, otherwise the browser language or Brazilian Portuguese if unsupported. It keeps the current message on screen. Reload to start an empty turn.
 
 ## Save and recover a personal board
 

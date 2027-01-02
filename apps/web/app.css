@@ -101,6 +101,7 @@ header {
 }
 
 main { container-type: inline-size; padding-block: 36px 48px; }
+footer .talk-control { max-width: 100%; margin-top: 20px; }
 #offline { color: var(--ov-body); padding-bottom: 24px; }
 .eyebrow, #status {
   margin: 0;
@@ -163,7 +164,14 @@ h2 { margin: 32px 0 16px; font-size: 1.5rem; }
   border-bottom: 2px solid var(--ov-line);
 }
 
-html[data-large] { font-size: 200%; }
+html[data-large="1"] { font-size: 112.5%; }
+html[data-large="2"] { font-size: 125%; }
+html[data-large="3"] { font-size: 137.5%; }
+html[data-large="4"] { font-size: 150%; }
+html[data-large="5"] { font-size: 162.5%; }
+html[data-large="6"] { font-size: 175%; }
+html[data-large="7"] { font-size: 187.5%; }
+html[data-large="8"] { font-size: 200%; }
 
 @media (max-width: 48rem) {
   .wrap { width: calc(100% - 32px); }
@@ -187,10 +195,12 @@ html[data-large] { font-size: 200%; }
   .preferences button { flex: 1 1 14rem; }
 }
 @container (width < 34rem) {
-  .settings button { flex-direction: column; gap: 4px; padding: 4px; }
+  .settings { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) auto; gap: 8px; }
+  .settings button { flex-direction: column; gap: 4px; padding: 4px; justify-content: flex-start; }
   #settings::before { margin-block: 8px; }
 }
 @container (width < 23rem) {
+  .settings { display: flex; }
   .preferences button { flex-direction: column; padding-inline: 8px; }
 }
 @container (width < 48rem) {

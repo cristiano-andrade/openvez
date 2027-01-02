@@ -98,9 +98,6 @@ fn app(talk: MyTurn) -> impl IntoView {
                     <p class="eyebrow">{move || board.ui("title")}</p>
                     <h1 id="question" class="ov-focus" tabindex="-1">{move || board.ui("choose")}</h1>
                 </div>
-                {portal.then(|| view! {
-                    <a class="talk-control ov-focus" href="../">{move || board.ui("portal")}</a>
-                })}
                 {(!portal).then(|| pairing::badge(sharing.link,ui))}
             </div>
             {(!portal).then(|| pairing::panel(sharing.link,ui))}
@@ -117,16 +114,21 @@ fn app(talk: MyTurn) -> impl IntoView {
             <Show when=move || sharing.speaker()>{sharing.inbox()}</Show>
             <div class="feedback" role="status" aria-atomic="true">{board.feedback}</div>
         </main>
-        <footer class="wrap" id="offline">
-            // On a cold start the reader already reads the cached page from the top.
-            {move || (offline.get() == Some((true, true))).then(|| board.ui("offline_ready"))}
-            <span aria-live="polite" aria-atomic="true">
-                {move || match offline.get() {
-                    Some((false, _)) => Some(board.ui("offline_unavailable")),
-                    Some((true, false)) => Some(board.ui("offline_ready")),
-                    _ => None,
-                }}
-            </span>
+        <footer class="wrap">
+            <div id="offline">
+                // On a cold start the reader already reads the cached page from the top.
+                {move || (offline.get() == Some((true, true))).then(|| board.ui("offline_ready"))}
+                <span aria-live="polite" aria-atomic="true">
+                    {move || match offline.get() {
+                        Some((false, _)) => Some(board.ui("offline_unavailable")),
+                        Some((true, false)) => Some(board.ui("offline_ready")),
+                        _ => None,
+                    }}
+                </span>
+            </div>
+            {portal.then(|| view! {
+                <a class="talk-control ov-focus" href="../">{move || board.ui("portal")}</a>
+            })}
         </footer>
     }
 }
@@ -249,7 +251,8 @@ fn turn(board: Board, sharing: Sharing) -> impl IntoView {
                     <button class="talk-control ov-focus" id="reset" class:talk-action=move || showing() && !paused() && !paired()
                         on:click=move |_| board.dispatch(Event::Reset)>
                         <Show when=paired><svg aria-hidden="true"><use href="#again"/></svg></Show>
-                        {move || board.ui("reset")}
+                        // Reset also lets the speaker correct a paused choice without resuming.
+                        {move || board.ui(if paused() && (reviewing() || showing()) { "correct" } else { "reset" })}
                     </button>
                     <Show when=paired>{sharing.send_button()}</Show>
                 </div>

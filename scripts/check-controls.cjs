@@ -123,7 +123,8 @@ async function checkTurn(page, { ui, messages }, expected) {
   assert.equal(await page.innerText('#status'), status);
   assert.equal(await page.innerText('#sentence'), messages[paused ? 'more_time' : id].text);
   const actions = paused ? [ui.resume] : phase === 'reviewing' ? [ui.confirm, ui.correct] : [ui.correct];
-  assert.deepEqual(await page.locator('.actions button').allInnerTexts(), [...actions, ui.reset]);
+  assert.deepEqual(await page.locator('.actions button').allInnerTexts(),
+    [...actions, paused && id ? ui.correct : ui.reset]);
   if (!paused && phase === 'showing') {
     const play = page.getByRole('button', { name: ui.play });
     assert.ok(await play.isDisabled());

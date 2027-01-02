@@ -120,10 +120,22 @@ module.exports = async function checkPreferences(browser, { loadApp, checkLayout
     await page.close();
   }
 
+  // Standalone boards must ignore unrelated localStorage on the host.
+  const standalone = await openPage('pt-BR', () => {
+    localStorage.setItem('ov-lang', 'en');
+    localStorage.setItem('ov-contrast', '1');
+    localStorage.setItem('ov-level', '8');
+    localStorage.setItem('ov-quiet', '1');
+  });
+  await checkDisplay(standalone, 'pt-BR', false);
+  await standalone.close();
+
   const page = await openPage('pt-BR');
   await page.click('#save-settings');
   await page.getByText(pt.ui.settings_saved).waitFor();
-  for (const malformed of [null, { ...saved, locale: 'de' }, { ...saved, highContrast: 1 },
+  const intermediate = { locale: 'en', textLevel: 2, highContrast: true, reduceMotion: true };
+  for (const malformed of [null, { ...intermediate, textLevel: '2' }, { ...intermediate, textLevel: 9 },
+    { ...saved, textLevel: 2 }, { ...saved, locale: 'de' }, { ...saved, highContrast: 1 },
     { ...saved, messageId: 'water' }]) {
     await page.evaluate(storage, malformed);
     await loadApp(page);
