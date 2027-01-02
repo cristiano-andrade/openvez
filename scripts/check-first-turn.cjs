@@ -43,6 +43,9 @@ async function portalChecks(page, catalog, tap) {
     await page.innerText('.hero [data-i=intro]'));
   assert.ok(intro.includes('OpenVez') && !intro.includes('Talk'));
   assert.ok(!intro.includes(ui.choose) && !intro.includes(notice));
+  const portuguese = catalog.locale === 'pt-BR';
+  assert.equal(await page.innerText('.hero a'), portuguese ? 'Conhecer o OpenVez' : 'Explore OpenVez');
+  assert.equal(await page.innerText('#product-title span'), portuguese ? 'O que já é possível' : 'What’s possible today');
   assert.equal(await page.getAttribute('.hero a', 'href'), '#products');
   assert.equal(await page.getAttribute('.featured #open-talk', 'href'), './talk/');
   assert.equal(await page.innerText('#catalog .availability'), notice);

@@ -6,7 +6,7 @@
 
 Run `node scripts/check-portal.cjs` from the repository root with Node.js 22 or later. This offline check compares the nine products, bilingual text keys, six demo choices, local artwork, infographic dimensions and brand tokens. It needs no package installation.
 
-- Check that the opening introduces OpenVez. **Explore the tools** leads to the collection, with the direct launch link and prototype notice beside Talk. Open **Try it now** and choose **Look at photos**. Select **More time**, then **Pick up where I left off**. The sentence should return for review. Select **That’s not it**, choose **Drink water** and confirm. Try a pause before choosing, during review and after confirmation. Check all six choices in the dialog.
+- Check that the opening introduces OpenVez. **Explore OpenVez** leads to **What’s possible today**, with the direct launch link and prototype notice beside Talk. Open **Try it now** and choose **Look at photos**. Select **More time**, then **Pick up where I left off**. The sentence should return for review. Select **That’s not it**, choose **Drink water** and confirm. Try a pause before choosing, during review and after confirmation. Check all six choices in the dialog.
 - Open the nine product dialogs. Only OpenVez Talk should offer the My Turn prototype. Check the shared **Coming soon** description, the four groups and the status in all eight future tool dialogs. OpenVez Core belongs with the developer links.
 - In both languages, open the infographic from the catalog and the About section. Check its text alternative, zoom, filename and downloaded image.
 - Check English and Brazilian Portuguese in the [interface](../apps/portal/content.js) and [message cards](../apps/portal/choices.js).
