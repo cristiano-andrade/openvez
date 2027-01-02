@@ -21,6 +21,12 @@ const groups = [
   ['care', ['memory', 'care']]
 ];
 
+function talkExample(n) {
+  const rest = choices.find(choice => choice.id === 'rest');
+  return '<span class="talk-example">'+art(n)+
+    '<span class="request">'+rest.icon+rest[lang][1]+'</span></span>';
+}
+
 function productCard(key) {
   const n = products.findIndex((_, index) => id(index) === key);
   const plus = '<i class="plus" aria-hidden="true">'+svg('plus')+'</i>';
@@ -31,9 +37,10 @@ function productCard(key) {
   const upcoming = key !== 'talk' && key !== 'core';
   const status = upcoming ? ' aria-describedby="coming-soon"' : '';
   const availability = key === 'talk' ? '<span class="availability">'+t.prototype+'</span>' : badge(n);
+  const illustration = key === 'talk' ? talkExample(n) : art(n);
   const contents = upcoming
-    ? art(n)+purpose+name+plus
-    : '<span class="prod-head">'+name+plus+'</span>'+art(n)+purpose+availability;
+    ? illustration+purpose+name+plus
+    : '<span class="prod-head">'+name+plus+'</span>'+illustration+purpose+availability;
   return '<button class="product '+key+'" data-product="'+n+'" aria-haspopup="dialog"'+status+'>'+
     contents+'</button>';
 }

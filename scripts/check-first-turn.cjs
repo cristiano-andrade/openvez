@@ -39,7 +39,7 @@ async function checkExamples(page, activate, messages) {
     const talk = name === 'OpenVez Talk';
     assert.equal(await page.locator('dialog [data-demo]').count(), talk ? 1 : 0);
     if (talk) {
-      assert.ok((await page.innerText('#catalog .prod-copy')).includes(messages.rest.text));
+      assert.equal(await page.innerText('#catalog .request'), messages.rest.text);
       assert.ok(example.includes(messages.water.label) && example.includes(messages.water.text));
     }
     await layout(page);

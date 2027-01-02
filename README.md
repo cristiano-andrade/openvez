@@ -1,6 +1,6 @@
 # <img src="docs/brand/assets/mark.svg" alt="" width="40" height="40"> OpenVez
 
-OpenVez is for people who want to express themselves, learn and make their own choices, and for the people by their side. **My Turn**, the first OpenVez Talk prototype, helps people who cannot rely on speech to communicate. At a party, a child can choose a picture to tell his mother “I want to rest.” They can find a quiet spot together.
+OpenVez exists so everyone can take part in family conversations, in the classroom and in decisions about their own life. **My Turn**, the first OpenVez Talk prototype, helps people who cannot rely on speech to communicate. At a party, a child can choose a picture to tell his mother “I want to rest.” They can find a quiet spot together.
 
 [Open Talk](https://cristiano-andrade.github.io/openvez/talk/) · [Download Talk](https://github.com/cristiano-andrade/openvez/releases) · [Try the portal demo](https://cristiano-andrade.github.io/openvez/) · [Contribute](CONTRIBUTING.md) · [Roadmap](https://github.com/cristiano-andrade/openvez/milestones)
 

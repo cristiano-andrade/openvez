@@ -135,7 +135,7 @@ const data = {
     "valuesTitle": "Nossos valores",
     "posterStatus": "O OpenVez Talk já está disponível para experimentar. Mais opções em breve.",
     "posterAccessible": "Descrição em texto do infográfico",
-    "intro": "O OpenVez é para quem quer se expressar, aprender e fazer as próprias escolhas. E para quem está ao lado.",
+    "intro": "O OpenVez existe para que ninguém fique de fora das conversas em família, da sala de aula ou das decisões sobre a própria vida.",
     "zoom": "Ampliar infográfico",
     "fit": "Ajustar à tela",
     "posterSubtitle": "Tecnologia assistiva e educação inclusiva",
@@ -154,7 +154,7 @@ const data = {
     "contribute": "Como contribuir",
     "github": "Ver no GitHub",
     "docs": "Documentação para desenvolvedores",
-    "together": "No meio da festa, um menino pega a mãe pela mão. Ele escolhe uma imagem. Ela lê “Quero descansar.” Juntos, procuram um lugar tranquilo."
+    "together": "No meio da festa, um menino escolhe uma imagem e mostra à mãe o que precisa. A conversa começa com ele."
   },
   "en": {
     "home": "Home",
@@ -291,7 +291,7 @@ const data = {
     "valuesTitle": "Our values",
     "posterStatus": "The OpenVez Talk prototype is available now. More options are coming soon.",
     "posterAccessible": "Text version of the infographic",
-    "intro": "OpenVez is for people who want to express themselves, learn and make their own choices. And for the people by their side.",
+    "intro": "OpenVez exists so everyone can take part in family conversations, in the classroom and in decisions about their own life.",
     "zoom": "Enlarge infographic",
     "fit": "Fit to screen",
     "posterSubtitle": "Assistive technology and inclusive education",
@@ -310,7 +310,7 @@ const data = {
     "contribute": "How to contribute",
     "github": "View on GitHub",
     "docs": "Developer documentation",
-    "together": "At a party, a boy takes his mother’s hand. He chooses a picture. She reads “I want to rest.” Together, they find a quiet spot."
+    "together": "At a party, a boy picks a picture to tell his mother what he needs. He’s the one who starts the conversation."
   }
 };
 
