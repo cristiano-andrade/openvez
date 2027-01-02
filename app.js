@@ -25,24 +25,23 @@ function productCard(key) {
   const n = products.findIndex((_, index) => id(index) === key);
   const plus = '<i class="plus" aria-hidden="true">'+svg('plus')+'</i>';
   const name = '<span class="prod-name">'+title(n)+'</span>';
-  const purpose = '<span class="prod-copy">'+textFor(n)[0]+'</span>';
+  const description = key === 'talk' ? t.prototype : textFor(n)[0];
+  const purpose = '<span class="prod-copy">'+description+'</span>';
   const upcoming = key !== 'talk' && key !== 'core';
   const status = upcoming ? ' aria-describedby="coming-soon"' : '';
   const contents = upcoming
     ? art(n)+purpose+name+plus
-    : '<span class="prod-head">'+name+plus+'</span>'+art(n)+purpose+badge(n);
+    : '<span class="prod-head">'+name+plus+'</span>'+art(n)+purpose+(key === 'core' ? badge(n) : '');
   return '<button class="product '+key+'" data-product="'+n+'" aria-haspopup="dialog"'+status+'>'+
     contents+'</button>';
 }
 
-function choiceButton(key, opener = false) {
-  const item = choices.find(c => c.id === key);
-  return '<button class="demo-card" data-choice="'+key+'"'+(opener ? ' aria-haspopup="dialog"' : '')+'>'+
+function choiceButton(item) {
+  return '<button class="demo-card" data-choice="'+item.id+'">'+
     item.icon+'<span>'+item[lang][0]+'</span></button>';
 }
 
 function catalog() {
-  $('#first-choices').innerHTML = ['photos', 'water', 'more_time'].map(id => choiceButton(id, true)).join('');
   $('#catalog').innerHTML = productCard('talk');
   $('#groups').innerHTML = groups.map(([need, keys]) =>
     '<section aria-labelledby="group-'+need+'"><h3 id="group-'+need+'">'+t[need]+'</h3>'+
@@ -110,7 +109,7 @@ function talkLink() {
 function detail(n) {
   const [,description,example] = textFor(n);
   const actions = n === 0
-    ? talkLink()+'<button class="btn '+($('#open-talk').hidden?'primary':'secondary')+'" data-demo>'+icon('grid')+t.try+'</button>'
+    ? talkLink()+'<button class="btn '+($('#open-talk').hidden?'primary':'secondary')+'" data-demo>'+t.try+'</button>'
     : '<button class="btn secondary" id="back" data-back="'+n+'">'+t.back+'</button>';
   show('detail '+id(n),'<div class="picture">'+art(n)+'</div>'+badge(n)+
     '<h2 class="prod-name" id="modal-title">'+title(n)+'</h2><p>'+description+'</p>'+
@@ -123,7 +122,7 @@ function demoTag() {
 
 function demo(focusId) {
   show('demo', demoTag()+'<h2 id="modal-title">'+t.ask+'</h2><p>'+t.hint+'</p>'+
-    '<div class="board">'+choices.map(item => choiceButton(item.id)).join('')+'</div>');
+    '<div class="board">'+choices.map(choiceButton).join('')+'</div>');
   if (focusId) body.querySelector('[data-choice="'+focusId+'"]').focus();
 }
 

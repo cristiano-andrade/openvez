@@ -1,4 +1,4 @@
-const release = "F8aybpie0Iwo5gPp8XsrQd+vbCkORK0MO3gaZt0zUU8=";
+const release = "RVk69QMv8sUR+3VZsh8BOMyBsZH7zs0Zx+A4IiVOXDw=";
 const assets = {
   "app-f689948f6f8249c9.css": "sha256-8na2MYB7ReVDgjR7EO5xziXH4hMn43KVWlc03olspwo=",
   "controls-06f312cd20245aa0.css": "sha256-VhEstVpcalOy4NXvZwbtP+zYQ+JQwhRG2bN0OZjLcHc=",
@@ -8,7 +8,7 @@ const assets = {
   "icons/talk-180.png": "sha256-WMaIRyZsVb/rmE6pEzjb5QVEXPeFQH2EsKbWC19P11g=",
   "icons/talk-192.png": "sha256-ckyinvgjPftkb7Caz38vbK0jEdlcL9vVJTOYr6AkLf4=",
   "icons/talk-512.png": "sha256-zgvhIpY5F0nRODJIFaxEJo2PmgOwZE7g2S7Nju1mVgM=",
-  "index.html": "sha256-bW2SVF0ayckjxkOZsOvnNZqgufqzvcVURi5sZzHHBAc=",
+  "index.html": "sha256-BYXbyql87K3QBRwavRm3vjGJQ9w3JqnCwMSKAWpHnHk=",
   "manifest.webmanifest": "sha256-ZwLbMQ9pW2TLqGZDaoBNLcbZersZ672NS+AGQ8MCuQs=",
   "mark.svg": "sha256-84Xlh2xn3rsA45Usp09krqmujvP/eLur7fi58YrGTNc=",
   "openvez-web-09078711ee1d8651.js": "sha256-QSPt7YOKpfwC+CSPBVbCFt1+niKImd6SA2CgfaGB31o=",
