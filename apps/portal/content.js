@@ -340,7 +340,7 @@ const products = [
       "Ele está perdendo a voz. E os netos ainda pedem mais uma história antes de dormir."
     ],
     [
-      "Tell stories even as your voice fades.",
+      "Grandpa’s stories as his voice fades.",
       "With his permission, OpenVez Voice could preserve his voice so he could keep telling stories, giving advice and telling his grandchildren he loves them, even when he can no longer speak.",
       "He’s losing his voice. His grandchildren still ask for one more bedtime story."
     ]

@@ -51,7 +51,7 @@ async function checkExamples(page, activate, { ui, messages, locale }) {
       assert.ok(!Object.values(messages).some(message => message.text === personal));
     } else if (name === 'OpenVez Voice') {
       // The short caption and the dialog must both explain why preserving a voice matters.
-      assert.match(caption, portuguese ? /perdendo a voz/ : /voice fades/);
+      assert.match(caption, portuguese ? /perdendo a voz/ : /Grandpa.*his voice fades/);
       assert.match(example, portuguese ? /perdendo a voz.*netos/ : /losing his voice.*grandchildren/);
       assert.match(description, portuguese ? /autorização dele/ : /his permission/);
     }
