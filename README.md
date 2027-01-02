@@ -1,6 +1,6 @@
 # <img src="docs/brand/assets/mark.svg" alt="" width="40" height="40"> OpenVez
 
-OpenVez builds open-source tools for communication, inclusive education and everyday independence. **My Turn**, the first OpenVez Talk prototype, lets you pick a picture, check the sentence and show it to someone. You decide whether to play it aloud.
+OpenVez is for people who want to express themselves, learn and make their own choices, and for the people by their side. With **My Turn**, the first OpenVez Talk prototype, a mother can ask her son what he would like to do. He can choose a picture and show her “I want to look at photos.” They open the album together.
 
 [Open Talk](https://cristiano-andrade.github.io/openvez/talk/) · [Download Talk](https://github.com/cristiano-andrade/openvez/releases) · [Try the portal demo](https://cristiano-andrade.github.io/openvez/) · [Contribute](CONTRIBUTING.md) · [Roadmap](https://github.com/cristiano-andrade/openvez/milestones)
 
@@ -22,7 +22,7 @@ The [product guide](docs/brand/institutional.md) explains our mission, vision an
 
 | What would you like to do? | Products |
 | --- | --- |
-| Ask for water without speaking, talk with family in a familiar voice or read someone’s question and type a reply | OpenVez Talk, OpenVez Voice, OpenVez Listen |
+| Choose an activity together, wish a daughter a happy birthday or follow a conversation at dinner | OpenVez Talk, OpenVez Voice, OpenVez Listen |
 | Learn to read and write or follow a task step by step | OpenVez Learn, OpenVez Focus |
 | Navigate a screen with your eyes | OpenVez Sight |
 | Remember appointments or coordinate care | OpenVez Memory, OpenVez Care |

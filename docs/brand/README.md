@@ -4,6 +4,10 @@
 
 Write **OpenVez** as one word. Use the full [product name](institutional.md) on first mention. The English tagline is “Your turn. At your own pace.” Keep translations in the portal.
 
+## Everyday examples
+
+Someone exploring OpenVez may be looking for support for a child, parent, friend or student. Show what happens between people, what gets in the way and whose choice changes the outcome. Avoid assuming who is reading, promising recovery or using real personal details. Address the person making the choice directly during a turn. Keep their own words in the first person.
+
 ## Artwork
 
 - Use the [primary logo](assets/openvez.svg) on white or pale blue and the [light logo](assets/openvez-on-navy.svg) on navy. Preserve proportions and colors.
@@ -14,7 +18,7 @@ Write **OpenVez** as one word. Use the full [product name](institutional.md) on 
 
 The [catalog artwork](../../apps/portal/assets/products/) pairs each product with a distinct action. OpenVez Learn shows an airplane beside the letter A, which works in both portal languages. OpenVez Focus shows a checklist and a timer. The timer is illustrative. My Turn never times out a choice.
 
-Use the product identifiers in [tokens.json](tokens.json) for the nine palettes. Learn uses amber, Focus uses green and Memory uses coral. Keep names and availability visible without relying on color. The [infographics](institutional.md#infographics) use the same captions as the catalog. Follow the [regeneration instructions](../portal.md#update-the-infographics) when changing them.
+Use the product identifiers in [tokens.json](tokens.json) for the nine palettes. Learn uses amber, Focus uses green and Memory uses coral. Keep names and availability visible without relying on color. The [infographics](institutional.md#infographics) use the catalog captions. The featured Talk card expands its print caption into a short story. Follow the [regeneration instructions](../portal.md#update-the-infographics) when changing them.
 
 ## Controls
 

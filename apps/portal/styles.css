@@ -165,6 +165,7 @@ summary i{color:var(--blue)}
 details[open] summary{color:var(--blue)}
 details[open] summary i{transform:rotate(45deg)}
 details p{margin:0 3em 1.5em 0}
+.faq details[open] p{padding-top:12px}
 footer{border-top:1px solid var(--line)}
 .end{flex-wrap:wrap;gap:1.65em;padding:2.4rem 0;font-size:.975rem;color:var(--body)}
 .end .brand{font-size:1.75rem;color:var(--ink)}
@@ -186,6 +187,7 @@ dialog::backdrop{background:#091c4077;backdrop-filter:blur(6px)}
 .detail .state{background:var(--tint);margin:1rem 0 .65rem}
 .detail #modal-title{font-size:2.15rem;margin:0 0 .32em}
 .example{background:var(--tint);border-radius:16px;padding:1.1rem;margin:1.35rem 0}
+.example h3{font:inherit;font-weight:700;letter-spacing:normal}
 .example p{margin-top:.25em}
 .detail .btn{width:100%}
 .detail .btn + .btn{margin-top:12px}

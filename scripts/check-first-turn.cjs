@@ -29,15 +29,17 @@ async function checkExamples(page, activate, messages) {
     caption: node.querySelector('.prod-copy').textContent
   })));
   const examples = new Set();
-  for (const { id, name } of cards) {
+  for (const { id, name, caption } of cards) {
     await activate('main [data-product="' + id + '"]');
     assert.equal(await page.textContent('dialog h2:focus'), name);
+    assert.ok((await page.innerText('dialog .example h3')).trim());
     const example = await page.innerText('dialog .example p');
     assert.ok(example.trim() && !examples.has(example), name);
     examples.add(example);
     const talk = name === 'OpenVez Talk';
     assert.equal(await page.locator('dialog [data-demo]').count(), talk ? 1 : 0);
     if (talk) {
+      assert.ok(caption.includes(messages.photos.text));
       assert.ok(example.includes(messages.water.label) && example.includes(messages.water.text));
     }
     await layout(page);
@@ -48,7 +50,12 @@ async function checkExamples(page, activate, messages) {
   await activate('dialog summary');
   const captions = await page.locator('dialog dl').first().locator('dt').evaluateAll(terms =>
     Object.fromEntries(terms.map(term => [term.textContent, term.nextElementSibling.textContent])));
-  assert.deepEqual(captions, Object.fromEntries(cards.map(card => [card.name, card.caption])));
+  assert.equal(Object.keys(captions).length, cards.length);
+  for (const { name, caption } of cards) {
+    // The featured family story has a shorter caption for print.
+    if (name === 'OpenVez Talk') assert.ok(captions[name].length < caption.length);
+    else assert.equal(captions[name], caption);
+  }
   await page.keyboard.press('Escape');
 }
 

@@ -14,28 +14,28 @@ A world where everyone has the tools they need to study, work and take part in d
 
 ## Our values
 
-- **Autonomy.** The person using the tool decides what to say, how to respond and when to change their mind.
+- **Autonomy.** The person communicating decides what to say, how to respond and when to change their mind. The other person gives them time and respects their answer.
 - **Accessibility.** We consider different ways to read, listen, navigate and respond from the first prototype.
 - **Respect.** Learning activities should reflect each person's pace, age and interests.
-- **Participation.** People who use the tools, their families and the professionals who support them should help choose and test features.
+- **Participation.** People who use OpenVez, their families, educators and support professionals are welcome to suggest ideas and test what works in everyday life.
 - **Privacy.** We ask only for the data we need and explain how we use it.
 - **Open source.** We want everyone to be able to study, adapt and improve the code behind our tools.
 
 ## Products
 
-[Try My Turn](https://cristiano-andrade.github.io/openvez/), the OpenVez Talk prototype. Choose a picture, check the sentence and decide whether to show it or play it aloud. You can change your mind before you confirm. The other eight products are in planning.
+A family member, friend or teacher may be the first person to find OpenVez. [Try My Turn](https://cristiano-andrade.github.io/openvez/), the OpenVez Talk prototype, together if the person wants to. Ask what they would like to do and give them time to answer. The person expressing a choice can ask for more time, correct a message or stop. The other eight products are planned.
 
 | Product | Purpose | Availability |
 | --- | --- | --- |
-| OpenVez Talk | Ask for water or say “no” without speaking. Choose a picture, check the sentence and decide when to show it. | My Turn prototype |
-| OpenVez Learn | Read and write your own shopping list. Children and adults could learn or relearn with everyday words, pictures and sounds. | Planned |
-| OpenVez Voice | Stay in the conversation when speaking is hard. Your daughter could hear your birthday greeting in a familiar voice. A digital version of your voice would require your permission. | Planned |
-| OpenVez Listen | Read what someone says and type a reply. Live captions, spoken replies and visual or vibration alerts could help you follow a conversation or notice the doorbell. | Planned |
-| OpenVez Focus | Pick up a task where you left off. After a phone call, check which items you still need to pack. | Planned |
-| OpenVez Sight | Make a choice with your eyes, without tapping. Look at the next button to turn the page of a photo album. | Planned |
-| OpenVez Memory | Remember who’s visiting and when. Check photos, names and times before visits and appointments. | Planned |
-| OpenVez Care | Decide who goes with you to an appointment. Agree on daily tasks with your family using a shared calendar. | Planned |
-| OpenVez Core | Build apps people can use without a mouse. Reusable open-source controls could let readers adjust the text size with a keyboard. | Planned |
+| OpenVez Talk | Use pictures to talk with family. A mother asks her son what he would like to do. He chooses to look at photos and they open the album together. | My Turn prototype |
+| OpenVez Learn | Learn to read with familiar words from home. A child and parent make a shopping list. Adults learning to read again could practise with messages from relatives. | Planned |
+| OpenVez Voice | Wish a daughter a happy birthday in a familiar voice. A father could write the message and choose when to play it. Creating a digital version of his voice would require his permission. | Planned |
+| OpenVez Listen | Follow the dinner conversation with captions. A granddaughter could follow her grandmother’s story and type a reply. Visual or vibration alerts could signal the doorbell. | Planned |
+| OpenVez Focus | Pick up a task after a break. A child and parent check what still needs to go in the school bag. | Planned |
+| OpenVez Sight | Make a choice by looking at the screen. The person showing photos to a friend could decide when to move to the next picture. | Planned |
+| OpenVez Memory | Remember who’s visiting and when. A grandmother could see a reminder with her granddaughter’s photo before a visit. | Planned |
+| OpenVez Care | Agree on who will come to an appointment. A mother could decide who accompanies her and plan the trip with her family. | Planned |
+| OpenVez Core | Build apps people can use without a mouse. A student could enlarge the text and turn the pages of a story with the keyboard. | Planned |
 
 Talk can read a confirmed message aloud on request using a compatible voice on the device. It does not create a digital version of anyone’s voice. The examples above illustrate intended uses. They are fictional and do not report user research.
 

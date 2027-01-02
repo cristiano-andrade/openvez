@@ -25,7 +25,7 @@ function productCard(key) {
   const n = products.findIndex((_, index) => id(index) === key);
   const plus = '<i class="plus" aria-hidden="true">'+svg('plus')+'</i>';
   const name = '<span class="prod-name">'+title(n)+'</span>';
-  const purpose = '<span class="prod-copy">'+textFor(n)[0]+'</span>';
+  const purpose = '<span class="prod-copy">'+(key === 'talk' ? t.together : textFor(n)[0])+'</span>';
   const upcoming = key !== 'talk' && key !== 'core';
   const status = upcoming ? ' aria-describedby="coming-soon"' : '';
   const availability = key === 'talk' ? '<span class="availability">'+t.prototype+'</span>' : badge(n);
@@ -113,7 +113,7 @@ function detail(n) {
     : '<button class="btn secondary" id="back" data-back="'+n+'">'+t.back+'</button>';
   show('detail '+id(n),'<div class="picture">'+art(n)+'</div>'+badge(n)+
     '<h2 class="prod-name" id="modal-title">'+title(n)+'</h2><p>'+description+'</p>'+
-    '<div class="example"><strong>'+t.example+'</strong><p>'+example+'</p></div>'+actions);
+    '<div class="example"><h3>'+t.example+'</h3><p>'+example+'</p></div>'+actions);
 }
 
 function demoTag() {
