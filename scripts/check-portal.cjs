@@ -8,8 +8,8 @@ const vm = require('node:vm');
 
 const portal = join(__dirname, '../apps/portal');
 const brand = join(__dirname, '../docs/brand');
-const source = file => readFileSync(join(portal, file), 'utf8');
-const asset = file => readFileSync(join(portal, 'assets', file));
+const source = (file) => readFileSync(join(portal, file), 'utf8');
+const asset = (file) => readFileSync(join(portal, 'assets', file));
 
 // Load the same classic scripts as the portal, excluding the DOM entry point.
 const context = vm.createContext({});
@@ -18,12 +18,15 @@ for (const file of ['ui-icons.js', 'choices.js', 'content.js', 'poster.js']) {
 }
 new vm.Script(source('app.js'), { filename: 'app.js' });
 const { data, products, choices, svg, posterFile } = vm.runInContext(
-  '({ data, products, choices, svg, posterFile })', context
+  '({ data, products, choices, svg, posterFile })',
+  context
 );
 
 function checkStrings(row, count, label) {
-  assert.ok(Array.isArray(row) && row.length === count &&
-    Array.from(row).every(s => typeof s === 'string' && s.trim()), label);
+  assert.ok(
+    Array.isArray(row) && row.length === count && Array.from(row).every((s) => typeof s === 'string' && s.trim()),
+    label
+  );
 }
 
 function checkWebP(file) {
@@ -37,7 +40,10 @@ assert.deepEqual(Object.keys(data).sort(), ['en', 'pt']);
 assert.deepEqual(Object.keys(data.pt).sort(), Object.keys(data.en).sort());
 assert.equal(choices.length, 6);
 assert.equal(data.pt.qa.length, data.en.qa.length);
-assert.deepEqual(data.pt.principles.map(p => p[0]), data.en.principles.map(p => p[0]));
+assert.deepEqual(
+  data.pt.principles.map((p) => p[0]),
+  data.en.principles.map((p) => p[0])
+);
 const html = source('index.html');
 for (const [locale, copy] of Object.entries(data)) {
   for (const [, key] of html.matchAll(/\bdata-i=["']([^"']+)["']/g)) {
@@ -56,11 +62,18 @@ for (const [locale, copy] of Object.entries(data)) {
     const { label, text } = board.messages[choice.id];
     assert.deepEqual(Array.from(choice[locale]), [label, text]);
   }
-  for (const [key, control] of Object.entries({ ask: 'choose', yes: 'confirm', no: 'correct',
-    confirm: 'review', done: 'showing', paused: 'paused', resume: 'resume' })) {
+  for (const [key, control] of Object.entries({
+    ask: 'choose',
+    yes: 'confirm',
+    no: 'correct',
+    confirm: 'review',
+    done: 'showing',
+    paused: 'paused',
+    resume: 'resume',
+  })) {
     assert.equal(copy[key], board.ui[control]);
   }
-  assert.equal(new Set(choices.map(c => c[locale][1])).size, 6, `${locale} distinct messages`);
+  assert.equal(new Set(choices.map((c) => c[locale][1])).size, 6, `${locale} distinct messages`);
 
   const file = posterFile(locale);
   assert.ok(file.endsWith(locale === 'pt' ? '-PT-BR' : '-EN'), file);
@@ -72,13 +85,16 @@ for (const [locale, copy] of Object.entries(data)) {
 
 // Compare the flat color declarations independently of whitespace, order and hex case.
 function checkColors(css, selector, prefix, colors) {
-  const rule = Array.from(css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g))
-    .find(([, group]) => group.trim() === selector);
+  const rule = Array.from(css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)).find(
+    ([, group]) => group.trim() === selector
+  );
   assert.ok(rule, `Missing CSS rule: ${selector}`);
-  const declarations = Object.fromEntries(Array.from(
-    rule[2].matchAll(/(--[\w-]+)\s*:\s*(#[\da-f]+)\s*(?:;|$)/gi),
-    ([, name, hex]) => [name, (hex.length === 4 ? hex.replace(/[\da-f]/gi, '$&$&') : hex).toUpperCase()]
-  ));
+  const declarations = Object.fromEntries(
+    Array.from(rule[2].matchAll(/(--[\w-]+)\s*:\s*(#[\da-f]+)\s*(?:;|$)/gi), ([, name, hex]) => [
+      name,
+      (hex.length === 4 ? hex.replace(/[\da-f]/gi, '$&$&') : hex).toUpperCase(),
+    ])
+  );
   for (const [key, hex] of Object.entries(colors)) {
     assert.equal(declarations[prefix + key], hex.toUpperCase(), `${selector} ${prefix}${key}`);
   }
@@ -89,14 +105,20 @@ const docs = readFileSync(join(brand, 'tokens.css'), 'utf8');
 const app = source('styles.css');
 const names = ['Talk', 'Voice', 'Listen', 'Learn', 'Focus', 'Sight', 'Memory', 'Care'];
 assert.equal(products[0][0], 'Talk', 'The first card opens the prototype');
-assert.deepEqual(Array.from(products, p => p[0]), names);
+assert.deepEqual(
+  Array.from(products, (p) => p[0]),
+  names
+);
 assert.doesNotMatch(JSON.stringify(data), /\bcore\b/i, 'Keep developer components out of family copy');
 for (const [id, colors] of Object.entries(tokens.products)) {
   checkColors(docs, '[data-ov-product="' + id + '"]', '--ov-product-', colors);
 }
 checkColors(docs, ':root', '--ov-', tokens.colors);
 checkColors(docs, '[data-ov-contrast="high"]', '--ov-', tokens.highContrast);
-for (const [selector, palette] of [[':root', tokens.colors], ['.contrast', tokens.highContrast]]) {
+for (const [selector, palette] of [
+  [':root', tokens.colors],
+  ['.contrast', tokens.highContrast],
+]) {
   const { ink, body, action, soft, line } = palette;
   checkColors(app, selector, '--', { ink, body, blue: action, soft, line });
 }

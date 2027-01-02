@@ -25,11 +25,13 @@ async function layout(page) {
 async function checkExamples(page, activate, { ui, messages, locale }) {
   const portuguese = locale === 'pt-BR';
   const personal = portuguese ? 'Eu te amo.' : 'I love you.';
-  const cards = await page.locator('main .product').evaluateAll(nodes => nodes.map(node => ({
-    id: node.dataset.product,
-    name: node.querySelector('.prod-name').textContent,
-    caption: node.querySelector('.prod-copy').textContent
-  })));
+  const cards = await page.locator('main .product').evaluateAll((nodes) =>
+    nodes.map((node) => ({
+      id: node.dataset.product,
+      name: node.querySelector('.prod-name').textContent,
+      caption: node.querySelector('.prod-copy').textContent,
+    }))
+  );
   const examples = new Set();
   for (const { id, name, caption } of cards) {
     await activate('main [data-product="' + id + '"]');
@@ -48,7 +50,7 @@ async function checkExamples(page, activate, { ui, messages, locale }) {
       const situation = await page.innerText('#catalog .prod-copy strong');
       assert.match(situation, portuguese ? /pela fala/ : /through speech/);
       assert.match(caption.slice(situation.length), portuguese ? /imagens e palavras/ : /pictures and words/);
-      assert.ok(!Object.values(messages).some(message => message.text === personal));
+      assert.ok(!Object.values(messages).some((message) => message.text === personal));
     } else if (name === 'OpenVez Voice') {
       // The short caption and the dialog must both explain why preserving a voice matters.
       assert.match(caption, portuguese ? /perdendo a voz/ : /Grandpa.*his voice fades/);
@@ -61,10 +63,18 @@ async function checkExamples(page, activate, { ui, messages, locale }) {
 
   await activate('#poster');
   await activate('dialog summary');
-  const captions = await page.locator('dialog dl').first().locator('dt').evaluateAll(terms =>
-    Object.fromEntries(terms.map(term => [term.textContent, term.nextElementSibling.textContent])));
+  const captions = await page
+    .locator('dialog dl')
+    .first()
+    .locator('dt')
+    .evaluateAll((terms) =>
+      Object.fromEntries(terms.map((term) => [term.textContent, term.nextElementSibling.textContent]))
+    );
   // Talk has a shorter print caption with the same example of a personal card.
-  assert.deepEqual(Object.keys(captions), cards.map(card => card.name));
+  assert.deepEqual(
+    Object.keys(captions),
+    cards.map((card) => card.name)
+  );
   assert.ok(captions['OpenVez Talk'].includes(personal.slice(0, -1)));
   for (const card of cards) {
     if (card.name !== 'OpenVez Talk') assert.equal(captions[card.name], card.caption);
@@ -75,7 +85,7 @@ async function checkExamples(page, activate, { ui, messages, locale }) {
 
 async function portalChecks(page, catalog, tap) {
   const { messages, ui } = catalog;
-  const activate = selector => tap ? page.tap(selector) : page.press(selector, 'Enter');
+  const activate = (selector) => (tap ? page.tap(selector) : page.press(selector, 'Enter'));
   const demo = '.hero [data-demo]';
   const photo = 'dialog [data-choice="photos"]';
   const message = async (status, text) => {
@@ -86,37 +96,48 @@ async function portalChecks(page, catalog, tap) {
   };
   assert.equal(await page.locator('.hero a, .hero button').count(), 2);
   assert.equal(await page.locator('.hero [data-choice], .hero h2').count(), 0);
-  const notice = catalog.locale === 'pt-BR'
-    ? 'Protótipo no navegador. Sem cadastro ou instalação.'
-    : 'Browser prototype. No sign-up or installation needed.';
+  const notice =
+    catalog.locale === 'pt-BR'
+      ? 'Protótipo no navegador. Sem cadastro ou instalação.'
+      : 'Browser prototype. No sign-up or installation needed.';
   const intro = await page.innerText('.hero');
-  assert.equal(await page.getAttribute('meta[name=description]', 'content'),
-    await page.innerText('.hero [data-i=intro]'));
+  assert.equal(
+    await page.getAttribute('meta[name=description]', 'content'),
+    await page.innerText('.hero [data-i=intro]')
+  );
   assert.ok(intro.includes('OpenVez') && !intro.includes('Talk'));
   assert.ok(!intro.includes(ui.choose) && !intro.includes(notice));
   const portuguese = catalog.locale === 'pt-BR';
   assert.equal(await page.innerText('.hero a'), portuguese ? 'Conhecer o OpenVez' : 'Explore OpenVez');
-  assert.equal(await page.innerText('#product-title span'), portuguese ? 'O que já é possível' : 'What’s possible today');
+  assert.equal(
+    await page.innerText('#product-title span'),
+    portuguese ? 'O que já é possível' : 'What’s possible today'
+  );
   assert.equal(await page.getAttribute('.hero a', 'href'), '#products');
   assert.equal(await page.getAttribute('.featured #open-talk', 'href'), './talk/');
   assert.equal(await page.innerText('#catalog .availability'), notice);
   await activate('.hero a');
   await page.waitForURL('**/#products');
-  assert.ok(await page.locator('#product-title').evaluate(el => {
-    const bounds = el.getBoundingClientRect();
-    return bounds.top >= 0 && bounds.bottom <= innerHeight;
-  }));
+  assert.ok(
+    await page.locator('#product-title').evaluate((el) => {
+      const bounds = el.getBoundingClientRect();
+      return bounds.top >= 0 && bounds.bottom <= innerHeight;
+    })
+  );
   await layout(page);
-  const groups = await page.locator('#groups section').evaluateAll(sections =>
-    sections.map(s => Array.from(s.querySelectorAll('.prod-name span'), el => el.textContent)));
+  const groups = await page
+    .locator('#groups section')
+    .evaluateAll((sections) =>
+      sections.map((s) => Array.from(s.querySelectorAll('.prod-name span'), (el) => el.textContent))
+    );
   assert.deepEqual(groups, [['Voice', 'Listen'], ['Learn', 'Focus'], ['Sight'], ['Memory', 'Care']]);
   assert.equal(await page.innerText('#catalog .prod-name'), 'OpenVez Talk');
-  const names = ['Talk', ...groups.flat()].map(name => 'OpenVez ' + name);
+  const names = ['Talk', ...groups.flat()].map((name) => 'OpenVez ' + name);
   assert.deepEqual(await page.locator('main .product[aria-haspopup="dialog"] .prod-name').allTextContents(), names);
   assert.deepEqual(await page.locator('#product-menu button').allTextContents(), names);
-  assert.deepEqual(await page.locator('.contribute a').evaluateAll(links => links.map(a => a.href)), [
+  assert.deepEqual(await page.locator('.contribute a').evaluateAll((links) => links.map((a) => a.href)), [
     'https://github.com/cristiano-andrade/openvez',
-    'https://github.com/cristiano-andrade/openvez/blob/main/docs/architecture/README.md'
+    'https://github.com/cristiano-andrade/openvez/blob/main/docs/architecture/README.md',
   ]);
   assert.doesNotMatch(await page.textContent('main'), /\bcore\b/i);
   await checkExamples(page, activate, catalog);
@@ -130,8 +151,10 @@ async function portalChecks(page, catalog, tap) {
   }
   await activate(demo);
   assert.equal(await page.innerText('#modal-title'), ui.choose);
-  assert.deepEqual(await page.locator('dialog [data-choice]').allInnerTexts(),
-    ['photos', 'water', 'more_time', 'music', 'rest', 'something_else'].map(id => messages[id].label));
+  assert.deepEqual(
+    await page.locator('dialog [data-choice]').allInnerTexts(),
+    ['photos', 'water', 'more_time', 'music', 'rest', 'something_else'].map((id) => messages[id].label)
+  );
   await layout(page);
   await activate('dialog [data-choice="more_time"]');
   await message(ui.paused, messages.more_time.text);
@@ -173,16 +196,28 @@ async function checkFirstTurn(browser, portal, catalog, width) {
   const { locale, messages, ui } = catalog;
   const mobile = width < 600;
   const context = await browser.newContext({
-    locale: other.locale, hasTouch: mobile, isMobile: mobile, viewport: { width, height: 844 }
+    locale: other.locale,
+    hasTouch: mobile,
+    isMobile: mobile,
+    viewport: { width, height: 844 },
   });
   context.setDefaultTimeout(12000);
   const errors = [];
-  context.on('request', r => { if (!r.url().startsWith(portal)) errors.push(r.resourceType()); });
-  context.on('page', page => page.on('pageerror', e => errors.push(e.name)));
+  context.on('request', (r) => {
+    if (!r.url().startsWith(portal)) errors.push(r.resourceType());
+  });
+  context.on('page', (page) => page.on('pageerror', (e) => errors.push(e.name)));
   await context.addInitScript(() => {
     Object.defineProperty(window, 'speechSynthesis', {
-      value: { getVoices: () => [{ localService: false, lang: 'pt-BR' }, { localService: false, lang: 'en' }],
-        speak() { window.spoke = true; } }
+      value: {
+        getVoices: () => [
+          { localService: false, lang: 'pt-BR' },
+          { localService: false, lang: 'en' },
+        ],
+        speak() {
+          window.spoke = true;
+        },
+      },
     });
     window.SpeechSynthesisUtterance = class {};
   });
@@ -219,11 +254,13 @@ async function checkFirstTurn(browser, portal, catalog, width) {
     const display = async (language, pixels, enabled) => {
       await page.locator('html[lang="' + language + '"] #choice-photos').waitFor();
       assert.equal(await page.inputValue('#language'), language);
-      assert.deepEqual(await page.evaluate(() => {
-        const root = document.documentElement;
-        return [getComputedStyle(root).fontSize, root.dataset.ovContrast,
-          root.hasAttribute('data-reduce-motion')];
-      }), [pixels + 'px', enabled ? 'high' : 'normal', enabled]);
+      assert.deepEqual(
+        await page.evaluate(() => {
+          const root = document.documentElement;
+          return [getComputedStyle(root).fontSize, root.dataset.ovContrast, root.hasAttribute('data-reduce-motion')];
+        }),
+        [pixels + 'px', enabled ? 'high' : 'normal', enabled]
+      );
       await layout(page);
     };
     await page.getByText(ui.offline_ready).waitFor();
@@ -250,7 +287,7 @@ async function checkFirstTurn(browser, portal, catalog, width) {
     await display(locale, 16 + 2 * steps, true);
     await page.click('#settings');
 
-    const choose = selector => mobile ? page.tap(selector) : page.press(selector, 'Space');
+    const choose = (selector) => (mobile ? page.tap(selector) : page.press(selector, 'Space'));
     await choose('#choice-photos');
     await choose('#choice-more_time');
     assert.equal(await page.innerText('#sentence'), messages.more_time.text);

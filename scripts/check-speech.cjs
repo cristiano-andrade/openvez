@@ -8,16 +8,18 @@ function fakeSpeech() {
   const synth = new EventTarget();
   Object.defineProperty(window, 'speechSynthesis', { value: synth });
   window.SpeechSynthesisUtterance = class {
-    constructor(text) { this.text = text; }
+    constructor(text) {
+      this.text = text;
+    }
   };
-  synth.voices = [
-    { lang: 'en', localService: false }, { lang: 'pt-BR' }, { lang: 'es', localService: true }
-  ];
+  synth.voices = [{ lang: 'en', localService: false }, { lang: 'pt-BR' }, { lang: 'es', localService: true }];
   synth.getVoices = () => synth.voices;
   synth.calls = [];
   synth.cancels = 0;
-  synth.speak = utterance => synth.calls.push(utterance);
-  synth.cancel = () => { synth.cancels++; };
+  synth.speak = (utterance) => synth.calls.push(utterance);
+  synth.cancel = () => {
+    synth.cancels++;
+  };
 }
 
 module.exports = async function checkSpeech(browser, loadApp) {
@@ -26,7 +28,7 @@ module.exports = async function checkSpeech(browser, loadApp) {
     const other = catalog === pt ? en : pt;
     const page = await browser.newPage({ locale });
     const errors = [];
-    page.on('pageerror', error => errors.push(error.name));
+    page.on('pageerror', (error) => errors.push(error.name));
     await page.addInitScript(fakeSpeech);
     await loadApp(page);
     page.on('request', () => errors.push('network'));
@@ -41,11 +43,11 @@ module.exports = async function checkSpeech(browser, loadApp) {
     await confirm();
     assert.ok(await audio.isDisabled());
     assert.equal(await page.innerText('#unavailable'), ui.audio_unavailable);
-    const addVoices = () => page.evaluate(() => {
-      speechSynthesis.voices.push(
-        { lang: 'en-GB', localService: true }, { lang: 'pt-BR', localService: true });
-      speechSynthesis.dispatchEvent(new Event('voiceschanged'));
-    });
+    const addVoices = () =>
+      page.evaluate(() => {
+        speechSynthesis.voices.push({ lang: 'en-GB', localService: true }, { lang: 'pt-BR', localService: true });
+        speechSynthesis.dispatchEvent(new Event('voiceschanged'));
+      });
     await addVoices();
     assert.ok(await audio.isEnabled());
     // Play still exists after Resume, but can no longer take focus without a voice.
@@ -66,10 +68,13 @@ module.exports = async function checkSpeech(browser, loadApp) {
     await page.keyboard.press('Tab');
     await page.keyboard.press('Space');
     assert.equal(await audio.innerText(), ui.stop);
-    assert.deepEqual(await page.evaluate(() => {
-      const [utterance] = speechSynthesis.calls;
-      return [utterance.voice.localService, utterance.lang, utterance.text];
-    }), [true, catalog === en ? 'en-GB' : 'pt-BR', messages.water.text]);
+    assert.deepEqual(
+      await page.evaluate(() => {
+        const [utterance] = speechSynthesis.calls;
+        return [utterance.voice.localService, utterance.lang, utterance.text];
+      }),
+      [true, catalog === en ? 'en-GB' : 'pt-BR', messages.water.text]
+    );
     await page.keyboard.press('Enter');
     assert.equal(await audio.innerText(), ui.play);
     assert.deepEqual(await counts(), [1, 1]);
@@ -139,12 +144,14 @@ module.exports = async function checkSpeech(browser, loadApp) {
     await page.click('#confirm');
     assert.equal(await page.getAttribute('#sentence', 'lang'), locale);
     assert.equal((await counts())[0], 9);
-    await page.evaluate(tag => {
-      speechSynthesis.voices = speechSynthesis.voices.filter(v => !v.lang.startsWith(tag));
+    await page.evaluate((tag) => {
+      speechSynthesis.voices = speechSynthesis.voices.filter((v) => !v.lang.startsWith(tag));
       speechSynthesis.dispatchEvent(new Event('voiceschanged'));
     }, locale);
     assert.ok(await audio.isDisabled(), 'Only the interface language has a local voice');
-    await page.evaluate(() => { speechSynthesis.voices = []; });
+    await page.evaluate(() => {
+      speechSynthesis.voices = [];
+    });
     await addVoices();
     await audio.click();
     assert.equal(await page.evaluate(() => speechSynthesis.calls.at(-1).lang), locale === 'en' ? 'en-GB' : 'pt-BR');
@@ -152,7 +159,9 @@ module.exports = async function checkSpeech(browser, loadApp) {
     await page.selectOption('#language', locale);
 
     await page.evaluate(() => {
-      speechSynthesis.speak = () => { throw new DOMException('Playback failed'); };
+      speechSynthesis.speak = () => {
+        throw new DOMException('Playback failed');
+      };
       speechSynthesis.dispatchEvent(new Event('voiceschanged'));
     });
     await confirm();

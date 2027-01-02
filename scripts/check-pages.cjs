@@ -15,12 +15,22 @@ const checkFirstTurn = require('./check-first-turn.cjs');
 
 const root = process.argv[2];
 const types = {
-  '.html': 'text/html', '.js': 'application/javascript', '.wasm': 'application/wasm',
-  '.css': 'text/css', '.svg': 'image/svg+xml', '.ttf': 'font/ttf', '.webp': 'image/webp',
-  '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.txt': 'text/plain'
+  '.html': 'text/html',
+  '.js': 'application/javascript',
+  '.wasm': 'application/wasm',
+  '.css': 'text/css',
+  '.svg': 'image/svg+xml',
+  '.ttf': 'font/ttf',
+  '.webp': 'image/webp',
+  '.webmanifest': 'application/manifest+json',
+  '.png': 'image/png',
+  '.txt': 'text/plain',
 };
-const files = new Map(readdirSync(root, { recursive: true }).filter(path => types[extname(path)])
-  .map(path => ['/openvez/' + path, readFileSync(join(root, path))]));
+const files = new Map(
+  readdirSync(root, { recursive: true })
+    .filter((path) => types[extname(path)])
+    .map((path) => ['/openvez/' + path, readFileSync(join(root, path))])
+);
 assert.equal(readFileSync(join(root, '.nojekyll')).length, 0);
 assert.ok(!files.has('/openvez/sw.js'));
 const index = '/openvez/talk/index.html';
@@ -28,14 +38,18 @@ const worker = '/openvez/talk/sw.js';
 const html = files.get(index).toString();
 const script = files.get(worker).toString();
 const revision = html.match(/data-ov-revision="([a-f0-9]{12,64})"/)[1];
-const hash = data => createHash('sha256').update(data).digest('base64');
+const hash = (data) => createHash('sha256').update(data).digest('base64');
 
 // Stand in for a second complete deployment without modifying the staged files.
 function deploy(id) {
   const next = html.replace(`data-ov-revision="${revision}"`, `data-ov-revision="${id}"`);
   files.set(index, next);
-  files.set(worker, id === revision ? script : script.replace(hash(html), hash(next))
-    .replace(/^const release = .*?;/, `const release = "${hash(next)}";`));
+  files.set(
+    worker,
+    id === revision
+      ? script
+      : script.replace(hash(html), hash(next)).replace(/^const release = .*?;/, `const release = "${hash(next)}";`)
+  );
 }
 
 async function turn(page, catalog) {
@@ -48,27 +62,33 @@ async function turn(page, catalog) {
 
 async function exercise(browser, portal, catalog, blocked) {
   const scope = portal + 'talk/';
-  const context = await browser.newContext({ locale: catalog.locale,
-    viewport: { width: catalog === pt ? 390 : 1200, height: 844 } });
+  const context = await browser.newContext({
+    locale: catalog.locale,
+    viewport: { width: catalog === pt ? 390 : 1200, height: 844 },
+  });
   context.setDefaultTimeout(10000);
   const unexpected = [];
-  context.on('request', request => {
+  context.on('request', (request) => {
     if (!request.url().startsWith(portal)) unexpected.push(request.resourceType());
   });
-  context.on('page', page => {
+  context.on('page', (page) => {
     page.on('websocket', () => unexpected.push('websocket'));
-    page.on('pageerror', error => unexpected.push(error.name));
+    page.on('pageerror', (error) => unexpected.push(error.name));
   });
-  await context.addInitScript(deny => {
+  await context.addInitScript((deny) => {
     Object.defineProperty(window, 'speechSynthesis', { value: undefined });
     if (!deny) return;
-    const denied = { get() { throw new DOMException('Blocked', 'SecurityError'); } };
+    const denied = {
+      get() {
+        throw new DOMException('Blocked', 'SecurityError');
+      },
+    };
     Object.defineProperty(window, 'indexedDB', denied);
     Object.defineProperty(window, 'localStorage', denied);
     Object.defineProperty(navigator, 'serviceWorker', denied);
   }, blocked);
 
-  const board = async id => {
+  const board = async (id) => {
     const page = await context.newPage();
     await page.goto(scope);
     await page.getByText(blocked ? catalog.ui.offline_unavailable : catalog.ui.offline_ready).waitFor();
@@ -91,48 +111,60 @@ async function exercise(browser, portal, catalog, blocked) {
     await page.click('[data-locale="en"]');
   }
   const link = page.getByRole('link', { name: catalog === pt ? 'Abrir OpenVez Talk' : 'Launch OpenVez Talk' });
-  assert.equal(await link.evaluate(el => el.href), scope);
+  assert.equal(await link.evaluate((el) => el.href), scope);
   await page.click('#catalog [data-product="0"]');
-  assert.equal(await page.locator('dialog a').evaluate(el => el.href), scope);
+  assert.equal(await page.locator('dialog a').evaluate((el) => el.href), scope);
   // Both demo buttons need readable text from the first frame of the dialog.
-  assert.ok(await page.locator('dialog [data-demo]').evaluate(button => {
-    const hero = getComputedStyle(document.querySelector('.hero [data-demo]'));
-    const dialog = getComputedStyle(button);
-    return dialog.backgroundColor === hero.backgroundColor && dialog.color === hero.color;
-  }));
+  assert.ok(
+    await page.locator('dialog [data-demo]').evaluate((button) => {
+      const hero = getComputedStyle(document.querySelector('.hero [data-demo]'));
+      const dialog = getComputedStyle(button);
+      return dialog.backgroundColor === hero.backgroundColor && dialog.color === hero.color;
+    })
+  );
   await page.click('dialog [data-demo]');
   await page.locator('dialog [data-choice="music"]').waitFor();
   await page.keyboard.press('Escape');
   await page.locator('dialog').waitFor({ state: 'hidden' });
   if (!blocked) {
-    assert.deepEqual(await page.evaluate(async () => [
-      navigator.serviceWorker.controller, (await navigator.serviceWorker.getRegistrations()).map(r => r.scope)
-    ]), [null, [scope]]);
+    assert.deepEqual(
+      await page.evaluate(async () => [
+        navigator.serviceWorker.controller,
+        (await navigator.serviceWorker.getRegistrations()).map((r) => r.scope),
+      ]),
+      [null, [scope]]
+    );
     const observer = await context.newPage();
     await observer.goto(portal);
     await observer.evaluate(() => caches.open('unrelated').then(() => true));
     await link.press('Enter');
     await page.waitForURL(scope);
     await page.getByText(catalog.ui.offline_ready).waitFor();
-    const registration = await observer.evaluateHandle(url => navigator.serviceWorker.getRegistration(url), scope);
+    const registration = await observer.evaluateHandle((url) => navigator.serviceWorker.getRegistration(url), scope);
     let active = revision;
     for (const id of ['ab1234567890', revision]) {
       deploy(id);
       await turn(page, catalog);
-      await registration.evaluate(reg => reg.update().then(() => true));
-      const waiting = await observer.waitForFunction(reg => reg.waiting, registration);
+      await registration.evaluate((reg) => reg.update().then(() => true));
+      const waiting = await observer.waitForFunction((reg) => reg.waiting, registration);
       assert.equal(await page.getAttribute('html', 'data-ov-revision'), active);
       assert.equal(await page.innerText('#sentence'), catalog.messages.water.text);
       await page.close();
-      await observer.waitForFunction(w => w.state === 'activated', waiting);
+      await observer.waitForFunction((w) => w.state === 'activated', waiting);
       await context.setOffline(true);
       page = await board(id);
-      assert.ok(await page.evaluate(async scope => {
-        const names = await caches.keys();
-        const key = names.find(name => name.startsWith('openvez-talk:' + scope + ':'));
-        return names.length === 2 && names.includes('unrelated') && !!key &&
-          (await (await caches.open(key)).keys()).every(entry => entry.url.startsWith(scope));
-      }, scope));
+      assert.ok(
+        await page.evaluate(async (scope) => {
+          const names = await caches.keys();
+          const key = names.find((name) => name.startsWith('openvez-talk:' + scope + ':'));
+          return (
+            names.length === 2 &&
+            names.includes('unrelated') &&
+            !!key &&
+            (await (await caches.open(key)).keys()).every((entry) => entry.url.startsWith(scope))
+          );
+        }, scope)
+      );
       await context.setOffline(false);
       active = id;
     }
@@ -145,10 +177,29 @@ async function exercise(browser, portal, catalog, blocked) {
 
 async function main() {
   // Trust only this ephemeral loopback certificate inside the test browser.
-  const pem = execFileSync('openssl', ['req', '-x509', '-newkey', 'ec', '-pkeyopt',
-    'ec_paramgen_curve:prime256v1', '-nodes', '-subj', '/CN=localhost', '-days', '1',
-    '-addext', 'subjectAltName=IP:127.0.0.1', '-keyout', '-', '-out', '-'],
-  { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  const pem = execFileSync(
+    'openssl',
+    [
+      'req',
+      '-x509',
+      '-newkey',
+      'ec',
+      '-pkeyopt',
+      'ec_paramgen_curve:prime256v1',
+      '-nodes',
+      '-subj',
+      '/CN=localhost',
+      '-days',
+      '1',
+      '-addext',
+      'subjectAltName=IP:127.0.0.1',
+      '-keyout',
+      '-',
+      '-out',
+      '-',
+    ],
+    { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }
+  );
   const cert = pem.slice(pem.indexOf('-----BEGIN CERTIFICATE-----'));
   const pin = hash(new X509Certificate(cert).publicKey.export({ type: 'spki', format: 'der' }));
   const server = createServer({ key: pem, cert }, (req, res) => {
@@ -163,8 +214,8 @@ async function main() {
   let browser;
   try {
     browser = await chromium.launch({
-      ...process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : { channel: 'chrome' },
-      args: ['--ignore-certificate-errors-spki-list=' + pin]
+      ...(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : { channel: 'chrome' }),
+      args: ['--ignore-certificate-errors-spki-list=' + pin],
     });
     const portal = 'https://127.0.0.1:' + server.address().port + '/openvez/';
     for (const catalog of [pt, en]) {
@@ -172,11 +223,16 @@ async function main() {
       await exercise(browser, portal, catalog, true);
       for (const width of [390, 1280]) await checkFirstTurn(browser, portal, catalog, width);
     }
-    console.log('First turn, display inheritance, Pages HTTPS navigation, worker isolation, blocked storage, offline update and rollback passed.');
+    console.log(
+      'First turn, display inheritance, Pages HTTPS navigation, worker isolation, blocked storage, offline update and rollback passed.'
+    );
   } finally {
     await browser?.close();
     server.close();
   }
 }
 
-main().catch(error => { console.error(error); process.exitCode = 1; });
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

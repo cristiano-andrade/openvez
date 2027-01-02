@@ -44,7 +44,7 @@ export function connect(command) {
     if (url.protocol === 'https:') url.protocol = 'wss:';
     else if (url.protocol === 'http:' && url.hostname === '127.0.0.1') url.protocol = 'ws:';
     else return interrupted();
-    const current = socket = new WebSocket(url);
+    const current = (socket = new WebSocket(url));
     opening = setTimeout(interrupted, 10000);
     current.onopen = () => {
       if (socket === current) send(command || JSON.stringify({ op: 'resume', token }));
@@ -54,8 +54,7 @@ export function connect(command) {
       clearTimeout(opening);
       try {
         const message = JSON.parse(data);
-        if (message.op === 'lost' ||
-            (['ack', 'failed'].includes(message.op) && message.seq === pending)) {
+        if (message.op === 'lost' || (['ack', 'failed'].includes(message.op) && message.seq === pending)) {
           clearReceipt();
         }
         if (message.token) {
@@ -113,7 +112,7 @@ let camera;
 export function stopCamera() {
   if (!camera) return;
   clearTimeout(camera.timer);
-  camera.stream?.getTracks().forEach(track => track.stop());
+  camera.stream?.getTracks().forEach((track) => track.stop());
   camera.video.srcObject = null;
   camera = undefined;
 }
@@ -122,7 +121,7 @@ export function stopCamera() {
 export async function scan(decode) {
   stopCamera();
   const video = document.querySelector('#pair-camera');
-  const active = camera = { video };
+  const active = (camera = { video });
   function fail() {
     if (active !== camera) return;
     stopCamera();
@@ -130,9 +129,10 @@ export async function scan(decode) {
   }
   try {
     const stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: { ideal: 'environment' } }, audio: false
+      video: { facingMode: { ideal: 'environment' } },
+      audio: false,
     });
-    if (active !== camera) return stream.getTracks().forEach(track => track.stop());
+    if (active !== camera) return stream.getTracks().forEach((track) => track.stop());
     active.stream = stream;
     video.srcObject = stream;
     await video.play();
@@ -142,8 +142,8 @@ export async function scan(decode) {
       if (active !== camera) return;
       try {
         const scale = Math.min(1, 640 / Math.max(video.videoWidth, video.videoHeight));
-        const w = canvas.width = Math.round(video.videoWidth * scale);
-        const h = canvas.height = Math.round(video.videoHeight * scale);
+        const w = (canvas.width = Math.round(video.videoWidth * scale));
+        const h = (canvas.height = Math.round(video.videoHeight * scale));
         ctx.drawImage(video, 0, 0, w, h);
         const { data } = ctx.getImageData(0, 0, w, h);
         const gray = new Uint8Array(w * h);
@@ -155,8 +155,12 @@ export async function scan(decode) {
         } else {
           active.timer = setTimeout(read, 300);
         }
-      } catch { fail(); }
+      } catch {
+        fail();
+      }
     }
     read();
-  } catch { fail(); }
+  } catch {
+    fail();
+  }
 }

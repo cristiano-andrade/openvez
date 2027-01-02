@@ -4,9 +4,9 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { chromium } = require('playwright-core');
-const traces = JSON.parse(readFileSync(
-  process.argv[3] || join(__dirname, '../docs/architecture/examples/transitions.json'), 'utf8'
-));
+const traces = JSON.parse(
+  readFileSync(process.argv[3] || join(__dirname, '../docs/architecture/examples/transitions.json'), 'utf8')
+);
 
 const client = process.argv[2];
 const pkg = join(client, 'node_modules/@openvez/talk');
@@ -45,8 +45,11 @@ async function exercise(traces) {
     const en = talk.board('en');
     check(pt.id === traces.board && en.id === pt.id, 'Board ID mismatch');
     check(pt.locale === 'pt-BR' && en.locale === 'en', 'Unexpected locale');
-    check(pt.quickReplies.some(c => c.id === 'no' && c.label === 'Não'), 'Missing reply');
-    check(pt.cards.map(c => c.id).join() === en.cards.map(c => c.id).join(), 'Card IDs differ');
+    check(
+      pt.quickReplies.some((c) => c.id === 'no' && c.label === 'Não'),
+      'Missing reply'
+    );
+    check(pt.cards.map((c) => c.id).join() === en.cards.map((c) => c.id).join(), 'Card IDs differ');
 
     first.dispatch({ event: 'select', id: 'no' });
     first.dispatch({ event: 'select', id: 'more_time' });
@@ -96,18 +99,23 @@ async function run(browser, scenario) {
       invalid: { body: 'invalid' },
     }[scenario];
     const assets = new Map([
-      [origin, { contentType: 'text/html', body:
-        '<script type="importmap">{"imports":{"@openvez/talk":"./sdk/openvez_talk.js"}}</script>' }],
+      [
+        origin,
+        {
+          contentType: 'text/html',
+          body: '<script type="importmap">{"imports":{"@openvez/talk":"./sdk/openvez_talk.js"}}</script>',
+        },
+      ],
       [origin + 'main.js', { contentType: 'text/javascript', path: join(client, 'main.js') }],
       [origin + 'sdk/openvez_talk.js', { contentType: 'text/javascript', path: join(pkg, 'openvez_talk.js') }],
       [origin + 'sdk/openvez_talk_bg.wasm', { contentType: 'application/wasm', ...wasm }],
     ]);
     let unexpected = false;
-    await context.routeWebSocket('**/*', socket => {
+    await context.routeWebSocket('**/*', (socket) => {
       unexpected = true;
       return socket.close();
     });
-    await context.route('**/*', route => {
+    await context.route('**/*', (route) => {
       const request = route.request();
       const asset = assets.get(request.url());
       if (request.method() !== 'GET' || !asset) {
@@ -120,7 +128,10 @@ async function run(browser, scenario) {
     const page = await context.newPage();
     await page.goto(origin);
     const result = await page.evaluate(async () => {
-      if (window.speechSynthesis) window.speechSynthesis.speak = () => { window.spoke = true; };
+      if (window.speechSynthesis)
+        window.speechSynthesis.speak = () => {
+          window.spoke = true;
+        };
       try {
         await import('/main.js');
         return 'ready';
@@ -147,8 +158,9 @@ async function run(browser, scenario) {
 }
 
 async function main() {
-  const browser = await chromium.launch(process.env.CHROME_BIN ?
-    { executablePath: process.env.CHROME_BIN } : { channel: 'chrome' });
+  const browser = await chromium.launch(
+    process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : { channel: 'chrome' }
+  );
   try {
     console.log('Chromium', browser.version());
     for (const scenario of ['installed', 'missing', 'invalid']) await run(browser, scenario);
@@ -158,7 +170,7 @@ async function main() {
   }
 }
 
-main().catch(error => {
+main().catch((error) => {
   console.error(error);
   process.exitCode = 1;
 });
