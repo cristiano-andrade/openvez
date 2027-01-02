@@ -176,3 +176,85 @@ jobs:
             exit 1
           fi
           grep -F 'Unexpected state' "$RUNNER_TEMP/check.log" || { cat "$RUNNER_TEMP/check.log"; exit 1; }
+
+  text-hygiene:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      # On pull_request, HEAD is the test merge and its first parent is the base.
+      - name: Check whitespace introduced by the pull request
+        if: github.event_name == 'pull_request'
+        run: git diff --check HEAD^1 HEAD
+      - name: Check UTF-8 and invisible characters
+        run: |
+          node --test scripts/check-text.test.cjs
+          node scripts/check-text.cjs
+
+  editorconfig:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check line endings, indentation and whitespace
+        run: |
+          curl -fsSL --retry 3 https://github.com/editorconfig-checker/editorconfig-checker/releases/download/v3.4.0/ec-linux-amd64.tar.gz -o "$RUNNER_TEMP/ec.tar.gz"
+          echo "feae0baaf8d55e51fd9b6c9e04497f2fb288b40034110fb9ac83fb1bf0b6011e  $RUNNER_TEMP/ec.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/ec.tar.gz" -C "$RUNNER_TEMP" bin/ec-linux-amd64
+          "$RUNNER_TEMP/bin/ec-linux-amd64" -format github-actions
+
+  formatting:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check JavaScript, TypeScript, HTML, CSS, Markdown, JSON and YAML
+        run: |
+          npm install --prefix "$RUNNER_TEMP/format" --ignore-scripts --no-save --no-package-lock prettier@3.6.2
+          git ls-files -z -- '*.js' '*.cjs' '*.mjs' '*.ts' '*.html' '*.css' '*.md' '*.json' '*.webmanifest' '*.yml' '*.yaml' |
+            xargs -0 -r "$RUNNER_TEMP/format/node_modules/.bin/prettier" --check --
+      - name: Check Python formatting
+        run: |
+          python3 -m pip install --no-deps --target "$RUNNER_TEMP/python" ruff==0.14.6
+          git ls-files -z -- '*.py' | xargs -0 -r "$RUNNER_TEMP/python/bin/ruff" format --check --
+      - name: Check Swift formatting and lint rules
+        run: git ls-files -z -- '*.swift' | xargs -0 -r swift format lint --strict --
+      - name: Check Kotlin formatting and lint rules
+        run: |
+          curl -fsSL --retry 3 https://repo.maven.apache.org/maven2/com/pinterest/ktlint/ktlint-cli/1.7.1/ktlint-cli-1.7.1-all.jar -o "$RUNNER_TEMP/ktlint.jar"
+          echo "5f3de4ee4014137b05c72ed68eb46fe686aeb11fbdef27faf77f55d51c1b2536  $RUNNER_TEMP/ktlint.jar" | sha256sum -c -
+          git ls-files -z -- '*.kt' '*.kts' | xargs -0 -r java -jar "$RUNNER_TEMP/ktlint.jar" --
+      - name: Check Ruby layout and lint rules
+        run: |
+          export GEM_HOME="$RUNNER_TEMP/ruby"
+          gem install --no-document --bindir "$GEM_HOME/bin" rubocop -v 1.75.8
+          git ls-files -z -- '*.rb' | xargs -0 -r "$GEM_HOME/bin/rubocop" --only Layout,Lint --
+
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Lint JavaScript and TypeScript
+        run: |
+          npm install --prefix "$RUNNER_TEMP/lint" --ignore-scripts --no-save --no-package-lock oxlint@1.30.0
+          git ls-files -z -- '*.js' '*.cjs' '*.mjs' '*.ts' | xargs -0 -r "$RUNNER_TEMP/lint/node_modules/.bin/oxlint" --deny-warnings --
+      - name: Lint Python
+        run: |
+          python3 -m pip install --no-deps --target "$RUNNER_TEMP/python" ruff==0.14.6
+          git ls-files -z -- '*.py' | xargs -0 -r "$RUNNER_TEMP/python/bin/ruff" check --

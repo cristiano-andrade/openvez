@@ -44,6 +44,7 @@ def replay(session, step)
   else
     raise "Expected rejection" if step.key?("error")
     raise "Snapshot differs" unless update.state == session.state
+
     speech = update.local_speech_id
     effect = "request_local_speech:" + speech if speech
     raise "Unexpected speech outcome" unless effect == step["effect"]
@@ -57,6 +58,7 @@ def check_isolation(talk)
   paused = first.dispatch(Action::SELECT.new(id: "more_time")).state
   other = talk.start_session
   raise "Shared selection" unless other.state.phase.choosing?
+
   other.dispatch(Action::SELECT.new(id: "water"))
   other.dispatch(Action::RESET.new)
   ["", " água", "water\u2003"].each do |key|
@@ -85,11 +87,13 @@ traces.fetch("cases").each do |conversation|
   session = talk.start_session
   raise "Unexpected initial state" unless describe(session.state) == traces.fetch("initial")
   raise "Empty conversation" if conversation.fetch("steps").empty?
+
   conversation.fetch("steps").each do |step|
     replay(session, step)
     count += 1
   end
 end
 raise "Empty fixture" if count.zero?
+
 check_isolation(talk)
 puts "Experimental Ruby passed #{traces['cases'].size} conversations, #{count} steps and session checks."

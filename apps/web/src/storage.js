@@ -21,7 +21,7 @@ function open(database, store, create) {
       }
       request.result.createObjectStore(store, { autoIncrement: store === revisions });
     };
-    request.onerror = event => {
+    request.onerror = (event) => {
       event.preventDefault();
       reject(request.error);
     };
@@ -48,29 +48,64 @@ async function access(mode, create, operation) {
   }
 }
 
-function valid(value) {
-  return value != null && Object.getPrototypeOf(value) === Object.prototype &&
-    Object.keys(value).length === 4 &&
-    ['locale', 'largeText', 'highContrast', 'reduceMotion'].every(k => Object.hasOwn(value, k)) &&
-    (value.locale === 'pt-BR' || value.locale === 'en') &&
-    typeof value.largeText === 'boolean' &&
-    typeof value.highContrast === 'boolean' &&
-    typeof value.reduceMotion === 'boolean';
+// The portal and Talk share an origin only in the combined Pages build.
+// Read display keys individually. Never import a turn or write on first use.
+export function portalSettings() {
+  const defaults = { locale: '', textLevel: 0, highContrast: false, reduceMotion: false };
+  if (!document.documentElement.hasAttribute('data-ov-portal')) return defaults;
+  try {
+    const language = localStorage.getItem('ov-lang');
+    const level = localStorage.getItem('ov-level');
+    return {
+      locale: language === 'pt' ? 'pt-BR' : language === 'en' ? 'en' : '',
+      textLevel: /^[0-8]$/.test(level) ? Number(level) : 0,
+      highContrast: localStorage.getItem('ov-contrast') === '1',
+      reduceMotion: localStorage.getItem('ov-quiet') === '1',
+    };
+  } catch {
+    return defaults;
+  }
+}
+
+function decode(value) {
+  if (
+    value == null ||
+    Object.getPrototypeOf(value) !== Object.prototype ||
+    Object.keys(value).length !== 4 ||
+    !['locale', 'highContrast', 'reduceMotion'].every((k) => Object.hasOwn(value, k)) ||
+    !['pt-BR', 'en'].includes(value.locale) ||
+    typeof value.highContrast !== 'boolean' ||
+    typeof value.reduceMotion !== 'boolean'
+  )
+    return;
+
+  // Existing installations store a 100% / 200% toggle. Intermediate sizes
+  // use the portal's 12.5 percentage point steps instead of rounding up.
+  if (Object.hasOwn(value, 'largeText') && typeof value.largeText === 'boolean') {
+    return { ...value, textLevel: value.largeText ? 8 : 0 };
+  }
+  if (
+    Object.hasOwn(value, 'textLevel') &&
+    Number.isInteger(value.textLevel) &&
+    value.textLevel > 0 &&
+    value.textLevel < 8
+  )
+    return value;
 }
 
 export async function loadSettings() {
-  const value = await access('readonly', false, settings => settings.get(key));
-  if (valid(value)) return value;
+  return decode(await access('readonly', false, (settings) => settings.get(key)));
 }
 
-export async function saveSettings(locale, largeText, highContrast, reduceMotion) {
-  const value = { locale, largeText, highContrast, reduceMotion };
-  if (!valid(value)) throw new TypeError('Invalid display settings');
-  await access('readwrite', true, settings => settings.put(value, key));
+export async function saveSettings(locale, textLevel, highContrast, reduceMotion) {
+  const size = textLevel === 0 || textLevel === 8 ? { largeText: textLevel === 8 } : { textLevel };
+  const value = { locale, ...size, highContrast, reduceMotion };
+  if (!decode(value)) throw new TypeError('Invalid display settings');
+  await access('readwrite', true, (settings) => settings.put(value, key));
 }
 
 export async function clearSettings() {
-  await access('readwrite', false, settings => settings.delete(key));
+  await access('readwrite', false, (settings) => settings.delete(key));
 }
 
 // Keep board data and display preferences in independent databases.
@@ -95,7 +130,7 @@ export async function loadBoard() {
         if (!values.length || (values.length === 1 && values[0] === null)) {
           return resolve({ revision });
         }
-        const documentAt = i => typeof values.at(i) === 'string' ? values.at(i) : '';
+        const documentAt = (i) => (typeof values.at(i) === 'string' ? values.at(i) : '');
         resolve({ revision, latest: documentAt(-1), previous: documentAt(-2) });
       };
     });

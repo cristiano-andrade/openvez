@@ -12,7 +12,7 @@ export function example(locale) {
     session.dispatch({ event: 'select', id: 'water' });
     const { state } = session.dispatch({ event: 'confirm' });
     if (state.phase === 'showing') {
-      return board.cards.find(card => card.id === state.id)?.text;
+      return board.cards.find((card) => card.id === state.id)?.text;
     }
   } finally {
     session.free();

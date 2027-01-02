@@ -14,14 +14,14 @@ Mira owns workspace Harbor and board B17. Only she can grant or revoke access to
 
 Resolve the board and workspace from trusted records. For every request, require an active identity, workspace membership and permission for this board and operation. Deny on uncertainty. Recheck access and revision in the write transaction.
 
-| Walkthrough for B17 | Read | Replace |
-| --- | --- | --- |
-| Mira, owner | Layout and strong `ETag` | Allow with current `If-Match` |
-| Jo, editor | Layout and tag | Same condition as Mira |
-| Lee, reader | Layout and tag | Deny even with current tag |
-| Harbor member granted only B18 | Hide B17 | Hide B17 |
-| Owner in another workspace | Hide B17 | Hide B17 |
-| Lee after revocation | Deny next request | Deny even with old credentials |
+| Walkthrough for B17            | Read                     | Replace                        |
+| ------------------------------ | ------------------------ | ------------------------------ |
+| Mira, owner                    | Layout and strong `ETag` | Allow with current `If-Match`  |
+| Jo, editor                     | Layout and tag           | Same condition as Mira         |
+| Lee, reader                    | Layout and tag           | Deny even with current tag     |
+| Harbor member granted only B18 | Hide B17                 | Hide B17                       |
+| Owner in another workspace     | Hide B17                 | Hide B17                       |
+| Lee after revocation           | Deny next request        | Deny even with old credentials |
 
 Denials reveal no layout or tag and change nothing.
 

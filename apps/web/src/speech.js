@@ -8,10 +8,13 @@ function localVoice(requested) {
   try {
     if (typeof window.SpeechSynthesisUtterance !== 'function') return;
     const language = requested.toLowerCase();
-    const voices = window.speechSynthesis.getVoices().filter(voice =>
-      voice.localService === true && typeof voice.lang === 'string');
-    return voices.find(voice => voice.lang.toLowerCase() === language) ||
-      voices.find(voice => voice.lang.toLowerCase().split('-')[0] === language.split('-')[0]);
+    const voices = window.speechSynthesis
+      .getVoices()
+      .filter((voice) => voice.localService === true && typeof voice.lang === 'string');
+    return (
+      voices.find((voice) => voice.lang.toLowerCase() === language) ||
+      voices.find((voice) => voice.lang.toLowerCase().split('-')[0] === language.split('-')[0])
+    );
   } catch {
     return undefined;
   }
@@ -19,8 +22,7 @@ function localVoice(requested) {
 
 // A personal phrase may fall back to a different language than the controls.
 export function refresh(failed) {
-  report(failed !== 'en' && !!localVoice('en'),
-    failed !== 'pt-BR' && !!localVoice('pt-BR'), !!active);
+  report(failed !== 'en' && !!localVoice('en'), failed !== 'pt-BR' && !!localVoice('pt-BR'), !!active);
 }
 
 export function watchSpeech(callback) {

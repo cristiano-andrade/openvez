@@ -118,8 +118,17 @@
 }
 
 @media (forced-colors: active) {
-  .talk-control[aria-pressed="true"] { border-style: double; border-width: 4px; }
-  .talk-card[aria-pressed="true"]::after { background: Canvas; }
-  .talk-card[aria-pressed="true"]::before { border-color: CanvasText; }
-  .talk-control:disabled { color: GrayText; }
+  .talk-control[aria-pressed="true"] {
+    border-style: double;
+    border-width: 4px;
+  }
+  .talk-card[aria-pressed="true"]::after {
+    background: Canvas;
+  }
+  .talk-card[aria-pressed="true"]::before {
+    border-color: CanvasText;
+  }
+  .talk-control:disabled {
+    color: GrayText;
+  }
 }

@@ -1,9 +1,8 @@
-use super::{Library, Review, focus, focus_later};
-use crate::symbol;
+use super::{Content, Library, Review, focus, focus_later, visual};
 use leptos::prelude::*;
 use openvez_core::editable::{EditableBoard, Label};
 use openvez_talk::editor::{Action, LayoutChange};
-use std::{num::NonZeroU32, sync::Arc};
+use std::num::NonZeroU32;
 
 #[derive(Clone)]
 pub(super) enum Mode {
@@ -37,12 +36,14 @@ impl Library {
         let Mode::Editing(change) = self.mode.get_untracked() else {
             return;
         };
+        let saved = self.saved.get_untracked();
         let candidate = self
             .board
             .talk
-            .with_value(|talk| change.preview(talk, self.saved.get_untracked().as_deref()));
+            .with_value(|talk| change.preview(talk, saved.as_deref()))
+            .and_then(|board| Content::updated(board, saved.as_ref(), None));
         match candidate {
-            Some(board) => self.review(Review::Change(Arc::new(board))),
+            Some(board) => self.review(Review::Change(board)),
             None => self.notice.set(Some(match change {
                 LayoutChange::Remove { .. } => "pick_category",
                 _ => "category_invalid",
@@ -127,7 +128,7 @@ pub(super) fn card_category(library: Library) -> impl IntoView {
     }
 }
 
-fn groups(library: Library, content: &EditableBoard, editing: bool) -> impl IntoView + use<> {
+fn groups(library: Library, content: &Content, editing: bool) -> impl IntoView + use<> {
     let board = library.board;
     let locale = board.locale.get();
     content.categories().iter().enumerate().map(|(index, category)| {
@@ -141,7 +142,7 @@ fn groups(library: Library, content: &EditableBoard, editing: bool) -> impl Into
             let id = card.id;
             view! {
                 <li>
-                    {symbol(&card.icon)}
+                    {visual(&card.icon, content.picture(card.id))}
                     <strong lang=phrase.locale.clone()>{phrase.label.clone()}</strong>
                     {editing.then(|| view! {
                         <div class="card-actions">

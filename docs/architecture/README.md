@@ -6,9 +6,9 @@ The [Rust workspace](../../Cargo.toml) shares board data across clients. The [po
 
 This decision applies across OpenVez products. Talk and its [local clients](sdks.md) work offline. The self-hosted board API is optional. Managed Cloud services are planned. Contributors can build, test and run the public project without private repository access, Cloud credentials or a subscription.
 
-| Repository | Scope |
-| --- | --- |
-| `openvez` (public) | Rust core, product logic, accessible clients, offline operation, local integrations, SDKs, versioned contracts, examples and the optional self-hosted board service. |
+| Repository                | Scope                                                                                                                                                                               |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `openvez` (public)        | Rust core, product logic, accessible clients, offline operation, local integrations, SDKs, versioned contracts, examples and the optional self-hosted board service.                |
 | `openvez-cloud` (private) | Managed hosting, account and organization management, tenant isolation, subscriptions, billing, opt-in board synchronization and backup, AWS deployment and operational monitoring. |
 
 The public code and documentation remain under [Apache 2.0](../../LICENSE). Others may offer commercial services using that code under the license terms. The [brand exclusions](../../README.md#license) still apply. The private implementation and commercial service terms are maintained separately.
@@ -27,13 +27,15 @@ For example, changing how a board is validated belongs in Core. Enforcing an org
 
 ## Components
 
-| Component | Responsibility |
-| --- | --- |
-| [`openvez-core`](../../crates/openvez-core/src/lib.rs) | Validate IDs and board definitions. Enforce roles and track consent and receipts in a paired session. |
-| [`openvez-talk`](../../products/talk/src/lib.rs) | Load My Turn, resolve icons and translations, and apply conversation events. |
-| [`openvez-web`](../../apps/web/README.md) | Render the Talk state with Leptos and WebAssembly. Handle language and focus in the browser. Build with Trunk. |
+| Component                                                   | Responsibility                                                                                                                                      |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`openvez-core`](../../crates/openvez-core/src/lib.rs)      | Validate IDs and board definitions. Enforce roles and track consent and receipts in a paired session.                                               |
+| [`openvez-talk`](../../products/talk/src/lib.rs)            | Load My Turn, resolve icons and translations, and apply conversation events.                                                                        |
+| [`openvez-web`](../../apps/web/README.md)                   | Render the Talk state with Leptos and WebAssembly. Handle language and focus in the browser. Build with Trunk.                                      |
 | [`openvez-session-host`](../../apps/session-host/README.md) | Serve two clients and relay authorized events in memory. [Add a product](../../apps/session-host/README.md#add-a-product) with its own permissions. |
-| [`openvez-board-api`](../../apps/board-api/README.md) | Authorize reads and conditional changes to card order in PostgreSQL. |
+| [`openvez-board-api`](../../apps/board-api/README.md)       | Authorize reads and conditional changes to card order in PostgreSQL.                                                                                |
+
+OpenVez Core is the shared Rust library. Its [illustration](../brand/assets/core.webp) and design tokens are retained for developers. A broader accessible control library is a proposal. For example, keyboard support could let a student turn the pages of a story while reading it aloud to the class.
 
 Keep core and Talk independent of the browser, clocks, network and storage. See [why we share Rust code](decisions/0001-rust-workspace.md) and [what stays on the device](decisions/0002-local-first.md).
 
@@ -70,16 +72,16 @@ Start with `State::default()`. Pass the current state and one event to [`talk.tr
 
 Give each choice one focus stop. Keep the bundled board available if a replacement fails validation. Prefer the person's explicit language, then a supported browser language. `talk.catalog(None)` uses the board default (`pt-BR`). A language change keeps the selected ID, updates the document language and stops audio.
 
-| Action | Result |
-| --- | --- |
-| Choose a message | Preview its sentence in `reviewing`. A new choice replaces the previous one. |
-| Confirm | Move a preview to `showing`. Keep correction available. |
-| Correct | Clear a preview or confirmed message and return to `choosing`. Restore focus to the original card when possible. **No** is a message. **That’s not it** corrects a choice. |
-| Reset | Clear the turn from any state, including a pause. Restore focus to the original card when possible. |
-| Ask for more time | Pause without a timer. Preserve the previous phase and focus. Repeated requests keep the same pause. Confirm, Correct and Play are unavailable until the person resumes or starts a new choice. |
-| Resume | Restore the saved phase and focus. A different choice during a pause starts a new preview instead. |
-| Play | Request speech once for a confirmed message outside a pause. Use a matching voice only when the browser identifies it as local. Keep text visible on failure. |
-| Unknown ID or invalid event | Return `unknown_message` or `invalid_transition`. Keep the state and request no speech. |
+| Action                      | Result                                                                                                                                                                                          |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Choose a message            | Preview its sentence in `reviewing`. A new choice replaces the previous one.                                                                                                                    |
+| Confirm                     | Move a preview to `showing`. Keep correction available.                                                                                                                                         |
+| Correct                     | Clear a preview or confirmed message and return to `choosing`. Restore focus to the original card when possible. **No** is a message. **That’s not it** corrects a choice.                      |
+| Reset                       | Clear the turn from any state, including a pause. Restore focus to the original card when possible.                                                                                             |
+| Ask for more time           | Pause without a timer. Preserve the previous phase and focus. Repeated requests keep the same pause. Confirm, Correct and Play are unavailable until the person resumes or starts a new choice. |
+| Resume                      | Restore the saved phase and focus. A different choice during a pause starts a new preview instead.                                                                                              |
+| Play                        | Request speech once for a confirmed message outside a pause. Use a matching voice only when the browser identifies it as local. Keep text visible on failure.                                   |
+| Unknown ID or invalid event | Return `unknown_message` or `invalid_transition`. Keep the state and request no speech.                                                                                                         |
 
 Stop playback on **Stop**, any state change or a hidden page. Keep choices in memory only. Clear the session on exit and when restoring a page from browser history. Exclude choices from URLs, logs, analytics, crash reports and sync.
 
@@ -91,6 +93,7 @@ The [optional two-device exchange](decisions/0002-local-first.md#optional-exchan
 - Keep the previous release available to active sessions and on failed updates. An interrupted first visit or storage eviction may require another connected visit.
 - On explicit save, the [web adapter](../../apps/web/src/storage.js) writes one IndexedDB record for language, text size, contrast and reduced motion. Ignore malformed records. Reset removes the record. Storage failures leave the board usable in memory.
 - [Personal boards](../../apps/web/src/revisions.rs) use their own IndexedDB database. A single write transaction checks the latest key, retains the previous valid document and adds the reviewed one. Report success only after commit. A confirmed reset replaces both with a new key and a null marker so a stale tab cannot undo it. [Recovery and reset](../../apps/web/README.md#save-and-recover-a-personal-board) apply between turns.
+- [Pictures](../../apps/web/src/pictures.js) stay in the browser. Talk applies orientation and draws the pixels on a white canvas. It saves a JPEG up to 512 pixels per side and 192 KiB, without the source file name or metadata. A [local revision](../../apps/web/src/revisions/content.rs) wraps the v1 board only when it has pictures, keyed by card ID. Each revision allows 32 pictures and 4 MiB of base64 data. Discarding a revision also discards its pictures.
 - Show readable HTML if WebAssembly fails to load. The board needs no account or [optional server](sdks.md).
 
 ## Evidence for the first release

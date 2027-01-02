@@ -1,18 +1,8 @@
 {
   "project": {
     "title": "OpenVez Roadmap",
-    "statuses": [
-      "Backlog",
-      "Ready",
-      "In Progress",
-      "In Review",
-      "Done"
-    ],
-    "priorities": [
-      "P0",
-      "P1",
-      "P2"
-    ]
+    "statuses": ["Backlog", "Ready", "In Progress", "In Review", "Done"],
+    "priorities": ["P0", "P1", "P2"]
   },
   "milestones": [
     {
@@ -96,11 +86,7 @@
       "blockedBy": [],
       "priority": "P0",
       "status": "Backlog",
-      "labels": [
-        "type:maintenance",
-        "area:core",
-        "area:talk"
-      ],
+      "labels": ["type:maintenance", "area:core", "area:talk"],
       "title": "Verify the Rust foundation with a complete conversation",
       "summary": "Check that the workspace can express a choice, a correction and a pause before any browser code is required.",
       "behavior": "Use the linked child issues to collect one validation report for the integrated Rust crates. Link the canonical examples and checks.",
@@ -121,11 +107,7 @@
       "blockedBy": [],
       "priority": "P0",
       "status": "Ready",
-      "labels": [
-        "type:maintenance",
-        "area:core",
-        "area:ci"
-      ],
+      "labels": ["type:maintenance", "area:core", "area:ci"],
       "title": "Initialize the Rust workspace with a tested message identifier",
       "summary": "Give contributors a small working first pull request and a reproducible check before adding Talk.",
       "behavior": "Create a virtual Cargo workspace with resolver 3, a pinned stable Rust toolchain, edition 2024 and only crates/openvez-core. Model a locale-independent MessageId with a fallible constructor and a typed error.",
@@ -144,15 +126,10 @@
       "id": "board-contract",
       "milestone": "foundation",
       "parent": "foundation",
-      "blockedBy": [
-        "workspace"
-      ],
+      "blockedBy": ["workspace"],
       "priority": "P0",
       "status": "Backlog",
-      "labels": [
-        "type:feature",
-        "area:core"
-      ],
+      "labels": ["type:feature", "area:core"],
       "title": "Validate versioned board definitions in the shared core",
       "summary": "Make malformed configuration fail predictably before it reaches any interface.",
       "behavior": "Model the schema used by docs/architecture/examples/board.json in openvez-core. Validate board and message IDs, icon keys, locales and ordered card and quick-reply collections.",
@@ -171,16 +148,10 @@
       "id": "talk-content",
       "milestone": "foundation",
       "parent": "foundation",
-      "blockedBy": [
-        "board-contract"
-      ],
+      "blockedBy": ["board-contract"],
       "priority": "P0",
       "status": "Backlog",
-      "labels": [
-        "type:feature",
-        "area:talk",
-        "area:ux"
-      ],
+      "labels": ["type:feature", "area:talk", "area:ux"],
       "title": "Load the bilingual My Turn board from its canonical examples",
       "summary": "Give all clients the same starter content for Minha Vez and My Turn.",
       "behavior": "Add products/talk and consume the versioned board, pt-BR.json and en.json from docs/architecture/examples as one source of truth. Validate message and UI coverage before displaying the board.",
@@ -199,15 +170,10 @@
       "id": "talk-transitions",
       "milestone": "foundation",
       "parent": "foundation",
-      "blockedBy": [
-        "talk-content"
-      ],
+      "blockedBy": ["talk-content"],
       "priority": "P0",
       "status": "Backlog",
-      "labels": [
-        "type:feature",
-        "area:talk"
-      ],
+      "labels": ["type:feature", "area:talk"],
       "title": "Model choosing, correcting and pausing a message in Rust",
       "summary": "Preserve the person’s control of each turn and separate answers from interface actions.",
       "behavior": "Implement a pure transition function in products/talk. Feed it the current state and an event and return the next state, any requested effect and typed errors. Use the canonical transition examples.",
@@ -230,12 +196,7 @@
       "blockedBy": [],
       "priority": "P0",
       "status": "Backlog",
-      "labels": [
-        "type:maintenance",
-        "area:talk",
-        "area:web",
-        "accessibility"
-      ],
+      "labels": ["type:maintenance", "area:talk", "area:web", "accessibility"],
       "title": "Qualify My Turn for a conversation without a connection",
       "summary": "Provide a single place to verify the whole offline experience with the person in control.",
       "behavior": "Coordinate evidence across the child issues. Verify that the visible board, correction, quick replies, pause and optional audio still work without a network or account.",
@@ -253,17 +214,10 @@
       "id": "web-tokens",
       "milestone": "talk-offline",
       "parent": "talk-offline",
-      "blockedBy": [
-        "workspace"
-      ],
+      "blockedBy": ["workspace"],
       "priority": "P1",
       "status": "Backlog",
-      "labels": [
-        "type:feature",
-        "area:web",
-        "area:ux",
-        "accessibility"
-      ],
+      "labels": ["type:feature", "area:web", "area:ux", "accessibility"],
       "title": "Apply the brand palette to accessible board controls",
       "summary": "Give every card and control recognizable states across input methods.",
       "behavior": "Use the OpenVez guide and docs/brand/tokens.css for foregrounds, surfaces, borders and focus. Render a labeled card, quick reply and action button in a local test surface for the web client.",
@@ -282,18 +236,10 @@
       "id": "web-board",
       "milestone": "talk-offline",
       "parent": "talk-offline",
-      "blockedBy": [
-        "talk-transitions",
-        "web-tokens"
-      ],
+      "blockedBy": ["talk-transitions", "web-tokens"],
       "priority": "P0",
       "status": "Backlog",
-      "labels": [
-        "type:feature",
-        "area:web",
-        "area:talk",
-        "area:ux"
-      ],
+      "labels": ["type:feature", "area:web", "area:talk", "area:ux"],
       "title": "Render a complete turn in the Leptos browser app",
       "summary": "Let a person choose and correct a message in Brazilian Portuguese or English.",
       "behavior": "Build apps/web with Leptos CSR, Rust WebAssembly and Trunk. Render the current Talk state and dispatch Rust events through one adapter. Use semantic buttons with visible text and locally bundled symbols.",
@@ -313,16 +259,10 @@
       "id": "keyboard-access",
       "milestone": "talk-offline",
       "parent": "talk-offline",
-      "blockedBy": [
-        "web-board"
-      ],
+      "blockedBy": ["web-board"],
       "priority": "P0",
       "status": "Backlog",
-      "labels": [
-        "type:feature",
-        "area:web",
-        "accessibility"
-      ],
+      "labels": ["type:feature", "area:web", "accessibility"],
       "title": "Keep focus and announcements predictable across a turn",
       "summary": "Make selection, correction and pause usable with a keyboard, switch input or screen reader.",
       "behavior": "Define logical navigation and focus for each view. Use native controls, a localized accessible name for each action and one concise status announcement per meaningful change.",
@@ -341,16 +281,10 @@
       "id": "device-preferences",
       "milestone": "talk-offline",
       "parent": "talk-offline",
-      "blockedBy": [
-        "web-board"
-      ],
+      "blockedBy": ["web-board"],
       "priority": "P1",
       "status": "Backlog",
-      "labels": [
-        "type:feature",
-        "area:web",
-        "accessibility"
-      ],
+      "labels": ["type:feature", "area:web", "accessibility"],
       "title": "Keep optional language and accessibility settings on this device",
       "summary": "Remember useful display choices while keeping conversations out of durable storage.",
       "behavior": "Offer optional local persistence of the chosen locale and supported accessibility preferences through a versioned IndexedDB adapter. Provide a clear reset for saved settings and an in-memory fallback.",
@@ -369,15 +303,10 @@
       "id": "offline-cache",
       "milestone": "talk-offline",
       "parent": "talk-offline",
-      "blockedBy": [
-        "web-board"
-      ],
+      "blockedBy": ["web-board"],
       "priority": "P0",
       "status": "Backlog",
-      "labels": [
-        "type:feature",
-        "area:web"
-      ],
+      "labels": ["type:feature", "area:web"],
       "title": "Reopen the bilingual board offline after a successful visit",
       "summary": "Make offline availability truthful and resilient to partial downloads.",
       "behavior": "Ship a PWA manifest and a service worker that caches a coherent version of the app shell, WebAssembly, board, two catalogs, icons and required local assets. Expose readiness only after verification.",
@@ -396,17 +325,10 @@
       "id": "local-speech",
       "milestone": "talk-offline",
       "parent": "talk-offline",
-      "blockedBy": [
-        "web-board"
-      ],
+      "blockedBy": ["web-board"],
       "priority": "P1",
       "status": "Backlog",
-      "labels": [
-        "type:feature",
-        "area:web",
-        "area:talk",
-        "accessibility"
-      ],
+      "labels": ["type:feature", "area:web", "area:talk", "accessibility"],
       "title": "Read a confirmed message aloud only on request",
       "summary": "Offer optional device-local speech while keeping the visible message usable on its own.",
       "behavior": "Handle the Talk speech effect in the browser adapter. Select only a confirmed local voice compatible with the active language. If that cannot be established, keep the text and show the localized audio-unavailable state.",
@@ -425,20 +347,10 @@
       "id": "browser-audit",
       "milestone": "talk-offline",
       "parent": "talk-offline",
-      "blockedBy": [
-        "keyboard-access",
-        "device-preferences",
-        "offline-cache",
-        "local-speech"
-      ],
+      "blockedBy": ["keyboard-access", "device-preferences", "offline-cache", "local-speech"],
       "priority": "P0",
       "status": "Backlog",
-      "labels": [
-        "type:maintenance",
-        "area:web",
-        "accessibility",
-        "area:ci"
-      ],
+      "labels": ["type:maintenance", "area:web", "accessibility", "area:ci"],
       "title": "Verify offline access, privacy and assistive technology on the built app",
       "summary": "Catch barriers invisible to unit tests and publish a reproducible test record.",
       "behavior": "Exercise the production PWA using synthetic messages. Combine browser automation with a documented manual desktop and mobile screen reader pass. Distinguish failures, untested cases and verified results.",
@@ -461,10 +373,7 @@
       "blockedBy": [],
       "priority": "P1",
       "status": "Backlog",
-      "labels": [
-        "type:maintenance",
-        "area:sdk"
-      ],
+      "labels": ["type:maintenance", "area:sdk"],
       "title": "Verify that local SDKs agree on the same conversation",
       "summary": "Give integrators trustworthy evidence of which language packages work offline.",
       "behavior": "Coordinate a support matrix of runtime, platform, package type and conformance results. Document the Rust implementation reused by each local binding and any unsupported targets.",
@@ -482,17 +391,10 @@
       "id": "rust-sdk",
       "milestone": "native-sdks",
       "parent": "native-sdks",
-      "blockedBy": [
-        "talk-transitions"
-      ],
+      "blockedBy": ["talk-transitions"],
       "priority": "P1",
       "status": "Backlog",
-      "labels": [
-        "type:feature",
-        "area:sdk",
-        "area:core",
-        "area:talk"
-      ],
+      "labels": ["type:feature", "area:sdk", "area:core", "area:talk"],
       "title": "Expose a small Rust API for local Talk clients",
       "summary": "Give binding authors a stable entry point into the existing Rust implementation.",
       "behavior": "Document and test a Cargo consumer that loads a board, starts a session, supplies events and receives typed states, errors and requested effects from the existing crates.",
@@ -511,15 +413,10 @@
       "id": "uniffi-mobile",
       "milestone": "native-sdks",
       "parent": "native-sdks",
-      "blockedBy": [
-        "rust-sdk"
-      ],
+      "blockedBy": ["rust-sdk"],
       "priority": "P1",
       "status": "Backlog",
-      "labels": [
-        "type:feature",
-        "area:sdk"
-      ],
+      "labels": ["type:feature", "area:sdk"],
       "title": "Use the Rust conversation from Swift and Kotlin",
       "summary": "Allow native mobile apps to integrate Talk without embedding a web view.",
       "behavior": "Define one narrow UniFFI boundary in bindings/uniffi over the Rust session API. Prove one installed native consumer before adding the other. Document ownership, cleanup, error mapping and supported build targets.",
@@ -538,15 +435,10 @@
       "id": "uniffi-scripting",
       "milestone": "native-sdks",
       "parent": "native-sdks",
-      "blockedBy": [
-        "uniffi-mobile"
-      ],
+      "blockedBy": ["uniffi-mobile"],
       "priority": "P2",
       "status": "Backlog",
-      "labels": [
-        "type:feature",
-        "area:sdk"
-      ],
+      "labels": ["type:feature", "area:sdk"],
       "title": "Run a Python consumer and assess experimental Ruby support",
       "summary": "Make local scripting useful and document the limits of the available bindings.",
       "behavior": "Generate a Python binding from the shared UniFFI interface and qualify Ruby separately against the chosen generator and runtime. Record any unsupported signatures or packaging constraints.",
@@ -565,16 +457,10 @@
       "id": "wasm-sdk",
       "milestone": "native-sdks",
       "parent": "native-sdks",
-      "blockedBy": [
-        "rust-sdk"
-      ],
+      "blockedBy": ["rust-sdk"],
       "priority": "P1",
       "status": "Backlog",
-      "labels": [
-        "type:feature",
-        "area:sdk",
-        "area:web"
-      ],
+      "labels": ["type:feature", "area:sdk", "area:web"],
       "title": "Package local Talk bindings for JavaScript consumers",
       "summary": "Let developers embed the same behavior outside the Leptos application.",
       "behavior": "Use wasm-bindgen in bindings/wasm to wrap the Rust API in a separate WebAssembly package with JavaScript initialization and generated type declarations. Document asset loading, cleanup and error conversion.",
@@ -593,18 +479,10 @@
       "id": "sdk-conformance",
       "milestone": "native-sdks",
       "parent": "native-sdks",
-      "blockedBy": [
-        "uniffi-mobile",
-        "uniffi-scripting",
-        "wasm-sdk"
-      ],
+      "blockedBy": ["uniffi-mobile", "uniffi-scripting", "wasm-sdk"],
       "priority": "P1",
       "status": "Backlog",
-      "labels": [
-        "type:maintenance",
-        "area:sdk",
-        "area:ci"
-      ],
+      "labels": ["type:maintenance", "area:sdk", "area:ci"],
       "title": "Regenerate local bindings and check installed packages for drift",
       "summary": "Catch stale wrappers and behavioral differences before an SDK change is accepted.",
       "behavior": "Provide an xtask command for deterministic generation and a CI matrix that consumes assembled bindings. Pin generators and compare actual output with the shared transition traces.",
@@ -626,10 +504,7 @@
       "blockedBy": [],
       "priority": "P2",
       "status": "Backlog",
-      "labels": [
-        "type:maintenance",
-        "area:api"
-      ],
+      "labels": ["type:maintenance", "area:api"],
       "title": "Verify optional board sharing on a self-hosted installation",
       "summary": "Give operators an end-to-end test of configuration sharing after the use case has been reviewed.",
       "behavior": "Coordinate the child changes and demonstrate an authorized configuration read, a conditional replacement and a stale update. Keep the standalone board independent.",
@@ -647,15 +522,10 @@
       "id": "sharing-boundaries",
       "milestone": "self-hosted-api",
       "parent": "self-hosted-api",
-      "blockedBy": [
-        "board-contract"
-      ],
+      "blockedBy": ["board-contract"],
       "priority": "P2",
       "status": "Backlog",
-      "labels": [
-        "type:maintenance",
-        "area:api"
-      ],
+      "labels": ["type:maintenance", "area:api"],
       "title": "Define permissions and data boundaries for sharing a board",
       "summary": "Resolve the need for remote configuration before implementing a service.",
       "behavior": "Use a fictional example to document who owns a workspace and board, who can read or revise it and how a device connects, disconnects or loses access. Require a deliberate opt-in and review before implementation.",
@@ -674,16 +544,10 @@
       "id": "boards-api",
       "milestone": "self-hosted-api",
       "parent": "self-hosted-api",
-      "blockedBy": [
-        "sharing-boundaries"
-      ],
+      "blockedBy": ["sharing-boundaries"],
       "priority": "P2",
       "status": "Backlog",
-      "labels": [
-        "type:feature",
-        "area:api",
-        "area:core"
-      ],
+      "labels": ["type:feature", "area:api", "area:core"],
       "title": "Store validated board revisions and reject stale replacements",
       "summary": "Allow an authorized client to update a board without overwriting another person’s changes.",
       "behavior": "After a positive sharing decision, implement an optional Axum service on Tokio with PostgreSQL migrations. Validate configuration through the Rust core and enforce workspace and board permissions per request.",
@@ -702,17 +566,10 @@
       "id": "http-sdk",
       "milestone": "self-hosted-api",
       "parent": "self-hosted-api",
-      "blockedBy": [
-        "boards-api",
-        "sdk-conformance"
-      ],
+      "blockedBy": ["boards-api", "sdk-conformance"],
       "priority": "P2",
       "status": "Backlog",
-      "labels": [
-        "type:feature",
-        "area:api",
-        "area:sdk"
-      ],
+      "labels": ["type:feature", "area:api", "area:sdk"],
       "title": "Generate a board client from the versioned HTTP contract",
       "summary": "Prove that a consumer can update configuration safely through a generated client.",
       "behavior": "Describe GET and PUT as getBoard and replaceBoard with utoipa. Export contracts/http/v1/openapi.json and run a pinned OpenAPI Generator for one initial target through the SDK tooling.",
@@ -731,15 +588,10 @@
       "id": "operator-guide",
       "milestone": "self-hosted-api",
       "parent": "self-hosted-api",
-      "blockedBy": [
-        "boards-api"
-      ],
+      "blockedBy": ["boards-api"],
       "priority": "P2",
       "status": "Backlog",
-      "labels": [
-        "type:maintenance",
-        "area:api"
-      ],
+      "labels": ["type:maintenance", "area:api"],
       "title": "Rehearse installing, restoring and disconnecting an optional server",
       "summary": "Give a self-hosting operator a tested recovery procedure before entrusting a server with configuration.",
       "behavior": "Document and exercise isolated setup, configuration, identity prerequisites, migrations, revocation, backup, restore and safe teardown with synthetic data.",

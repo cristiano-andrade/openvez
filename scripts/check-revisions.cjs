@@ -46,7 +46,7 @@ module.exports = async function checkRevisions(browser, scope) {
     const context = await browser.newContext({ locale, viewport: { width: 360, height: 740 } });
     context.setDefaultTimeout(9000);
     const errors = [];
-    context.on('weberror', e => errors.push(e.error().name));
+    context.on('weberror', (e) => errors.push(e.error().name));
     await context.addInitScript(() => Object.defineProperty(window, 'speechSynthesis', { value: undefined }));
     async function visit() {
       const page = await context.newPage();
@@ -82,9 +82,10 @@ module.exports = async function checkRevisions(browser, scope) {
     const initial = await first.evaluate(records);
     const doc = JSON.parse(initial[1][0]);
     assert.deepEqual(doc, {
-      schema_version: 1, default_locale: locale,
-      categories: [{ id: 1, labels: [pt, en].map(c => ({ locale: c.locale, label: c.ui.personal })) }],
-      cards: [{ id: 2, category_id: 1, icon: 'speech_bubble', translations: [{ locale, label, text }] }]
+      schema_version: 1,
+      default_locale: locale,
+      categories: [{ id: 1, labels: [pt, en].map((c) => ({ locale: c.locale, label: c.ui.personal })) }],
+      cards: [{ id: 2, category_id: 1, icon: 'speech_bubble', translations: [{ locale, label, text }] }],
     });
 
     await first.click('#choice-personal-2');
@@ -102,7 +103,7 @@ module.exports = async function checkRevisions(browser, scope) {
     await preview(first, 'C', 'C.');
     // Exercise a synchronous quota exception and a rollback after a successful request.
     for (const failure of ['quota', 'abort']) {
-      await first.evaluate(mode => {
+      await first.evaluate((mode) => {
         const add = IDBObjectStore.prototype.add;
         IDBObjectStore.prototype.add = function (...args) {
           if (this.name !== 'revisions') return add.apply(this, args);
@@ -127,7 +128,10 @@ module.exports = async function checkRevisions(browser, scope) {
     const latest = await first.evaluate(records);
     assert.equal(latest[1].length, 2);
     assert.equal(latest[1][0], initial[1][0]);
-    assert.deepEqual(JSON.parse(latest[1][1]).cards.map(c => c.id), [2, 3]);
+    assert.deepEqual(
+      JSON.parse(latest[1][1]).cards.map((c) => c.id),
+      [2, 3]
+    );
     await second.bringToFront();
     await second.click('#reset-board');
     await second.click('#save-board');
@@ -170,9 +174,13 @@ module.exports = async function checkRevisions(browser, scope) {
     await reset.click('#choice-no');
     assert.equal(await reset.innerText('#sentence'), catalog.messages.no.text);
     const denied = await context.newPage();
-    await denied.addInitScript(() => Object.defineProperty(window, 'indexedDB', {
-      get() { throw new DOMException('Blocked', 'SecurityError'); }
-    }));
+    await denied.addInitScript(() =>
+      Object.defineProperty(window, 'indexedDB', {
+        get() {
+          throw new DOMException('Blocked', 'SecurityError');
+        },
+      })
+    );
     await denied.goto(scope);
     await denied.click('#settings');
     await denied.getByText(ui.board_unavailable).waitFor();

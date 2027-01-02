@@ -1,0 +1,21 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+
+[*.{js,cjs,mjs,ts,html,css,json,webmanifest,yml,yaml,rb}]
+indent_size = 2
+
+[*.{py,rs,kt,kts,swift,sh}]
+indent_size = 4
+
+[Makefile]
+indent_style = tab
+
+# Rustfmt and Ruff understand the alignment inside these multiline SQL strings.
+[apps/board-api/{src/store.rs,tests/postgres.py}]
+indent_size = unset

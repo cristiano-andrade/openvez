@@ -1,367 +1,421 @@
 'use strict';
 const data = {
-  "pt": {
-    "home": "Início",
-    "products": "Produtos",
-    "about": "Sobre nós",
-    "faq": "Dúvidas",
-    "access": "Acessibilidade",
-    "skip": "Pular para o conteúdo",
-    "headline": "Sua vez.",
-    "prefix": "No seu",
-    "suffix": "tempo.",
-    "explore": "Explorar produtos",
-    "openTalk": "Abrir OpenVez Talk",
-    "try": "Ver demonstração",
-    "ourProducts": "Nossos produtos",
-    "aboutTag": "Sobre o OpenVez",
-    "mission": "Criar tecnologias livres e acessíveis para que cada pessoa possa se comunicar, aprender e viver com mais autonomia, no seu próprio ritmo.",
-    "seePoster": "Ver infográfico",
-    "questions": "Perguntas frequentes",
-    "motto": "Sua vez. No seu tempo.",
-    "privacy": "Privacidade",
-    "proto": "Protótipo",
-    "plan": "Em planejamento",
-    "all": "Ver todos os produtos",
-    "close": "Fechar",
-    "language": "Idioma",
-    "menu": "Menu",
-    "example": "No dia a dia",
-    "back": "Voltar aos produtos",
-    "contrast": "Alto contraste",
-    "less": "Reduzir movimento",
-    "size": "Tamanho do texto",
-    "reset": "Restaurar padrão",
-    "small": "Diminuir texto",
-    "big": "Aumentar texto",
-    "download": "Baixar infográfico em PNG",
-    "poster": "Os nove produtos do OpenVez",
-    "ask": "O que você quer fazer?",
-    "hint": "Escolha uma imagem para mostrar sua mensagem.",
-    "confirm": "É isso que você quer dizer?",
-    "yes": "Sim",
-    "no": "Não foi isso",
-    "speak": "Ouvir mensagem",
-    "again": "Escolher de novo",
-    "done": "Sua mensagem",
-    "unavailable": "Não foi possível tocar o áudio. A mensagem está na tela.",
-    "stop": "Parar áudio",
-    "name": "Minha Vez",
-    "private": "As escolhas na demonstração ficam nesta página e são descartadas quando você a fecha. O portal salva apenas as preferências de idioma e acessibilidade neste navegador. Se você pedir para ouvir uma mensagem, o navegador usará o serviço de voz configurado no dispositivo.",
-    "principles": [
+  pt: {
+    home: 'Início',
+    products: 'Na prática',
+    today: 'O que já é possível',
+    about: 'Sobre nós',
+    faq: 'Dúvidas',
+    access: 'Acessibilidade',
+    skip: 'Pular para o conteúdo',
+    headline: 'Sua vez.',
+    prefix: 'No seu',
+    suffix: 'tempo.',
+    openTalk: 'Abrir OpenVez Talk',
+    try: 'Experimentar agora',
+    aboutTag: 'Sobre o OpenVez',
+    mission:
+      'Criar tecnologias livres e acessíveis para que cada pessoa possa se comunicar, aprender e viver com mais autonomia, no seu próprio ritmo.',
+    seePoster: 'Ver infográfico',
+    questions: 'Perguntas frequentes',
+    motto: 'Sua vez. No seu tempo.',
+    privacy: 'Privacidade',
+    proto: 'Protótipo disponível',
+    soon: 'Em breve',
+    all: 'Conhecer o OpenVez',
+    close: 'Fechar',
+    language: 'Idioma',
+    menu: 'Menu',
+    example: 'No dia a dia',
+    back: 'Voltar à página',
+    contrast: 'Alto contraste',
+    less: 'Reduzir movimento',
+    size: 'Tamanho do texto',
+    reset: 'Restaurar padrão',
+    small: 'Diminuir texto',
+    big: 'Aumentar texto',
+    download: 'Baixar infográfico em PNG',
+    poster: 'O OpenVez em imagens',
+    ask: 'O que você quer dizer agora?',
+    hint: 'Quem responde escolhe uma imagem.',
+    confirm: 'É isso que você quer dizer?',
+    yes: 'Confirmar mensagem',
+    no: 'Não foi isso',
+    speak: 'Ouvir mensagem',
+    again: 'Escolher de novo',
+    done: 'Sua mensagem',
+    unavailable: 'O áudio está indisponível. A mensagem está na tela.',
+    stop: 'Parar áudio',
+    name: 'Minha Vez',
+    private:
+      'Ao fechar a demonstração, as escolhas são descartadas. O portal guarda apenas o idioma e os ajustes de acessibilidade neste navegador. O Talk segue esses ajustes até que a pessoa salve os próprios. O áudio só toca a pedido, com uma voz local compatível.',
+    principles: [
       [
-        "talk",
-        "Autonomia",
-        "Você decide o que dizer, como responder e quando mudar de ideia."
+        'talk',
+        'Autonomia',
+        'Quem se comunica decide o que dizer, como responder e quando mudar de ideia. Quem está ao lado dá tempo e respeita a resposta.',
       ],
       [
-        "access",
-        "Acessibilidade",
-        "Desde o primeiro protótipo, pensamos em diferentes formas de ler, ouvir, navegar e responder."
+        'access',
+        'Acessibilidade',
+        'Desde o primeiro protótipo, pensamos em diferentes formas de ler, ouvir, navegar e responder.',
       ],
       [
-        "heart",
-        "Respeito",
-        "Cada pessoa tem seu ritmo. Uma atividade de leitura precisa respeitar também a idade e os interesses de quem aprende."
+        'heart',
+        'Respeito',
+        'Cada pessoa tem seu ritmo. Uma atividade de leitura precisa respeitar também a idade e os interesses de quem aprende.',
       ],
       [
-        "users",
-        "Participação",
-        "Queremos que as pessoas que usam as ferramentas, suas famílias e profissionais ajudem a escolher e testar os recursos."
+        'users',
+        'Participação',
+        'Quem usa o OpenVez, familiares, educadores e profissionais podem propor ideias e testar juntos o que funciona no dia a dia.',
       ],
-      [
-        "shield",
-        "Privacidade",
-        "Pedimos apenas os dados necessários e explicamos para que servem."
-      ],
-      [
-        "code",
-        "Código aberto",
-        "Queremos que qualquer pessoa possa estudar, adaptar e melhorar o código das nossas ferramentas."
-      ]
+      ['shield', 'Privacidade', 'Pedimos apenas os dados necessários e explicamos para que servem.'],
+      ['code', 'Código aberto', 'Queremos que qualquer pessoa possa estudar, adaptar e melhorar o código do OpenVez.'],
     ],
-    "qa": [
+    qa: [
       [
-        "Para quem é o OpenVez?",
-        "O OpenVez é para quem busca mais autonomia para se comunicar, aprender ou organizar o dia. Isso inclui crianças e adultos em alfabetização, pessoas com afasia, pessoas cegas, com baixa visão, surdas, surdocegas, com deficiência motora ou que se comunicam sem usar a fala. Famílias, educadores e profissionais também podem participar."
+        'Meu filho não usa a fala. Por onde começamos?',
+        'Comece por algo de que ele goste. Abra “Experimentar agora” com ele e pergunte o que ele quer fazer. Se escolher “Ouvir música” e confirmar, que tal colocar a música preferida dele? Pedir tempo ou mudar de ideia também faz parte da conversa.',
       ],
       [
-        "O que já posso experimentar?",
-        "No Minha Vez, o protótipo do OpenVez Talk, você pode escolher entre seis mensagens, corrigir uma escolha e mostrar o texto em letras grandes. Também pode ouvir a mensagem se o dispositivo oferecer uma voz compatível. Os outros oito produtos estão em planejamento."
+        'Meu pai tem afasia. Como podemos experimentar juntos?',
+        'Pergunte se ele gostaria de experimentar. No almoço, por exemplo, ofereça suco e espere. Se o seu pai pedir “Mais tempo”, o Talk guarda a escolha durante a pausa. Ele pode retomar, mudar de ideia ou parar. Se escolher “Beber água” e confirmar a mensagem, é hora de passar a jarra.',
       ],
       [
-        "O OpenVez Learn será só para crianças?",
-        "Não. Planejamos atividades de alfabetização para crianças e adultos e de leitura e escrita para quem está reaprendendo. Os exemplos vão variar conforme a idade e os interesses de cada pessoa, de jogos com sílabas à leitura de uma lista de compras."
+        'Como ajudar sem escolher pela pessoa?',
+        'Quem está junto pode segurar o aparelho ou ler as opções em voz alta. Se for preciso ajudar a tocar na tela, os dois podem combinar um sinal para indicar a escolha. A pessoa que se comunica decide quando confirmar, corrigir ou parar.',
       ],
       [
-        "Quais recursos de acessibilidade estão previstos?",
-        "O Listen prevê legendas ao vivo e alertas visuais ou por vibração. Para o Core, queremos testar a navegação com leitores de tela e linhas Braille. O Sight propõe o controle pelo olhar para quem tem dificuldade de usar o toque ou o mouse. Ainda precisamos validar esses recursos com as pessoas que vão usá-los."
+        'Para quem é o OpenVez?',
+        'Para quem busca mais autonomia e para familiares, amigos, educadores e profissionais que procuram formas de apoiar. O projeto inclui crianças e adultos em alfabetização, pessoas com afasia, com deficiência motora ou que se comunicam sem usar a fala, pessoas cegas, com baixa visão, surdas ou surdocegas.',
       ],
       [
-        "Preciso instalar alguma coisa?",
-        "Não. A demonstração e a prancha do Talk funcionam no navegador. Para usar a prancha sem internet, abra o Talk com conexão e aguarde o aviso de que a prancha está pronta. O áudio depende de uma voz local compatível."
+        'Para quem é o Talk?',
+        'Para crianças e adultos que não conseguem se comunicar pela fala ou precisam de outra forma de se expressar em alguns momentos. Com imagens, a pessoa pode começar uma conversa, fazer um pedido ou recusar algo. É uma forma de comunicação aumentativa e alternativa (CAA).',
       ],
       [
-        "Como posso adaptar a leitura?",
-        "Abra Acessibilidade no topo da página para aumentar as letras, ativar o alto contraste ou reduzir o movimento. No celular, procure o ícone de uma pessoa dentro de um círculo."
+        'Como criar um cartão com uma foto de família?',
+        'No Talk, abra “Ajustes” e procure “Meus cartões”. Escolham juntos uma foto e uma frase que a pessoa queira usar, como “Eu te amo”. Deem um nome ao cartão, confiram e salvem a prancha. Quem usa o mesmo navegador pode ver os cartões e as fotos. As conversas não são salvas.',
       ],
       [
-        "O OpenVez oferece tratamento?",
-        "O projeto desenvolve recursos de apoio para o dia a dia. A demonstração não avalia condições de saúde nem substitui o acompanhamento profissional."
-      ]
+        'O Talk já usa a voz da própria pessoa?',
+        'Não. O Talk mostra a frase na tela e pode lê-la com uma voz do aparelho se a pessoa pedir. O OpenVez Voice é uma proposta para quem tem dificuldade de falar ou perdeu a voz. Criar uma versão digital da voz de alguém exigiria a autorização dessa pessoa.',
+      ],
+      [
+        'O OpenVez Learn será só para crianças?',
+        'Não. Uma criança poderia juntar BO e LA para escrever “bola” com a mãe. Um adulto que está reaprendendo a ler poderia praticar com uma lista de compras ou um bilhete da família. A atividade deve respeitar a idade e os interesses de quem aprende.',
+      ],
+      [
+        'Quais recursos de acessibilidade estão previstos?',
+        'O Listen poderia legendar uma conversa em família e avisar quando a campainha toca. O Sight permitiria escolher com o olhar. Queremos testar a navegação com pessoas que usam leitores de tela e linhas Braille.',
+      ],
+      [
+        'É preciso instalar alguma coisa?',
+        'Não. A demonstração e o Talk funcionam no navegador. Para usar o Talk sem internet, primeiro é preciso abri-lo com conexão e esperar o aviso de que a prancha está pronta. O áudio depende de uma voz local compatível.',
+      ],
+      [
+        'Como adaptar a tela para ler juntos?',
+        'Em “Acessibilidade”, no topo da página, dá para aumentar as letras, ativar o alto contraste e reduzir o movimento. No celular, o botão tem o desenho de uma pessoa dentro de um círculo. Quem vai usar a tela pode indicar o que fica mais confortável.',
+      ],
+      [
+        'O OpenVez oferece tratamento?',
+        'O OpenVez apoia atividades do dia a dia. Não faz diagnósticos, não promete recuperar a fala e não substitui o acompanhamento profissional.',
+      ],
     ],
-    "missionTitle": "Nossa missão",
-    "visionTitle": "Nossa visão",
-    "vision": "Um mundo em que todas as pessoas possam estudar, trabalhar e participar das decisões sobre a própria vida, com os recursos de que precisam.",
-    "valuesTitle": "Nossos valores",
-    "posterStatus": "Minha Vez é o primeiro protótipo do OpenVez Talk. Os outros oito produtos estão em planejamento.",
-    "posterAccessible": "Descrição em texto do infográfico",
-    "intro": "Criamos ferramentas de código aberto para você se comunicar, aprender e organizar sua rotina com mais autonomia.",
-    "zoom": "Ampliar infográfico",
-    "fit": "Ajustar à tela",
-    "posterSubtitle": "Tecnologia assistiva e educação inclusiva",
-    "posterAlt": "Infográfico com o passarinho azul do OpenVez ilustrando os nove produtos. A descrição em texto traz o conteúdo completo."
+    missionTitle: 'Nossa missão',
+    visionTitle: 'Nossa visão',
+    vision:
+      'Um mundo em que todas as pessoas possam estudar, trabalhar e participar das decisões sobre a própria vida, com os recursos de que precisam.',
+    valuesTitle: 'Nossos valores',
+    posterStatus: 'O OpenVez Talk já está disponível para experimentar. Mais opções em breve.',
+    posterAccessible: 'Descrição em texto do infográfico',
+    intro:
+      'O OpenVez existe para que a pessoa que você ama possa dizer o que sente, aprender e fazer as próprias escolhas.',
+    zoom: 'Ampliar infográfico',
+    fit: 'Ajustar à tela',
+    posterSubtitle: 'Tecnologia assistiva e educação inclusiva',
+    posterAlt:
+      'O passarinho azul apresenta o OpenVez Talk e sete propostas para o futuro. A descrição em texto traz o conteúdo completo.',
+    prototype: 'Protótipo no navegador. Sem cadastro ou instalação.',
+    paused: 'Em pausa',
+    resume: 'Continuar de onde parei',
+    expand: 'Mostrar em letras grandes',
+    backMessage: 'Voltar à mensagem',
+    upcoming: 'O que vem por aí',
+    next: 'Em breve, mais formas de conversar, aprender e cuidar juntos.',
+    communication: 'Comunicação',
+    learning: 'Aprendizagem e tarefas',
+    gaze: 'Navegação pelo olhar',
+    care: 'Memória e cuidados',
+    contribute: 'Como contribuir',
+    github: 'Ver no GitHub',
+    docs: 'Documentação para desenvolvedores',
+    personalMessage: 'Eu te amo.',
+    talkSituation: 'Seu filho tem muito a dizer, mas não consegue se comunicar pela fala.',
+    talkSupport:
+      'Por meio de imagens e palavras, ele pode expressar o que sente, contar o que deseja e iniciar uma conversa com você.',
   },
-  "en": {
-    "home": "Home",
-    "products": "Products",
-    "about": "About us",
-    "faq": "FAQ",
-    "access": "Accessibility",
-    "skip": "Skip to content",
-    "headline": "Your turn.",
-    "prefix": "At your own",
-    "suffix": "pace.",
-    "explore": "Explore products",
-    "openTalk": "Launch OpenVez Talk",
-    "try": "Try the demo",
-    "ourProducts": "Our products",
-    "aboutTag": "About OpenVez",
-    "mission": "To create free, accessible technology so everyone can communicate, learn and live more independently at their own pace.",
-    "seePoster": "View infographic",
-    "questions": "Frequently asked questions",
-    "motto": "Your turn. At your own pace.",
-    "privacy": "Privacy",
-    "proto": "Prototype",
-    "plan": "In planning",
-    "all": "See all products",
-    "close": "Close",
-    "language": "Language",
-    "menu": "Menu",
-    "example": "In everyday life",
-    "back": "Back to products",
-    "contrast": "High contrast",
-    "less": "Reduce motion",
-    "size": "Text size",
-    "reset": "Reset to defaults",
-    "small": "Decrease text size",
-    "big": "Increase text size",
-    "download": "Download infographic as PNG",
-    "poster": "The nine OpenVez products",
-    "ask": "What would you like to do?",
-    "hint": "Choose a picture to show your message.",
-    "confirm": "Is this what you want to say?",
-    "yes": "Yes",
-    "no": "That’s not it",
-    "speak": "Play message",
-    "again": "Choose again",
-    "done": "Your message",
-    "unavailable": "Audio isn’t available. The message is on screen.",
-    "stop": "Stop audio",
-    "name": "My Turn",
-    "private": "Choices stay on this page and are discarded when you close the demo. Only language and accessibility preferences are saved in this browser. If you play a message, the browser uses the speech service configured on your device.",
-    "principles": [
+  en: {
+    home: 'Home',
+    products: 'In practice',
+    today: 'What’s possible today',
+    about: 'About us',
+    faq: 'FAQ',
+    access: 'Accessibility',
+    skip: 'Skip to content',
+    headline: 'Your turn.',
+    prefix: 'At your own',
+    suffix: 'pace.',
+    openTalk: 'Launch OpenVez Talk',
+    try: 'Try it now',
+    aboutTag: 'About OpenVez',
+    mission:
+      'To create free, accessible technology so everyone can communicate, learn and live more independently at their own pace.',
+    seePoster: 'View infographic',
+    questions: 'Frequently asked questions',
+    motto: 'Your turn. At your own pace.',
+    privacy: 'Privacy',
+    proto: 'Prototype available',
+    soon: 'Coming soon',
+    all: 'Explore OpenVez',
+    close: 'Close',
+    language: 'Language',
+    menu: 'Menu',
+    example: 'In everyday life',
+    back: 'Back to the page',
+    contrast: 'High contrast',
+    less: 'Reduce motion',
+    size: 'Text size',
+    reset: 'Reset to defaults',
+    small: 'Decrease text size',
+    big: 'Increase text size',
+    download: 'Download infographic as PNG',
+    poster: 'OpenVez in pictures',
+    ask: 'What would you like to say now?',
+    hint: 'The person answering chooses a picture.',
+    confirm: 'Is this what you want to say?',
+    yes: 'Confirm message',
+    no: 'That’s not it',
+    speak: 'Play message',
+    again: 'Choose again',
+    done: 'Your message',
+    unavailable: 'Audio is unavailable. Your message is on screen.',
+    stop: 'Stop audio',
+    name: 'My Turn',
+    private:
+      'Closing the demo clears all choices. The portal keeps only language and accessibility settings in this browser. Talk follows these settings until the person saves their own. Audio plays only on request with a compatible local voice.',
+    principles: [
       [
-        "talk",
-        "Autonomy",
-        "You decide what to say, how to respond and when to change your mind."
+        'talk',
+        'Autonomy',
+        'The person communicating decides what to say, how to respond and when to change their mind. The other person gives them time and respects their answer.',
       ],
       [
-        "access",
-        "Accessibility",
-        "From the first prototype, we consider different ways to read, listen, navigate and respond."
+        'access',
+        'Accessibility',
+        'From the first prototype, we consider different ways to read, listen, navigate and respond.',
       ],
       [
-        "heart",
-        "Respect",
-        "Everyone learns at their own pace. Reading activities should also reflect each learner’s age and interests."
+        'heart',
+        'Respect',
+        'Everyone learns at their own pace. Reading activities should also reflect each learner’s age and interests.',
       ],
       [
-        "users",
-        "Participation",
-        "We want the people who use our tools, their families and the professionals who support them to help choose and test features."
+        'users',
+        'Participation',
+        'People who use OpenVez, their families, educators and support professionals are welcome to suggest ideas and test what works in everyday life.',
       ],
-      [
-        "shield",
-        "Privacy",
-        "We ask only for the data we need and explain how we use it."
-      ],
-      [
-        "code",
-        "Open source",
-        "We want everyone to be able to study, adapt and improve the code behind our tools."
-      ]
+      ['shield', 'Privacy', 'We ask only for the data we need and explain how we use it.'],
+      ['code', 'Open source', 'We want everyone to be able to study, adapt and improve the OpenVez code.'],
     ],
-    "qa": [
+    qa: [
       [
-        "Who is OpenVez for?",
-        "OpenVez is for people who want more independence in communication, learning or daily routines. This includes children and adults learning to read, people with aphasia, people who are blind, have low vision, are deaf, hard of hearing or deafblind, have motor disabilities or communicate without speech. Families, educators and support professionals are welcome too."
+        'My child communicates without speech. Where do we start?',
+        'Start with something your child enjoys. Open “Try it now” together and ask what they’d like to do. If they choose “Listen to music” and confirm, why not play their favourite song? Asking for time or changing their mind is part of the conversation too.',
       ],
       [
-        "What can I try now?",
-        "In My Turn, the OpenVez Talk prototype, you can choose from six messages, correct a choice and show your message in large type. You can also play the message if your device has a compatible voice. The other eight products are in planning."
+        'My dad has aphasia. How can we try this together?',
+        'Ask if he’d like to try. At lunch, for example, offer juice and wait. If he asks for “More time”, Talk keeps his choice while he pauses. He can pick up where he left off, change his mind or stop. If he chooses “Drink water” and confirms his choice, pass him the pitcher.',
       ],
       [
-        "Will OpenVez Learn be just for children?",
-        "No. We plan to offer activities for children and adults learning to read and write for the first time, as well as people relearning those skills. Activities will reflect each person’s age and interests, from syllable games to reading a shopping list."
+        'How can I help without choosing for someone?',
+        'A partner can hold the device or read the options aloud. If someone needs help tapping the screen, the two of them can agree on a signal to indicate a choice. The person communicating decides when to confirm, make a correction or stop.',
       ],
       [
-        "What accessibility features are planned?",
-        "Plans for Listen include live captions, visual alerts and vibration. For Core, we want to test navigation with screen readers and refreshable Braille displays. Sight would offer gaze control for people who find touch or mouse input difficult. We still need to test these features with the people who will use them."
+        'Who is OpenVez for?',
+        'People looking for greater independence and the families, friends, educators and professionals who support them. This includes children and adults learning to read, people with aphasia or motor disabilities, people who communicate without speech and people who are blind, have low vision, are deaf, hard of hearing or deafblind.',
       ],
       [
-        "Do I have to install anything?",
-        "No. The demo and the Talk board run in your browser. To use the board offline, open Talk while connected and wait for the ready message. Audio in Talk needs a compatible local voice."
+        'Who is Talk for?',
+        'Children and adults who can’t rely on speech to communicate, whether all the time or only in some situations. Pictures can help someone start a conversation, make a request or say no. This is a form of augmentative and alternative communication (AAC).',
       ],
       [
-        "How can I adjust the display?",
-        "Choose Accessibility at the top to enlarge text, use high contrast or reduce motion. On mobile, look for a person in a circle."
+        'How can we make a card with a family photo?',
+        'In Talk, open “Settings” and find “My cards”. Together, pick a photo and a phrase the person wants to use, such as “I love you”. Give the card a name, review it and save the board. Anyone using the same browser can see the cards and photos. Conversations are never saved.',
       ],
       [
-        "Does OpenVez provide treatment?",
-        "The project builds tools for daily life. This demo does not assess health conditions or replace professional care."
-      ]
+        'Does Talk use the person’s own voice?',
+        'No. Talk shows the sentence on screen and can read it aloud with a device voice if asked. OpenVez Voice is planned for people who find speaking difficult or have lost their voice. Creating a digital version of someone’s voice would require that person’s permission.',
+      ],
+      [
+        'Will OpenVez Learn be just for children?',
+        'No. A child could put B and ALL together to spell “ball” with their mother. An adult learning to read again could practise with a shopping list or a note from a relative. Activities should reflect the learner’s age and interests.',
+      ],
+      [
+        'What accessibility features are planned?',
+        'Listen could caption a family conversation and signal when the doorbell rings. Sight could let someone make a choice with their eyes. We want to test navigation with people who use screen readers and refreshable Braille displays.',
+      ],
+      [
+        'Do we need to install anything?',
+        'No. The demo and Talk run in a browser. To use Talk offline, open it while connected and wait for the message that the board is ready. Audio needs a compatible local voice.',
+      ],
+      [
+        'How can we adjust the screen to read together?',
+        'The “Accessibility” button at the top offers larger text, higher contrast and less motion. On a phone, look for a person inside a circle. The person using the screen can decide which settings feel comfortable.',
+      ],
+      [
+        'Does OpenVez provide treatment?',
+        'OpenVez supports everyday activities. It does not diagnose conditions, promise to restore speech or replace professional care.',
+      ],
     ],
-    "missionTitle": "Our mission",
-    "visionTitle": "Our vision",
-    "vision": "A world where everyone has the tools they need to study, work and take part in decisions about their own life.",
-    "valuesTitle": "Our values",
-    "posterStatus": "My Turn is the first OpenVez Talk prototype. The other eight products are in planning.",
-    "posterAccessible": "Text version of the infographic",
-    "intro": "We build open-source tools to help you communicate, learn and manage your day more independently.",
-    "zoom": "Enlarge infographic",
-    "fit": "Fit to screen",
-    "posterSubtitle": "Assistive technology and inclusive education",
-    "posterAlt": "An infographic showing the blue OpenVez bird illustrating all nine products. The text version covers the full content."
-  }
+    missionTitle: 'Our mission',
+    visionTitle: 'Our vision',
+    vision:
+      'A world where everyone has the tools they need to study, work and take part in decisions about their own life.',
+    valuesTitle: 'Our values',
+    posterStatus: 'The OpenVez Talk prototype is available now. More options are coming soon.',
+    posterAccessible: 'Text version of the infographic',
+    intro: 'OpenVez exists so the people you love can express how they feel, learn and make their own choices.',
+    zoom: 'Enlarge infographic',
+    fit: 'Fit to screen',
+    posterSubtitle: 'Assistive technology and inclusive education',
+    posterAlt:
+      'The blue bird introduces OpenVez Talk and seven ideas for the future. The text description includes the full infographic.',
+    prototype: 'Browser prototype. No sign-up or installation needed.',
+    paused: 'Paused',
+    resume: 'Pick up where I left off',
+    expand: 'Show in large type',
+    backMessage: 'Back to message',
+    upcoming: 'What’s coming next',
+    next: 'Coming soon, more ways to communicate, learn and care for each other.',
+    communication: 'Communication',
+    learning: 'Learning and tasks',
+    gaze: 'Eye gaze navigation',
+    care: 'Memory and care',
+    contribute: 'How to contribute',
+    github: 'View on GitHub',
+    docs: 'Developer documentation',
+    personalMessage: 'I love you.',
+    talkSituation: 'Your child has so much to say but can’t communicate through speech.',
+    talkSupport:
+      'With pictures and words, they can share how they feel, tell you what they want and start a conversation with you.',
+  },
 };
 
 const products = [
   [
-    "Talk",
+    'Talk',
     [
-      "Fazer escolhas e responder por imagens.",
-      "Escolha uma imagem para iniciar uma conversa. No Minha Vez, você pode confirmar ou corrigir a mensagem antes de mostrá-la ou ouvi-la.",
-      "Toque em “Ouvir música” para fazer um pedido. Se mudar de ideia, toque em “Não foi isso” e escolha outra imagem."
+      'Dizer “Eu te amo” sem precisar falar.',
+      'Em “Ajustes”, na seção “Meus cartões”, vocês podem juntar uma foto e uma frase. Quem usa o Talk escolhe o que dizer e quando mostrar a mensagem.',
+      'Você pega as chaves para ir embora. Seu pai, que tem afasia, escolhe um cartão e vira a tela para você. “Fica mais um pouco?” Você guarda as chaves e se senta ao lado dele.',
     ],
     [
-      "Make choices and respond with pictures.",
-      "Choose a picture to start a conversation. My Turn lets you confirm or correct your message before showing it or playing it aloud.",
-      "Tap “Listen to music” to make a request. If you change your mind, tap “That’s not it” and choose a different picture."
-    ]
+      'Say “I love you” without having to speak.',
+      'Under “My cards” in “Settings”, the two of you can put a photo and a phrase together. The person using Talk decides what to say and when to show the message.',
+      'You pick up your keys to leave. Your dad, who has aphasia, chooses a card and turns the screen towards you. “Stay a little longer?” You put your keys away and sit down beside him.',
+    ],
   ],
   [
-    "Learn",
+    'Voice',
     [
-      "Aprender ou reaprender a ler e escrever.",
-      "O Learn vai combinar letras, sons e imagens em atividades de alfabetização para crianças e adultos. Quem estiver reaprendendo a ler e escrever também poderá praticar com palavras do dia a dia.",
-      "Ao ver a imagem de uma bola, você poderia juntar BO e LA, ler a palavra e usá-la na frase “Quero a bola”."
+      'Contar histórias mesmo perdendo a voz.',
+      'Com a autorização dele, o OpenVez Voice permitiria preservar sua voz para que ele pudesse continuar contando histórias, dando conselhos e dizendo que os ama, mesmo quando falar já não fosse possível.',
+      'Ele está perdendo a voz. E os netos ainda pedem mais uma história antes de dormir.',
     ],
     [
-      "Learn or relearn how to read and write.",
-      "Learn will pair letters, sounds and pictures in literacy activities for children and adults. People who are relearning to read and write could also practise with everyday words.",
-      "You could look at a picture of a ball, put B and ALL together, then use the word in “I want the ball.”"
-    ]
+      'Grandpa’s stories as his voice fades.',
+      'With his permission, OpenVez Voice could preserve his voice so he could keep telling stories, giving advice and telling his grandchildren he loves them, even when he can no longer speak.',
+      'He’s losing his voice. His grandchildren still ask for one more bedtime story.',
+    ],
   ],
   [
-    "Voice",
+    'Listen',
     [
-      "Ouvir textos na própria voz.",
-      "A proposta é transformar textos em fala com uma voz personalizada, criada com a autorização da pessoa.",
-      "Você poderia escrever uma mensagem de aniversário e ouvi-la na sua própria voz."
+      'Acompanhar a conversa com legendas.',
+      'Com legendas em tempo real, seria possível acompanhar cada história, cada brincadeira e cada detalhe da conversa.',
+      'A perda da audição fez com que as conversas em família se tornassem cada vez mais difíceis de acompanhar.',
     ],
     [
-      "Hear text read in your own voice.",
-      "Voice would turn text into speech using a personal voice created with the speaker’s permission.",
-      "You could write a birthday greeting and hear it read aloud in your own voice."
-    ]
+      'Follow the conversation with captions.',
+      'Live captions could help everyone follow each story, each joke and every detail of the conversation.',
+      'Hearing loss has made it harder and harder to follow family conversations.',
+    ],
   ],
   [
-    "Listen",
+    'Learn',
     [
-      "Acompanhar conversas com legendas ao vivo.",
-      "O Listen transformaria a fala em legendas e leria em voz alta as respostas digitadas. Sons como o toque de uma campainha poderiam gerar um alerta visual ou uma vibração.",
-      "Na recepção de um hotel, você poderia ler a pergunta na tela e digitar a resposta para que o celular a lesse em voz alta."
+      'Voltar a ler uma mensagem depois do AVC.',
+      'O OpenVez Learn ajudaria crianças e adultos a aprender ou reaprender a ler e escrever, respeitando o ritmo de cada pessoa.',
+      'Depois de um AVC, ler uma simples mensagem da filha pode se tornar um enorme desafio.',
     ],
     [
-      "Follow conversations with live captions.",
-      "Listen would turn speech into captions and read typed replies aloud. Sounds such as a doorbell could trigger a visual alert or a vibration.",
-      "At a hotel reception desk, you could read the receptionist’s question on screen and type a reply for your phone to read aloud."
-    ]
+      'Read a message again after a stroke.',
+      'OpenVez Learn could help children and adults learn or relearn to read and write at their own pace.',
+      'After a stroke, a father may struggle to read even a short message from his daughter.',
+    ],
   ],
   [
-    "Focus",
+    'Focus',
     [
-      "Organizar tarefas e fazer uma etapa por vez.",
-      "O Focus vai ajudar a dividir uma rotina em etapas curtas, com pistas visuais e pausas que a própria pessoa pode ajustar.",
-      "Para preparar a mochila, você poderia ver um item por vez, marcar o que já guardou e retomar de onde parou depois de uma pausa."
+      'Fazer café sem perder a sequência.',
+      'Com orientações visuais, poderia retomar tarefas do cotidiano e recuperar parte da sua independência.',
+      'Ele sabe fazer café. Mas, desde o AVC, às vezes se perde entre uma etapa e outra.',
     ],
     [
-      "Break tasks into manageable steps.",
-      "Focus will help you divide a routine into short steps, with visual cues and breaks you can adjust.",
-      "While packing your bag, you could check off one item at a time and pick up where you left off after a break."
-    ]
+      'Find the next step in making coffee.',
+      'Visual cues could help him pick up everyday tasks where he left off and regain some independence.',
+      'He knows how to make coffee. But since his stroke, he sometimes loses track of which step comes next.',
+    ],
   ],
   [
-    "Sight",
+    'Sight',
     [
-      "Controlar a tela com o olhar.",
-      "A ideia é permitir que a pessoa selecione itens na tela com o olhar quando tocar ou usar o mouse for difícil.",
-      "Você poderia passar para a próxima foto do álbum mantendo o olhar sobre o botão de avançar."
+      'Usar o computador só com o olhar.',
+      'Com o movimento dos olhos, poderia controlar o computador e interagir com o mundo digital.',
+      'Ela perdeu os movimentos das mãos, mas continua tendo suas vontades, seus interesses e suas escolhas.',
     ],
     [
-      "Control the screen with your eyes.",
-      "Sight would let people select items with their gaze when touch or a mouse is difficult to use.",
-      "You could look at the next button to move through a photo album."
-    ]
+      'Control a computer with eye movements.',
+      'She could use her eyes to control a computer and take part in life online.',
+      'She can no longer move her hands. She still has her own wishes, interests and choices to make.',
+    ],
   ],
   [
-    "Memory",
+    'Memory',
     [
-      "Lembrar de pessoas e compromissos.",
-      "Fotos e lembretes ajudariam a reconhecer pessoas e a acompanhar os planos do dia.",
-      "Antes de uma visita, você poderia ver a foto e o nome de quem vem passar a tarde com você."
+      'Lembrar um nome ao ver uma foto.',
+      'Fotografias, lembranças e referências familiares ajudariam a manter a conexão com as pessoas que fazem parte da sua história.',
+      'A memória começa a falhar. Nomes, rostos e momentos importantes ficam cada vez mais difíceis de recordar.',
     ],
     [
-      "Remember people and appointments.",
-      "Photos and reminders would help people recognize familiar faces and follow daily plans.",
-      "Before a visit, you could see the name and photo of the person coming over for the afternoon."
-    ]
+      'Put a name to a face with a photo.',
+      'Photos, shared memories and familiar reminders could help someone stay connected to the people who’ve been part of their life.',
+      'As memory fades, names, faces and important moments become harder to recall.',
+    ],
   ],
   [
-    "Care",
+    'Care',
     [
-      "Organizar os cuidados em família.",
-      "Um calendário compartilhado reuniria as etapas da rotina, os horários e quem combinou de ajudar em cada tarefa.",
-      "Sua família poderia combinar quem vai acompanhar você à consulta de amanhã."
+      'Dividir os cuidados em família.',
+      'Um espaço compartilhado ajudaria a dividir responsabilidades, organizar os cuidados e preservar o tempo de estar juntos.',
+      'Quando alguém que amamos precisa de cuidados constantes, toda a família vê sua rotina mudar.',
     ],
     [
-      "Coordinate care with your family.",
-      "A shared calendar would show each step in your routine, the time and who agreed to help with each task.",
-      "Your family could arrange who’ll go with you to tomorrow’s appointment."
-    ]
+      'Share the work of caring as a family.',
+      'A shared space could help families divide responsibilities, organise care and protect time together.',
+      'When someone we love needs constant care, daily life changes for the whole family.',
+    ],
   ],
-  [
-    "Core",
-    [
-      "Criar aplicativos acessíveis com código aberto.",
-      "O Core seria uma biblioteca de componentes de código aberto para criar aplicativos acessíveis. Queremos testar esses componentes com teclado, leitores de tela e linhas Braille.",
-      "Ao criar um app de leitura, você poderia incluir controles prontos para ampliar as letras e ajustar o contraste."
-    ],
-    [
-      "Build accessible apps with open-source tools.",
-      "Core would be an open-source library of accessible app components. We plan to test them with keyboards, screen readers and refreshable Braille displays.",
-      "When building a reading app, you could use ready-made controls for text size and contrast."
-    ]
-  ]
 ];

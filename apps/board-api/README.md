@@ -43,10 +43,10 @@ Send `Authorization: Bearer <token>` on each request. The route ID identifies th
 
 Errors contain one stable code, for example `{"code":"revision_conflict"}`. A denial never includes a layout or revision.
 
-| HTTP | Code |
-| --- | --- |
-| 400 / 428 | `invalid_if_match` for a wildcard, list or malformed tag / `if_match_required` when missing |
-| 401 / 403 / 404 | `unauthorized` / `read_only` / `board_not_found` for missing or inaccessible boards |
-| 405 / 412 | `method_not_allowed` / `revision_conflict` for a stale or weak tag |
-| 413 / 415 / 422 | `payload_too_large` / `unsupported_media_type` / `invalid_board` |
-| 503 | `unavailable` when the board or permissions cannot be verified |
+| HTTP            | Code                                                                                        |
+| --------------- | ------------------------------------------------------------------------------------------- |
+| 400 / 428       | `invalid_if_match` for a wildcard, list or malformed tag / `if_match_required` when missing |
+| 401 / 403 / 404 | `unauthorized` / `read_only` / `board_not_found` for missing or inaccessible boards         |
+| 405 / 412       | `method_not_allowed` / `revision_conflict` for a stale or weak tag                          |
+| 413 / 415 / 422 | `payload_too_large` / `unsupported_media_type` / `invalid_board`                            |
+| 503             | `unavailable` when the board or permissions cannot be verified                              |

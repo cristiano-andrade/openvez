@@ -18,7 +18,8 @@ async function storage(seed) {
     const transaction = db.transaction('settings', 'readwrite');
     const settings = transaction.objectStore('settings');
     if (seed !== undefined) settings.put(seed, 'display');
-    const keys = settings.getAllKeys(), values = settings.getAll();
+    const keys = settings.getAllKeys(),
+      values = settings.getAll();
     await new Promise((resolve, reject) => {
       transaction.oncomplete = resolve;
       transaction.onabort = () => reject(transaction.error);
@@ -35,11 +36,18 @@ const saved = { locale: 'en', largeText: true, highContrast: true, reduceMotion:
 
 async function checkDisplay(page, locale, enabled) {
   assert.equal(await page.inputValue('#language'), locale);
-  assert.deepEqual(await page.evaluate(() => {
-    const root = document.documentElement;
-    return [root.lang, root.hasAttribute('data-large'), root.dataset.ovContrast,
-      root.hasAttribute('data-reduce-motion')];
-  }), [locale, enabled, enabled ? 'high' : 'normal', enabled]);
+  assert.deepEqual(
+    await page.evaluate(() => {
+      const root = document.documentElement;
+      return [
+        root.lang,
+        root.hasAttribute('data-large'),
+        root.dataset.ovContrast,
+        root.hasAttribute('data-reduce-motion'),
+      ];
+    }),
+    [locale, enabled, enabled ? 'high' : 'normal', enabled]
+  );
   for (const id of ['large', 'contrast', 'motion']) {
     assert.equal(await page.getAttribute('#' + id, 'aria-pressed'), String(enabled));
   }
@@ -59,7 +67,7 @@ module.exports = async function checkPreferences(browser, { loadApp, checkLayout
   const errors = [];
   async function openPage(locale, simulate) {
     const page = await browser.newPage({ locale, reducedMotion: 'no-preference' });
-    page.on('pageerror', error => errors.push(error.name));
+    page.on('pageerror', (error) => errors.push(error.name));
     await page.addInitScript(() => Object.defineProperty(window, 'speechSynthesis', { value: undefined }));
     if (simulate) await page.addInitScript(simulate);
     await loadApp(page);
@@ -68,7 +76,10 @@ module.exports = async function checkPreferences(browser, { loadApp, checkLayout
   }
 
   // A supported browser language wins on reset. Otherwise use the board default.
-  for (const [browserLocale, initial, chosen] of [['en-US', en, pt], ['es-ES', pt, en]]) {
+  for (const [browserLocale, initial, chosen] of [
+    ['en-US', en, pt],
+    ['es-ES', pt, en],
+  ]) {
     const page = await openPage(browserLocale);
     await checkDisplay(page, initial.locale, false);
     await page.selectOption('#language', chosen.locale);
@@ -78,7 +89,7 @@ module.exports = async function checkPreferences(browser, { loadApp, checkLayout
     await page.keyboard.press('Tab');
     await page.keyboard.press('Space');
     await checkDisplay(page, chosen.locale, true);
-    assert.equal(await page.locator('#large').evaluate(el => getComputedStyle(el).transitionDuration), '0s');
+    assert.equal(await page.locator('#large').evaluate((el) => getComputedStyle(el).transitionDuration), '0s');
     for (const width of [320, 390, 1280]) await checkLayout(page, width);
     assert.deepEqual(await page.evaluate(storage), empty);
     await page.keyboard.press('Tab');
@@ -92,8 +103,11 @@ module.exports = async function checkPreferences(browser, { loadApp, checkLayout
     await page.click('#contrast');
     await page.click('#save-settings');
     await page.getByText(chosen.ui.settings_saved).waitFor();
-    assert.deepEqual(await page.evaluate(storage),
-      [...persisted, ['display'], [{ ...saved, locale: chosen.locale, highContrast: false }]]);
+    assert.deepEqual(await page.evaluate(storage), [
+      ...persisted,
+      ['display'],
+      [{ ...saved, locale: chosen.locale, highContrast: false }],
+    ]);
     await page.click('#contrast');
     await page.click('#save-settings');
     await page.getByText(chosen.ui.settings_saved).waitFor();
@@ -120,11 +134,29 @@ module.exports = async function checkPreferences(browser, { loadApp, checkLayout
     await page.close();
   }
 
+  // Standalone boards must ignore unrelated localStorage on the host.
+  const standalone = await openPage('pt-BR', () => {
+    localStorage.setItem('ov-lang', 'en');
+    localStorage.setItem('ov-contrast', '1');
+    localStorage.setItem('ov-level', '8');
+    localStorage.setItem('ov-quiet', '1');
+  });
+  await checkDisplay(standalone, 'pt-BR', false);
+  await standalone.close();
+
   const page = await openPage('pt-BR');
   await page.click('#save-settings');
   await page.getByText(pt.ui.settings_saved).waitFor();
-  for (const malformed of [null, { ...saved, locale: 'de' }, { ...saved, highContrast: 1 },
-    { ...saved, messageId: 'water' }]) {
+  const intermediate = { locale: 'en', textLevel: 2, highContrast: true, reduceMotion: true };
+  for (const malformed of [
+    null,
+    { ...intermediate, textLevel: '2' },
+    { ...intermediate, textLevel: 9 },
+    { ...saved, textLevel: 2 },
+    { ...saved, locale: 'de' },
+    { ...saved, highContrast: 1 },
+    { ...saved, messageId: 'water' },
+  ]) {
     await page.evaluate(storage, malformed);
     await loadApp(page);
     await page.click('#settings');
@@ -136,10 +168,14 @@ module.exports = async function checkPreferences(browser, { loadApp, checkLayout
   await page.addInitScript(() => {
     const get = IDBObjectStore.prototype.get;
     IDBObjectStore.prototype.get = function (...args) {
-      this.transaction.addEventListener('complete', event => {
-        event.stopImmediatePropagation();
-        window.finishRead = () => this.transaction.oncomplete();
-      }, { once: true });
+      this.transaction.addEventListener(
+        'complete',
+        (event) => {
+          event.stopImmediatePropagation();
+          window.finishRead = () => this.transaction.oncomplete();
+        },
+        { once: true }
+      );
       return get.apply(this, args);
     };
   });
@@ -154,7 +190,9 @@ module.exports = async function checkPreferences(browser, { loadApp, checkLayout
 
   // A failed deletion must not be reported as a successful reset.
   await page.evaluate(() => {
-    IDBObjectStore.prototype.delete = function () { this.transaction.abort(); };
+    IDBObjectStore.prototype.delete = function () {
+      this.transaction.abort();
+    };
   });
   await page.click('#reset-settings');
   await page.getByText(pt.ui.reset_failed).waitFor();
@@ -163,9 +201,12 @@ module.exports = async function checkPreferences(browser, { loadApp, checkLayout
   await page.close();
 
   for (const simulate of [
-    () => Object.defineProperty(window, 'indexedDB', {
-      get() { throw new DOMException('Denied', 'SecurityError'); }
-    }),
+    () =>
+      Object.defineProperty(window, 'indexedDB', {
+        get() {
+          throw new DOMException('Denied', 'SecurityError');
+        },
+      }),
     () => {
       // Deliver a blocked event, then let the original open finish.
       const open = IDBFactory.prototype.open;
@@ -190,7 +231,7 @@ module.exports = async function checkPreferences(browser, { loadApp, checkLayout
         this.transaction.abort();
         return request;
       };
-    }
+    },
   ]) {
     const offline = await openPage('en-US', simulate);
     await checkDisplay(offline, en.locale, false);
