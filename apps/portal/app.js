@@ -32,7 +32,7 @@ function productCard(key) {
   const name = '<span class="prod-name">'+title(n)+'</span>';
   const caption = textFor(n)[0];
   const purpose = '<span class="prod-copy">'+(key === 'talk'
-    ? '<strong>'+t.reply+'</strong> '+t.together : caption)+'</span>';
+    ? '<strong>'+t.talkSituation+'</strong> '+t.talkSupport : caption)+'</span>';
   const upcoming = key !== 'talk';
   const status = upcoming ? ' aria-describedby="coming-soon"' : '';
   const availability = key === 'talk' ? '<span class="availability">'+t.prototype+'</span>' : badge(n);

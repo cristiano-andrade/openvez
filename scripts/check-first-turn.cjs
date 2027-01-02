@@ -23,14 +23,15 @@ async function layout(page) {
 }
 
 async function checkExamples(page, activate, { ui, messages, locale }) {
-  const personal = locale === 'pt-BR' ? 'Eu te amo.' : 'I love you.';
+  const portuguese = locale === 'pt-BR';
+  const personal = portuguese ? 'Eu te amo.' : 'I love you.';
   const cards = await page.locator('main .product').evaluateAll(nodes => nodes.map(node => ({
     id: node.dataset.product,
     name: node.querySelector('.prod-name').textContent,
     caption: node.querySelector('.prod-copy').textContent
   })));
   const examples = new Set();
-  for (const { id, name } of cards) {
+  for (const { id, name, caption } of cards) {
     await activate('main [data-product="' + id + '"]');
     assert.equal(await page.textContent('dialog h2:focus'), name);
     assert.ok((await page.innerText('dialog .example h3')).trim());
@@ -44,8 +45,15 @@ async function checkExamples(page, activate, { ui, messages, locale }) {
     if (talk) {
       assert.equal(await page.innerText('#catalog .personal-message'), personal);
       assert.ok(description.includes(ui.settings) && description.includes(ui.personal));
-      assert.ok((await page.innerText('#catalog .prod-copy strong')).trim());
+      const situation = await page.innerText('#catalog .prod-copy strong');
+      assert.match(situation, portuguese ? /pela fala/ : /through speech/);
+      assert.match(caption.slice(situation.length), portuguese ? /imagens e palavras/ : /pictures and words/);
       assert.ok(!Object.values(messages).some(message => message.text === personal));
+    } else if (name === 'OpenVez Voice') {
+      // The short caption and the dialog must both explain why preserving a voice matters.
+      assert.match(caption, portuguese ? /perdendo a voz/ : /Grandpa.*his voice fades/);
+      assert.match(example, portuguese ? /perdendo a voz.*netos/ : /losing his voice.*grandchildren/);
+      assert.match(description, portuguese ? /autorização dele/ : /his permission/);
     }
     await layout(page);
     await page.keyboard.press('Escape');
